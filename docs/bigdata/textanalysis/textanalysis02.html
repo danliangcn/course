@@ -1,0 +1,3041 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN" xml:lang="zh-CN"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="">
+
+<title>文本分析（二）：从主题发现到自动分类与LLM辅助审计 – course</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-89a361d96eafdcf9afa951c8705654df.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "没有结果",
+    "search-matching-documents-text": "匹配的文档",
+    "search-copy-link-title": "复制搜索链接",
+    "search-hide-matches-text": "隐藏其它匹配结果",
+    "search-more-match-text": "更多匹配结果",
+    "search-more-matches-text": "更多匹配结果",
+    "search-clear-button-title": "清除",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "取消",
+    "search-submit-button-title": "提交",
+    "search-label": "搜索"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<link href="../../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+<script src="../../site_libs/pagedtable-1.1/js/pagedtable.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">course</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="搜索"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="展开或折叠导航栏" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">该页面内容</h2>
+   
+  <ul>
+  <li><a href="#学习目标" id="toc-学习目标" class="nav-link active" data-scroll-target="#学习目标"><span class="header-section-number">1</span> 学习目标</a></li>
+  <li><a href="#从公共管理问题选择文本方法" id="toc-从公共管理问题选择文本方法" class="nav-link" data-scroll-target="#从公共管理问题选择文本方法"><span class="header-section-number">2</span> 从公共管理问题选择文本方法</a>
+  <ul class="collapse">
+  <li><a href="#四类方法不是简单的新旧替代" id="toc-四类方法不是简单的新旧替代" class="nav-link" data-scroll-target="#四类方法不是简单的新旧替代"><span class="header-section-number">2.1</span> 四类方法不是简单的“新旧替代”</a></li>
+  <li><a href="#期刊论文中的对应研究设计" id="toc-期刊论文中的对应研究设计" class="nav-link" data-scroll-target="#期刊论文中的对应研究设计"><span class="header-section-number">2.2</span> 期刊论文中的对应研究设计</a></li>
+  </ul></li>
+  <li><a href="#建立自带的12345公共服务诉求数据" id="toc-建立自带的12345公共服务诉求数据" class="nav-link" data-scroll-target="#建立自带的12345公共服务诉求数据"><span class="header-section-number">3</span> 建立自带的12345公共服务诉求数据</a>
+  <ul class="collapse">
+  <li><a href="#生成模拟投诉文本" id="toc-生成模拟投诉文本" class="nav-link" data-scroll-target="#生成模拟投诉文本"><span class="header-section-number">3.1</span> 生成模拟投诉文本</a>
+  <ul class="collapse">
+  <li><a href="#如何理解数据" id="toc-如何理解数据" class="nav-link" data-scroll-target="#如何理解数据"><span class="header-section-number">3.1.1</span> 如何理解数据</a></li>
+  </ul></li>
+  <li><a href="#数据审计" id="toc-数据审计" class="nav-link" data-scroll-target="#数据审计"><span class="header-section-number">3.2</span> 数据审计</a>
+  <ul class="collapse">
+  <li><a href="#审计结果怎样用于研究" id="toc-审计结果怎样用于研究" class="nav-link" data-scroll-target="#审计结果怎样用于研究"><span class="header-section-number">3.2.1</span> 审计结果怎样用于研究</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#把中文投诉转换为词项长表" id="toc-把中文投诉转换为词项长表" class="nav-link" data-scroll-target="#把中文投诉转换为词项长表"><span class="header-section-number">4</span> 把中文投诉转换为词项长表</a>
+  <ul class="collapse">
+  <li><a href="#如何理解输出" id="toc-如何理解输出" class="nav-link" data-scroll-target="#如何理解输出"><span class="header-section-number">4.0.1</span> 如何理解输出</a></li>
+  </ul></li>
+  <li><a href="#用主题模型发现未知议题" id="toc-用主题模型发现未知议题" class="nav-link" data-scroll-target="#用主题模型发现未知议题"><span class="header-section-number">5</span> 用主题模型发现未知议题</a>
+  <ul class="collapse">
+  <li><a href="#主题模型解决什么问题" id="toc-主题模型解决什么问题" class="nav-link" data-scroll-target="#主题模型解决什么问题"><span class="header-section-number">5.1</span> 主题模型解决什么问题</a></li>
+  <li><a href="#构造文档词项矩阵" id="toc-构造文档词项矩阵" class="nav-link" data-scroll-target="#构造文档词项矩阵"><span class="header-section-number">5.2</span> 构造文档—词项矩阵</a>
+  <ul class="collapse">
+  <li><a href="#如何理解矩阵" id="toc-如何理解矩阵" class="nav-link" data-scroll-target="#如何理解矩阵"><span class="header-section-number">5.2.1</span> 如何理解矩阵</a></li>
+  </ul></li>
+  <li><a href="#拟合lda主题模型" id="toc-拟合lda主题模型" class="nav-link" data-scroll-target="#拟合lda主题模型"><span class="header-section-number">5.3</span> 拟合LDA主题模型</a>
+  <ul class="collapse">
+  <li><a href="#怎样解释主题词结果" id="toc-怎样解释主题词结果" class="nav-link" data-scroll-target="#怎样解释主题词结果"><span class="header-section-number">5.3.1</span> 怎样解释主题词结果</a></li>
+  </ul></li>
+  <li><a href="#查看每份文档的主要主题" id="toc-查看每份文档的主要主题" class="nav-link" data-scroll-target="#查看每份文档的主要主题"><span class="header-section-number">5.4</span> 查看每份文档的主要主题</a>
+  <ul class="collapse">
+  <li><a href="#主题概率不是分类置信度" id="toc-主题概率不是分类置信度" class="nav-link" data-scroll-target="#主题概率不是分类置信度"><span class="header-section-number">5.4.1</span> 主题概率不是分类置信度</a></li>
+  </ul></li>
+  <li><a href="#用人工类别检查主题可解释性" id="toc-用人工类别检查主题可解释性" class="nav-link" data-scroll-target="#用人工类别检查主题可解释性"><span class="header-section-number">5.5</span> 用人工类别检查主题可解释性</a></li>
+  </ul></li>
+  <li><a href="#把已知类别转化为监督分类任务" id="toc-把已知类别转化为监督分类任务" class="nav-link" data-scroll-target="#把已知类别转化为监督分类任务"><span class="header-section-number">6</span> 把已知类别转化为监督分类任务</a>
+  <ul class="collapse">
+  <li><a href="#先建立一个透明的词典基准" id="toc-先建立一个透明的词典基准" class="nav-link" data-scroll-target="#先建立一个透明的词典基准"><span class="header-section-number">6.1</span> 先建立一个透明的词典基准</a>
+  <ul class="collapse">
+  <li><a href="#为什么需要基准" id="toc-为什么需要基准" class="nav-link" data-scroll-target="#为什么需要基准"><span class="header-section-number">6.1.1</span> 为什么需要基准</a></li>
+  </ul></li>
+  <li><a href="#将词项转换为分类特征" id="toc-将词项转换为分类特征" class="nav-link" data-scroll-target="#将词项转换为分类特征"><span class="header-section-number">6.2</span> 将词项转换为分类特征</a>
+  <ul class="collapse">
+  <li><a href="#如何理解特征表" id="toc-如何理解特征表" class="nav-link" data-scroll-target="#如何理解特征表"><span class="header-section-number">6.2.1</span> 如何理解特征表</a></li>
+  </ul></li>
+  <li><a href="#分层划分训练集和测试集" id="toc-分层划分训练集和测试集" class="nav-link" data-scroll-target="#分层划分训练集和测试集"><span class="header-section-number">6.3</span> 分层划分训练集和测试集</a></li>
+  <li><a href="#训练多类别分类树" id="toc-训练多类别分类树" class="nav-link" data-scroll-target="#训练多类别分类树"><span class="header-section-number">6.4</span> 训练多类别分类树</a></li>
+  <li><a href="#用混淆矩阵评价分类结果" id="toc-用混淆矩阵评价分类结果" class="nav-link" data-scroll-target="#用混淆矩阵评价分类结果"><span class="header-section-number">6.5</span> 用混淆矩阵评价分类结果</a>
+  <ul class="collapse">
+  <li><a href="#如何解释输出" id="toc-如何解释输出" class="nav-link" data-scroll-target="#如何解释输出"><span class="header-section-number">6.5.1</span> 如何解释输出</a></li>
+  </ul></li>
+  <li><a href="#返回误分类原文" id="toc-返回误分类原文" class="nav-link" data-scroll-target="#返回误分类原文"><span class="header-section-number">6.6</span> 返回误分类原文</a></li>
+  <li><a href="#分类效果不理想时怎样处理" id="toc-分类效果不理想时怎样处理" class="nav-link" data-scroll-target="#分类效果不理想时怎样处理"><span class="header-section-number">6.7</span> 分类效果不理想时怎样处理</a>
+  <ul class="collapse">
+  <li><a href="#如何解释这个反例" id="toc-如何解释这个反例" class="nav-link" data-scroll-target="#如何解释这个反例"><span class="header-section-number">6.7.1</span> 如何解释这个反例</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#llm怎样辅助文本编码" id="toc-llm怎样辅助文本编码" class="nav-link" data-scroll-target="#llm怎样辅助文本编码"><span class="header-section-number">7</span> LLM怎样辅助文本编码</a>
+  <ul class="collapse">
+  <li><a href="#一个可复核的编码提示模板" id="toc-一个可复核的编码提示模板" class="nav-link" data-scroll-target="#一个可复核的编码提示模板"><span class="header-section-number">7.1</span> 一个可复核的编码提示模板</a></li>
+  <li><a href="#一个完整的llm辅助编码例子" id="toc-一个完整的llm辅助编码例子" class="nav-link" data-scroll-target="#一个完整的llm辅助编码例子"><span class="header-section-number">7.2</span> 一个完整的LLM辅助编码例子</a>
+  <ul class="collapse">
+  <li><a href="#如何解释输出结果" id="toc-如何解释输出结果" class="nav-link" data-scroll-target="#如何解释输出结果"><span class="header-section-number">7.2.1</span> 如何解释输出结果</a></li>
+  <li><a href="#为什么要求结构化输出" id="toc-为什么要求结构化输出" class="nav-link" data-scroll-target="#为什么要求结构化输出"><span class="header-section-number">7.2.2</span> 为什么要求结构化输出</a></li>
+  </ul></li>
+  <li><a href="#llm编码仍然需要测试集" id="toc-llm编码仍然需要测试集" class="nav-link" data-scroll-target="#llm编码仍然需要测试集"><span class="header-section-number">7.3</span> LLM编码仍然需要测试集</a></li>
+  </ul></li>
+  <li><a href="#从自动输出回到研究设计" id="toc-从自动输出回到研究设计" class="nav-link" data-scroll-target="#从自动输出回到研究设计"><span class="header-section-number">8</span> 从自动输出回到研究设计</a>
+  <ul class="collapse">
+  <li><a href="#不同输出怎样进入公共管理研究" id="toc-不同输出怎样进入公共管理研究" class="nav-link" data-scroll-target="#不同输出怎样进入公共管理研究"><span class="header-section-number">8.1</span> 不同输出怎样进入公共管理研究</a></li>
+  <li><a href="#一个完整的研究例子" id="toc-一个完整的研究例子" class="nav-link" data-scroll-target="#一个完整的研究例子"><span class="header-section-number">8.2</span> 一个完整的研究例子</a></li>
+  </ul></li>
+  <li><a href="#方法审计清单" id="toc-方法审计清单" class="nav-link" data-scroll-target="#方法审计清单"><span class="header-section-number">9</span> 方法审计清单</a></li>
+  <li><a href="#综合检查" id="toc-综合检查" class="nav-link" data-scroll-target="#综合检查"><span class="header-section-number">10</span> 综合检查</a></li>
+  <li><a href="#附录a主题模型的进一步验证" id="toc-附录a主题模型的进一步验证" class="nav-link" data-scroll-target="#附录a主题模型的进一步验证"><span class="header-section-number">11</span> 附录A：主题模型的进一步验证</a></li>
+  <li><a href="#附录b真实中文文本的分词选择" id="toc-附录b真实中文文本的分词选择" class="nav-link" data-scroll-target="#附录b真实中文文本的分词选择"><span class="header-section-number">12</span> 附录B：真实中文文本的分词选择</a></li>
+  <li><a href="#附录c什么时候不需要llm" id="toc-附录c什么时候不需要llm" class="nav-link" data-scroll-target="#附录c什么时候不需要llm"><span class="header-section-number">13</span> 附录C：什么时候不需要LLM</a></li>
+  <li><a href="#附录d参考文献" id="toc-附录d参考文献" class="nav-link" data-scroll-target="#附录d参考文献"><span class="header-section-number">14</span> 附录D：参考文献</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">文本分析（二）：从主题发现到自动分类与LLM辅助审计</h1>
+<p class="subtitle lead">以12345公共服务诉求为例</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">发布于</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">2026年11月16日</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+中心问题
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>当公共管理部门面对数百、数万甚至数百万条政策文本或公众诉求时，需要区分三个不同任务：</p>
+<blockquote class="blockquote">
+<p><strong>不知道有哪些问题时，怎样发现主题？已经有分类标准时，怎样自动编码？使用大模型时，怎样证明自动结果可信？</strong></p>
+</blockquote>
+</div>
+</div>
+<section id="学习目标" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> 学习目标</h1>
+<p>完成本节后，应能够：</p>
+<ol type="1">
+<li>区分词典方法、主题模型、监督分类与LLM辅助编码；</li>
+<li>解释主题、主题词概率和文档主题比例；</li>
+<li>说明为什么主题编号不是主题名称；</li>
+<li>使用人工标签将文本分类问题转化为监督学习任务；</li>
+<li>正确解释准确率、精确率、召回率和混淆矩阵；</li>
+<li>从误分类文本中诊断词汇重叠、类别边界和训练样本问题；</li>
+<li>设计包含人工复核、不确定性标记和版本记录的LLM编码流程；</li>
+<li>判断自动文本指标能够支持描述、测量、相关还是因果结论。</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+首次运行前安装R包
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>只需要安装一次：</p>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"dplyr"</span>, <span class="st">"tidyr"</span>, <span class="st">"stringr"</span>, <span class="st">"ggplot2"</span>, <span class="st">"tibble"</span>,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"purrr"</span>, <span class="st">"knitr"</span>, <span class="st">"scales"</span>, <span class="st">"ragg"</span>, <span class="st">"systemfonts"</span>,</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"tidytext"</span>, <span class="st">"topicmodels"</span>, <span class="st">"tm"</span>, <span class="st">"slam"</span>, <span class="st">"rpart"</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>))</span></code><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><a href="https://CRAN.R-project.org/package=topicmodels"><code>topicmodels</code></a>与<a href="https://CRAN.R-project.org/package=tidytext"><code>tidytext</code></a>目前均可从CRAN安装。示例不调用需要单独配置密钥的API，也不要求安装Python环境。</p>
+</div>
+</div>
+</div>
+</section>
+<section id="从公共管理问题选择文本方法" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> 从公共管理问题选择文本方法</h1>
+<section id="四类方法不是简单的新旧替代" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="四类方法不是简单的新旧替代"><span class="header-section-number">2.1</span> 四类方法不是简单的“新旧替代”</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>方法</th>
+<th>适合回答的问题</th>
+<th>需要什么先验信息</th>
+<th>主要优势</th>
+<th>主要风险</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>词典方法</td>
+<td>预先定义的概念出现了多少？</td>
+<td>明确的关键词和分类规则</td>
+<td>透明、稳定、便于复核</td>
+<td>漏掉同义表达，一词多义</td>
+</tr>
+<tr class="even">
+<td>主题模型</td>
+<td>大量文本中可能有哪些共同议题？</td>
+<td>主题数量及预处理选择</td>
+<td>适合探索未知结构</td>
+<td>主题不稳定，命名依赖研究者</td>
+</tr>
+<tr class="odd">
+<td>监督分类</td>
+<td>新文本属于哪个已知类别？</td>
+<td>一批可靠的人工标签</td>
+<td>可批量编码并评价误差</td>
+<td>复制人工标签和历史数据中的偏差</td>
+</tr>
+<tr class="even">
+<td>LLM辅助编码</td>
+<td>文本在具体语境下应如何解释或编码？</td>
+<td>清晰代码本、示例和输出格式</td>
+<td>语义灵活，少量示例即可启动</td>
+<td>版本漂移、不可重复、隐私与幻觉</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+先判断研究任务
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>没有稳定类别、希望探索议题</strong>：优先考虑主题模型；</li>
+<li><strong>已经有明确类别和人工编码样本</strong>：优先考虑监督分类；</li>
+<li><strong>概念边界清楚、透明性优先</strong>：词典可能已经足够；</li>
+<li><strong>需要理解复杂语境或降低人工初筛成本</strong>：可以使用LLM辅助，但必须验证。</li>
+</ul>
+<p>模型越复杂，不等于研究设计越好。</p>
+</div>
+</div>
+</section>
+<section id="期刊论文中的对应研究设计" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="期刊论文中的对应研究设计"><span class="header-section-number">2.2</span> 期刊论文中的对应研究设计</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>研究</th>
+<th>文本任务</th>
+<th>对应方法</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Hollibaugh（2019）研究行政机构政策优先事项</td>
+<td>用主题模型发现大量机构文件中的议题变化</td>
+<td>LDA主题发现与文档比较</td>
+</tr>
+<tr class="even">
+<td>Roberts等（2014）研究开放式问卷</td>
+<td>识别主题，并考察主题与个体特征、实验处理的关系</td>
+<td>主题比例与外部变量连接</td>
+</tr>
+<tr class="odd">
+<td>Anastasopoulos与Whitford（2019）研究行政机构声誉</td>
+<td>用带标签文本训练机器学习模型</td>
+<td>自动分类与测量效度</td>
+</tr>
+<tr class="even">
+<td>李智超（2024）研究多层级政府政策注意力</td>
+<td>从6,086份政府工作报告中提取议题并比较层级、时间和地区</td>
+<td>文本指标化与公共管理解释</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="建立自带的12345公共服务诉求数据" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> 建立自带的12345公共服务诉求数据</h1>
+<p>示例使用180条模拟12345诉求，包含四个人工类别：环境污染、市政设施、交通出行和社会服务。模拟数据不涉及真实个人信息，也不能用于推断任何城市的治理绩效。</p>
+<p>数据有意保留部分现实困难：</p>
+<ul>
+<li>同一类别存在多种表达；</li>
+<li>少量文本会提及另一个领域的词，其中一部分是有意设置的边界案例；</li>
+<li>有些类别共享“安全”“处理”“社区”等一般性表达；</li>
+<li>分类边界并不总能只靠一个关键词确定。</li>
+</ul>
+<section id="生成模拟投诉文本" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="生成模拟投诉文本"><span class="header-section-number">3.1</span> 生成模拟投诉文本</h2>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 四类诉求的核心词、后果描述、地点和办理要求。</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>core_terms <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"环境污染"</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"油烟"</span>, <span class="st">"噪声"</span>, <span class="st">"异味"</span>, <span class="st">"污水"</span>, <span class="st">"扬尘"</span>),</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"市政设施"</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"路灯损坏"</span>, <span class="st">"井盖松动"</span>, <span class="st">"道路积水"</span>, <span class="st">"路面破损"</span>, <span class="st">"垃圾堆放"</span>),</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"交通出行"</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"车辆违停"</span>, <span class="st">"公交晚点"</span>, <span class="st">"信号灯故障"</span>, <span class="st">"道路拥堵"</span>, <span class="st">"共享单车堆积"</span>),</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"社会服务"</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"养老服务"</span>, <span class="st">"低保办理"</span>, <span class="st">"医保报销"</span>, <span class="st">"残疾人服务"</span>, <span class="st">"社区食堂"</span>)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>effect_terms <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  <span class="st">"环境污染"</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"影响休息"</span>, <span class="st">"气味刺鼻"</span>, <span class="st">"水体污染"</span>, <span class="st">"灰尘很大"</span>),</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  <span class="st">"市政设施"</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"行人容易摔倒"</span>, <span class="st">"夜间通行不便"</span>, <span class="st">"车辆可能受损"</span>, <span class="st">"存在安全隐患"</span>),</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  <span class="st">"交通出行"</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"上班容易迟到"</span>, <span class="st">"通行困难"</span>, <span class="st">"容易发生事故"</span>, <span class="st">"站点十分拥挤"</span>),</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  <span class="st">"社会服务"</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"等待时间过长"</span>, <span class="st">"材料反复提交"</span>, <span class="st">"服务无法预约"</span>, <span class="st">"老人行动不便"</span>)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>place_terms <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>  <span class="st">"环境污染"</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"居民小区"</span>, <span class="st">"餐饮街"</span>, <span class="st">"施工工地"</span>, <span class="st">"河道附近"</span>),</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>  <span class="st">"市政设施"</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"小区门口"</span>, <span class="st">"人行道"</span>, <span class="st">"背街小巷"</span>, <span class="st">"学校周边"</span>),</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>  <span class="st">"交通出行"</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"主干道路口"</span>, <span class="st">"公交站点"</span>, <span class="st">"地铁出口"</span>, <span class="st">"农贸市场周边"</span>),</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>  <span class="st">"社会服务"</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"街道服务中心"</span>, <span class="st">"社区窗口"</span>, <span class="st">"医院大厅"</span>, <span class="st">"养老服务站"</span>)</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>action_terms <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>  <span class="st">"环境污染"</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"查处污染源"</span>, <span class="st">"开展夜间巡查"</span>, <span class="st">"要求限期整改"</span>),</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>  <span class="st">"市政设施"</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"尽快维修设施"</span>, <span class="st">"设置安全警示"</span>, <span class="st">"安排现场排查"</span>),</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>  <span class="st">"交通出行"</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"优化交通组织"</span>, <span class="st">"加强现场疏导"</span>, <span class="st">"调整公交班次"</span>),</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>  <span class="st">"社会服务"</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"简化办理流程"</span>, <span class="st">"增加服务人员"</span>, <span class="st">"提供上门服务"</span>)</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>openers <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"市民反映"</span>, <span class="st">"居民来电反映"</span>, <span class="st">"群众通过平台反映"</span>)</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>urgency_terms <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"已经持续多日"</span>, <span class="st">"此前曾经反映"</span>, <span class="st">"希望尽快处理"</span>, <span class="st">"请及时反馈"</span>)</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>issue_levels <span class="ot">&lt;-</span> <span class="fu">names</span>(core_terms)</span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a><span class="co"># 一般性表达不提供明确类别线索，用于制造更真实的边界案例。</span></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>generic_places <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"居民区附近"</span>, <span class="st">"公共场所"</span>, <span class="st">"街道辖区"</span>, <span class="st">"社区周边"</span>)</span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>generic_effects <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"影响日常生活"</span>, <span class="st">"群众意见较大"</span>, <span class="st">"带来不便"</span>, <span class="st">"希望得到重视"</span>)</span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>generic_actions <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"请有关部门核实"</span>, <span class="st">"希望协调处理"</span>, <span class="st">"请尽快解决"</span>, <span class="st">"请告知办理结果"</span>)</span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>make_complaints <span class="ot">&lt;-</span> <span class="cf">function</span>(issue_type, <span class="at">n =</span> <span class="dv">45</span>) {</span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>  <span class="co"># 其他类别的核心词，用于模拟跨议题或表达含混的投诉。</span></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>  other_core_terms <span class="ot">&lt;-</span> <span class="fu">unlist</span>(</span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>    core_terms[<span class="fu">names</span>(core_terms) <span class="sc">!=</span> issue_type],</span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>    <span class="at">use.names =</span> <span class="cn">FALSE</span></span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>  purrr<span class="sc">::</span><span class="fu">map_dfr</span>(<span class="fu">seq_len</span>(n), <span class="cf">function</span>(i) {</span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>      <span class="co"># 约5%的文本被设计为边界案例：</span></span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>      <span class="co"># 它同时包含两个类别的核心词，其他表达均为一般性语言。</span></span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>      designed_ambiguity <span class="ot">&lt;-</span> <span class="fu">runif</span>(<span class="dv">1</span>) <span class="sc">&lt;</span> <span class="fl">0.05</span></span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a>      <span class="co"># 普通文本约65%包含两个本类核心词；边界案例只保留一个。</span></span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a>      n_primary <span class="ot">&lt;-</span> <span class="cf">if</span> (designed_ambiguity) {</span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a>        <span class="dv">1</span></span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a>      } <span class="cf">else</span> {</span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a>        <span class="fu">sample</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>), <span class="dv">1</span>, <span class="at">prob =</span> <span class="fu">c</span>(<span class="fl">0.35</span>, <span class="fl">0.65</span>))</span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a>      }</span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a>      primary_terms <span class="ot">&lt;-</span> <span class="fu">sample</span>(</span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a>        core_terms[[issue_type]],</span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a>        <span class="at">size =</span> n_primary,</span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a>        <span class="at">replace =</span> <span class="cn">FALSE</span></span>
+<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a>      )</span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a>      <span class="co"># 边界案例一定混入另一类词；普通文本约5%出现跨议题表达。</span></span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a>      cross_term <span class="ot">&lt;-</span> <span class="cf">if</span> (designed_ambiguity <span class="sc">||</span> <span class="fu">runif</span>(<span class="dv">1</span>) <span class="sc">&lt;</span> <span class="fl">0.05</span>) {</span>
+<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a>        <span class="fu">paste0</span>(<span class="st">"同时提到"</span>, <span class="fu">sample</span>(other_core_terms, <span class="dv">1</span>))</span>
+<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a>      } <span class="cf">else</span> {</span>
+<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a>        <span class="st">""</span></span>
+<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a>      }</span>
+<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a>      selected_place <span class="ot">&lt;-</span> <span class="cf">if</span> (designed_ambiguity) {</span>
+<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a>        <span class="fu">sample</span>(generic_places, <span class="dv">1</span>)</span>
+<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a>      } <span class="cf">else</span> {</span>
+<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a>        <span class="fu">sample</span>(place_terms[[issue_type]], <span class="dv">1</span>)</span>
+<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a>      }</span>
+<span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a>      selected_effect <span class="ot">&lt;-</span> <span class="cf">if</span> (designed_ambiguity) {</span>
+<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a>        <span class="fu">sample</span>(generic_effects, <span class="dv">1</span>)</span>
+<span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a>      } <span class="cf">else</span> {</span>
+<span id="cb2-80"><a href="#cb2-80" aria-hidden="true" tabindex="-1"></a>        <span class="fu">sample</span>(effect_terms[[issue_type]], <span class="dv">1</span>)</span>
+<span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1"></a>      }</span>
+<span id="cb2-82"><a href="#cb2-82" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-83"><a href="#cb2-83" aria-hidden="true" tabindex="-1"></a>      selected_action <span class="ot">&lt;-</span> <span class="cf">if</span> (designed_ambiguity) {</span>
+<span id="cb2-84"><a href="#cb2-84" aria-hidden="true" tabindex="-1"></a>        <span class="fu">sample</span>(generic_actions, <span class="dv">1</span>)</span>
+<span id="cb2-85"><a href="#cb2-85" aria-hidden="true" tabindex="-1"></a>      } <span class="cf">else</span> {</span>
+<span id="cb2-86"><a href="#cb2-86" aria-hidden="true" tabindex="-1"></a>        <span class="fu">sample</span>(action_terms[[issue_type]], <span class="dv">1</span>)</span>
+<span id="cb2-87"><a href="#cb2-87" aria-hidden="true" tabindex="-1"></a>      }</span>
+<span id="cb2-88"><a href="#cb2-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-89"><a href="#cb2-89" aria-hidden="true" tabindex="-1"></a>      tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb2-90"><a href="#cb2-90" aria-hidden="true" tabindex="-1"></a>        <span class="at">human_label =</span> issue_type,</span>
+<span id="cb2-91"><a href="#cb2-91" aria-hidden="true" tabindex="-1"></a>        <span class="at">designed_ambiguity =</span> designed_ambiguity,</span>
+<span id="cb2-92"><a href="#cb2-92" aria-hidden="true" tabindex="-1"></a>        <span class="at">text_raw =</span> <span class="fu">paste</span>(</span>
+<span id="cb2-93"><a href="#cb2-93" aria-hidden="true" tabindex="-1"></a>          <span class="fu">sample</span>(openers, <span class="dv">1</span>),</span>
+<span id="cb2-94"><a href="#cb2-94" aria-hidden="true" tabindex="-1"></a>          selected_place,</span>
+<span id="cb2-95"><a href="#cb2-95" aria-hidden="true" tabindex="-1"></a>          <span class="fu">paste</span>(primary_terms, <span class="at">collapse =</span> <span class="st">"，"</span>),</span>
+<span id="cb2-96"><a href="#cb2-96" aria-hidden="true" tabindex="-1"></a>          selected_effect,</span>
+<span id="cb2-97"><a href="#cb2-97" aria-hidden="true" tabindex="-1"></a>          selected_action,</span>
+<span id="cb2-98"><a href="#cb2-98" aria-hidden="true" tabindex="-1"></a>          cross_term,</span>
+<span id="cb2-99"><a href="#cb2-99" aria-hidden="true" tabindex="-1"></a>          <span class="fu">sample</span>(urgency_terms, <span class="dv">1</span>),</span>
+<span id="cb2-100"><a href="#cb2-100" aria-hidden="true" tabindex="-1"></a>          <span class="at">sep =</span> <span class="st">"；"</span></span>
+<span id="cb2-101"><a href="#cb2-101" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb2-102"><a href="#cb2-102" aria-hidden="true" tabindex="-1"></a>      )</span>
+<span id="cb2-103"><a href="#cb2-103" aria-hidden="true" tabindex="-1"></a>    })</span>
+<span id="cb2-104"><a href="#cb2-104" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-105"><a href="#cb2-105" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-106"><a href="#cb2-106" aria-hidden="true" tabindex="-1"></a>complaint_docs <span class="ot">&lt;-</span> purrr<span class="sc">::</span><span class="fu">map_dfr</span>(</span>
+<span id="cb2-107"><a href="#cb2-107" aria-hidden="true" tabindex="-1"></a>  issue_levels,</span>
+<span id="cb2-108"><a href="#cb2-108" aria-hidden="true" tabindex="-1"></a>  make_complaints,</span>
+<span id="cb2-109"><a href="#cb2-109" aria-hidden="true" tabindex="-1"></a>  <span class="at">n =</span> <span class="dv">45</span></span>
+<span id="cb2-110"><a href="#cb2-110" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb2-111"><a href="#cb2-111" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb2-112"><a href="#cb2-112" aria-hidden="true" tabindex="-1"></a>    <span class="at">doc_id =</span> <span class="fu">sprintf</span>(<span class="st">"C%03d"</span>, <span class="fu">row_number</span>()),</span>
+<span id="cb2-113"><a href="#cb2-113" aria-hidden="true" tabindex="-1"></a>    <span class="at">human_label =</span> <span class="fu">factor</span>(human_label, <span class="at">levels =</span> issue_levels),</span>
+<span id="cb2-114"><a href="#cb2-114" aria-hidden="true" tabindex="-1"></a>    <span class="at">received_date =</span> <span class="fu">as.Date</span>(<span class="st">"2024-01-01"</span>) <span class="sc">+</span> <span class="fu">sample</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">364</span>, <span class="fu">n</span>(), <span class="at">replace =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb2-115"><a href="#cb2-115" aria-hidden="true" tabindex="-1"></a>    <span class="at">channel =</span> <span class="fu">sample</span>(</span>
+<span id="cb2-116"><a href="#cb2-116" aria-hidden="true" tabindex="-1"></a>      <span class="fu">c</span>(<span class="st">"热线"</span>, <span class="st">"政务平台"</span>, <span class="st">"微信公众号"</span>),</span>
+<span id="cb2-117"><a href="#cb2-117" aria-hidden="true" tabindex="-1"></a>      <span class="fu">n</span>(),</span>
+<span id="cb2-118"><a href="#cb2-118" aria-hidden="true" tabindex="-1"></a>      <span class="at">replace =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb2-119"><a href="#cb2-119" aria-hidden="true" tabindex="-1"></a>      <span class="at">prob =</span> <span class="fu">c</span>(<span class="fl">0.55</span>, <span class="fl">0.30</span>, <span class="fl">0.15</span>)</span>
+<span id="cb2-120"><a href="#cb2-120" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb2-121"><a href="#cb2-121" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb2-122"><a href="#cb2-122" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(</span>
+<span id="cb2-123"><a href="#cb2-123" aria-hidden="true" tabindex="-1"></a>    doc_id, received_date, channel, human_label,</span>
+<span id="cb2-124"><a href="#cb2-124" aria-hidden="true" tabindex="-1"></a>    designed_ambiguity, text_raw</span>
+<span id="cb2-125"><a href="#cb2-125" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb2-126"><a href="#cb2-126" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-127"><a href="#cb2-127" aria-hidden="true" tabindex="-1"></a>complaint_docs <span class="sc">|&gt;</span></span>
+<span id="cb2-128"><a href="#cb2-128" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_sample</span>(<span class="at">n =</span> <span class="dv">8</span>) <span class="sc">|&gt;</span></span>
+<span id="cb2-129"><a href="#cb2-129" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 4%">
+<col style="width: 8%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 12%">
+<col style="width: 59%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">doc_id</th>
+<th style="text-align: left;">received_date</th>
+<th style="text-align: left;">channel</th>
+<th style="text-align: left;">human_label</th>
+<th style="text-align: left;">designed_ambiguity</th>
+<th style="text-align: left;">text_raw</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">C013</td>
+<td style="text-align: left;">2024-07-01</td>
+<td style="text-align: left;">政务平台</td>
+<td style="text-align: left;">环境污染</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">市民反映；河道附近；噪声，油烟；影响休息；开展夜间巡查；同时提到共享单车堆积；希望尽快处理</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">C144</td>
+<td style="text-align: left;">2024-09-10</td>
+<td style="text-align: left;">热线</td>
+<td style="text-align: left;">社会服务</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">居民来电反映；社区窗口；养老服务，社区食堂；服务无法预约；增加服务人员；；希望尽快处理</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C042</td>
+<td style="text-align: left;">2024-03-30</td>
+<td style="text-align: left;">微信公众号</td>
+<td style="text-align: left;">环境污染</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: left;">居民来电反映；居民区附近；噪声；群众意见较大；请告知办理结果；同时提到医保报销；希望尽快处理</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">C036</td>
+<td style="text-align: left;">2024-05-23</td>
+<td style="text-align: left;">微信公众号</td>
+<td style="text-align: left;">环境污染</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">市民反映；施工工地；噪声，扬尘；气味刺鼻；要求限期整改；；希望尽快处理</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C171</td>
+<td style="text-align: left;">2024-06-17</td>
+<td style="text-align: left;">热线</td>
+<td style="text-align: left;">社会服务</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">居民来电反映；社区窗口；养老服务；老人行动不便；简化办理流程；；此前曾经反映</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">C136</td>
+<td style="text-align: left;">2024-06-25</td>
+<td style="text-align: left;">热线</td>
+<td style="text-align: left;">社会服务</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">市民反映；养老服务站；残疾人服务，低保办理；等待时间过长；增加服务人员；；请及时反馈</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C163</td>
+<td style="text-align: left;">2024-01-15</td>
+<td style="text-align: left;">热线</td>
+<td style="text-align: left;">社会服务</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">市民反映；医院大厅；低保办理，养老服务；老人行动不便；提供上门服务；；此前曾经反映</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">C062</td>
+<td style="text-align: left;">2024-03-18</td>
+<td style="text-align: left;">微信公众号</td>
+<td style="text-align: left;">市政设施</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">市民反映；小区门口；垃圾堆放，路灯损坏；夜间通行不便；设置安全警示；；希望尽快处理</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<section id="如何理解数据" class="level3" data-number="3.1.1">
+<h3 data-number="3.1.1" class="anchored" data-anchor-id="如何理解数据"><span class="header-section-number">3.1.1</span> 如何理解数据</h3>
+<ul>
+<li><code>doc_id</code>是一条诉求的唯一标识；</li>
+<li><code>human_label</code>是模拟数据生成时保留的人工类别，后续作为参考标签；</li>
+<li><code>designed_ambiguity</code>标记模拟时有意设置的边界案例，仅用于结果核查，不作为模型输入；</li>
+<li><code>text_raw</code>是模型真正需要处理的文本；</li>
+<li>日期和渠道是文档特征，可用于分析议题随时间或渠道的差异。</li>
+</ul>
+<p>在真实研究中，“人工标签”也可能出错，因此不能把业务系统中的既有类别无条件视为绝对真值。研究者需要检查分类规则、标注者一致性和标签形成过程。</p>
+</section>
+</section>
+<section id="数据审计" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="数据审计"><span class="header-section-number">3.2</span> 数据审计</h2>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>complaint_audit <span class="ot">&lt;-</span> complaint_docs <span class="sc">|&gt;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">n_documents =</span> <span class="fu">n</span>(),</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">duplicated_id =</span> <span class="fu">sum</span>(<span class="fu">duplicated</span>(doc_id)),</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">missing_text =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(text_raw)),</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">ambiguous_cases =</span> <span class="fu">sum</span>(designed_ambiguity),</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">shortest_text =</span> <span class="fu">min</span>(<span class="fu">nchar</span>(text_raw)),</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">longest_text =</span> <span class="fu">max</span>(<span class="fu">nchar</span>(text_raw))</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>label_distribution <span class="ot">&lt;-</span> complaint_docs <span class="sc">|&gt;</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(human_label) <span class="sc">|&gt;</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">proportion =</span> n <span class="sc">/</span> <span class="fu">sum</span>(n))</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>complaint_audit <span class="sc">|&gt;</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 17%">
+<col style="width: 15%">
+<col style="width: 19%">
+<col style="width: 17%">
+<col style="width: 15%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">n_documents</th>
+<th style="text-align: right;">duplicated_id</th>
+<th style="text-align: right;">missing_text</th>
+<th style="text-align: right;">ambiguous_cases</th>
+<th style="text-align: right;">shortest_text</th>
+<th style="text-align: right;">longest_text</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">180</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">57</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>label_distribution <span class="sc">|&gt;</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">3</span>)</span></code><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">human_label</th>
+<th style="text-align: right;">n</th>
+<th style="text-align: right;">proportion</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">环境污染</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">0.25</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">市政设施</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">0.25</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">交通出行</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">0.25</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">社会服务</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">0.25</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="sc">!</span><span class="fu">anyDuplicated</span>(complaint_docs<span class="sc">$</span>doc_id),</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="sc">!</span><span class="fu">any</span>(<span class="fu">is.na</span>(complaint_docs<span class="sc">$</span>text_raw)),</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">all</span>(<span class="fu">table</span>(complaint_docs<span class="sc">$</span>human_label) <span class="sc">==</span> <span class="dv">45</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<section id="审计结果怎样用于研究" class="level3" data-number="3.2.1">
+<h3 data-number="3.2.1" class="anchored" data-anchor-id="审计结果怎样用于研究"><span class="header-section-number">3.2.1</span> 审计结果怎样用于研究</h3>
+<p>本例四类样本数量相同，便于比较方法表现。真实12345数据往往高度不平衡：少数高频问题占据大部分记录，而罕见但高风险的问题样本很少。此时总体准确率可能掩盖少数类别的大量漏判，必须继续检查每一类的召回率。</p>
+</section>
+</section>
+</section>
+<section id="把中文投诉转换为词项长表" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> 把中文投诉转换为词项长表</h1>
+<p>为了提高复现稳定性，示例使用“词表匹配”，不要求安装额外中文分词器。词表覆盖生成数据中的实质性短语，但不使用<code>human_label</code>参与分词。</p>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 汇总生成文本时使用的实质性短语。</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>analysis_vocabulary <span class="ot">&lt;-</span> <span class="fu">unique</span>(<span class="fu">c</span>(</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">unlist</span>(core_terms, <span class="at">use.names =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">unlist</span>(effect_terms, <span class="at">use.names =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">unlist</span>(place_terms, <span class="at">use.names =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">unlist</span>(action_terms, <span class="at">use.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>))</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="co"># 长短语优先，避免短词截断完整概念。</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>analysis_vocabulary <span class="ot">&lt;-</span> analysis_vocabulary[</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">order</span>(<span class="fu">nchar</span>(analysis_vocabulary), <span class="at">decreasing =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>vocabulary_pattern <span class="ot">&lt;-</span> <span class="fu">paste</span>(analysis_vocabulary, <span class="at">collapse =</span> <span class="st">"|"</span>)</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>complaint_tokens <span class="ot">&lt;-</span> complaint_docs <span class="sc">|&gt;</span></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(</span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>    doc_id,</span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>    human_label,</span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">term =</span> <span class="fu">str_extract_all</span>(text_raw, vocabulary_pattern)</span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">unnest_longer</span>(term)</span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a>complaint_tokens <span class="sc">|&gt;</span></span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">15</span>) <span class="sc">|&gt;</span></span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">doc_id</th>
+<th style="text-align: left;">human_label</th>
+<th style="text-align: left;">term</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">C001</td>
+<td style="text-align: left;">环境污染</td>
+<td style="text-align: left;">施工工地</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">C001</td>
+<td style="text-align: left;">环境污染</td>
+<td style="text-align: left;">油烟</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C001</td>
+<td style="text-align: left;">环境污染</td>
+<td style="text-align: left;">噪声</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">C001</td>
+<td style="text-align: left;">环境污染</td>
+<td style="text-align: left;">水体污染</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C001</td>
+<td style="text-align: left;">环境污染</td>
+<td style="text-align: left;">查处污染源</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">C002</td>
+<td style="text-align: left;">环境污染</td>
+<td style="text-align: left;">餐饮街</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C002</td>
+<td style="text-align: left;">环境污染</td>
+<td style="text-align: left;">异味</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">C002</td>
+<td style="text-align: left;">环境污染</td>
+<td style="text-align: left;">扬尘</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C002</td>
+<td style="text-align: left;">环境污染</td>
+<td style="text-align: left;">影响休息</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">C002</td>
+<td style="text-align: left;">环境污染</td>
+<td style="text-align: left;">开展夜间巡查</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C003</td>
+<td style="text-align: left;">环境污染</td>
+<td style="text-align: left;">河道附近</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">C003</td>
+<td style="text-align: left;">环境污染</td>
+<td style="text-align: left;">扬尘</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C003</td>
+<td style="text-align: left;">环境污染</td>
+<td style="text-align: left;">油烟</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">C003</td>
+<td style="text-align: left;">环境污染</td>
+<td style="text-align: left;">影响休息</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C003</td>
+<td style="text-align: left;">环境污染</td>
+<td style="text-align: left;">要求限期整改</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<section id="如何理解输出" class="level3" data-number="4.0.1">
+<h3 data-number="4.0.1" class="anchored" data-anchor-id="如何理解输出"><span class="header-section-number">4.0.1</span> 如何理解输出</h3>
+<p>一条投诉会展开为多行，每行保存一次词项出现。<code>human_label</code>只用于后续验证，不参与LDA主题发现。这样可以检查：模型在“不知道人工类别”的情况下，能否仅根据词项共现发现相近的议题结构。</p>
+</section>
+</section>
+<section id="用主题模型发现未知议题" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> 用主题模型发现未知议题</h1>
+<section id="主题模型解决什么问题" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="主题模型解决什么问题"><span class="header-section-number">5.1</span> 主题模型解决什么问题</h2>
+<p>LDA将每份文档表示为若干主题的混合，同时将每个主题表示为一组具有不同概率的词：</p>
+<ul>
+<li><strong>主题—词概率 <span class="math inline">\(\beta\)</span></strong>：一个主题中哪些词更典型；</li>
+<li><strong>文档—主题比例 <span class="math inline">\(\gamma\)</span></strong>：一份文档在多大程度上属于各个主题。</li>
+</ul>
+<p>主题不是模型自动给出的规范名称。研究者需要根据高概率词、代表性文本和研究语境进行命名，并说明命名依据。</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+为什么这里直接设定4个主题
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>模拟数据预设了四类诉求，因此示例设定<span class="math inline">\(K=4\)</span>。真实研究通常不知道主题数，应比较多个<span class="math inline">\(K\)</span>值，并综合语义可解释性、主题区分度、模型稳定性和代表性原文决定，不能只选择“图最好看”的结果。</p>
+</div>
+</div>
+</section>
+<section id="构造文档词项矩阵" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="构造文档词项矩阵"><span class="header-section-number">5.2</span> 构造文档—词项矩阵</h2>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>complaint_dtm <span class="ot">&lt;-</span> complaint_tokens <span class="sc">|&gt;</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(doc_id, term, <span class="at">name =</span> <span class="st">"n"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  tidytext<span class="sc">::</span><span class="fu">cast_dtm</span>(<span class="at">document =</span> doc_id, <span class="at">term =</span> term, <span class="at">value =</span> n)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>complaint_dtm</span></code><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>&lt;&lt;DocumentTermMatrix (documents: 180, terms: 64)&gt;&gt;
+Non-/sparse entries: 831/10689
+Sparsity           : 93%
+Maximal term length: 6
+Weighting          : term frequency (tf)</code></pre>
+</div>
+</div>
+<section id="如何理解矩阵" class="level3" data-number="5.2.1">
+<h3 data-number="5.2.1" class="anchored" data-anchor-id="如何理解矩阵"><span class="header-section-number">5.2.1</span> 如何理解矩阵</h3>
+<p>矩阵中的行是投诉文档，列是词项，单元格是出现次数。大部分投诉只包含词表中的少数词，因此这是一个稀疏矩阵。主题模型利用的是词项在不同文档中的共同出现规律，而不是预先给定的投诉类别。</p>
+</section>
+</section>
+<section id="拟合lda主题模型" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="拟合lda主题模型"><span class="header-section-number">5.3</span> 拟合LDA主题模型</h2>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>lda_model <span class="ot">&lt;-</span> topicmodels<span class="sc">::</span><span class="fu">LDA</span>(</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  complaint_dtm,</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">k =</span> <span class="dv">4</span>,</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">"Gibbs"</span>,</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">control =</span> <span class="fu">list</span>(</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">seed =</span> <span class="dv">2026</span>,</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">burnin =</span> <span class="dv">500</span>,</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">iter =</span> <span class="dv">1200</span>,</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">thin =</span> <span class="dv">50</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="co"># beta表示“给定主题时某个词出现的概率”。</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>topic_terms <span class="ot">&lt;-</span> tidytext<span class="sc">::</span><span class="fu">tidy</span>(lda_model, <span class="at">matrix =</span> <span class="st">"beta"</span>)</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>top_topic_terms <span class="ot">&lt;-</span> topic_terms <span class="sc">|&gt;</span></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(topic) <span class="sc">|&gt;</span></span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_max</span>(beta, <span class="at">n =</span> <span class="dv">7</span>, <span class="at">with_ties =</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>() <span class="sc">|&gt;</span></span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(topic, <span class="fu">desc</span>(beta))</span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>top_topic_terms <span class="sc">|&gt;</span></span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">beta =</span> <span class="fu">round</span>(beta, <span class="dv">3</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: right;">topic</th>
+<th style="text-align: left;">term</th>
+<th style="text-align: right;">beta</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">养老服务</td>
+<td style="text-align: right;">0.108</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">夜间通行不便</td>
+<td style="text-align: right;">0.074</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">油烟</td>
+<td style="text-align: right;">0.069</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">残疾人服务</td>
+<td style="text-align: right;">0.065</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">尽快维修设施</td>
+<td style="text-align: right;">0.065</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">查处污染源</td>
+<td style="text-align: right;">0.056</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">路灯损坏</td>
+<td style="text-align: right;">0.056</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">路面破损</td>
+<td style="text-align: right;">0.088</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">服务无法预约</td>
+<td style="text-align: right;">0.083</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">共享单车堆积</td>
+<td style="text-align: right;">0.078</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">井盖松动</td>
+<td style="text-align: right;">0.073</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">垃圾堆放</td>
+<td style="text-align: right;">0.073</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">优化交通组织</td>
+<td style="text-align: right;">0.073</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">存在安全隐患</td>
+<td style="text-align: right;">0.062</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">信号灯故障</td>
+<td style="text-align: right;">0.101</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">加强现场疏导</td>
+<td style="text-align: right;">0.086</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">公交晚点</td>
+<td style="text-align: right;">0.071</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">道路拥堵</td>
+<td style="text-align: right;">0.071</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">低保办理</td>
+<td style="text-align: right;">0.071</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">社区食堂</td>
+<td style="text-align: right;">0.066</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">医保报销</td>
+<td style="text-align: right;">0.061</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">扬尘</td>
+<td style="text-align: right;">0.079</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">医院大厅</td>
+<td style="text-align: right;">0.079</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">要求限期整改</td>
+<td style="text-align: right;">0.070</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">餐饮街</td>
+<td style="text-align: right;">0.061</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">开展夜间巡查</td>
+<td style="text-align: right;">0.057</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">影响休息</td>
+<td style="text-align: right;">0.053</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">河道附近</td>
+<td style="text-align: right;">0.053</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>top_topic_terms <span class="sc">|&gt;</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">term =</span> tidytext<span class="sc">::</span><span class="fu">reorder_within</span>(term, beta, topic)) <span class="sc">|&gt;</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> beta, <span class="at">y =</span> term, <span class="at">fill =</span> <span class="fu">factor</span>(topic))) <span class="sc">+</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> topic, <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  tidytext<span class="sc">::</span><span class="fu">scale_y_reordered</span>() <span class="sc">+</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"四个主题中概率较高的词项"</span>,</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"主题编号没有固定含义，需要结合高概率词和代表性文本命名"</span>,</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"主题—词概率（beta）"</span>,</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="cn">NULL</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>  )</span></code><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="textanalysis02_files/figure-html/plot-topic-terms-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:92.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<section id="怎样解释主题词结果" class="level3" data-number="5.3.1">
+<h3 data-number="5.3.1" class="anchored" data-anchor-id="怎样解释主题词结果"><span class="header-section-number">5.3.1</span> 怎样解释主题词结果</h3>
+<p>如果一个主题的高概率词包括“油烟”“异味”“查处污染源”“餐饮街”，可以暂时命名为“环境污染投诉”；如果另一个主题主要包含“低保办理”“医保报销”“简化办理流程”，可命名为“社会服务办理”。</p>
+<p>命名时不应只看排名第一的词。至少要同时查看：</p>
+<ol type="1">
+<li>前5—10个高概率词是否具有共同含义；</li>
+<li>该主题概率最高的若干原始文本；</li>
+<li>主题是否被某个固定模板、地点或渠道词主导；</li>
+<li>不同研究者能否对主题形成相近理解。</li>
+</ol>
+</section>
+</section>
+<section id="查看每份文档的主要主题" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="查看每份文档的主要主题"><span class="header-section-number">5.4</span> 查看每份文档的主要主题</h2>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># gamma表示“给定文档时属于某个主题的比例”。</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>document_topics <span class="ot">&lt;-</span> tidytext<span class="sc">::</span><span class="fu">tidy</span>(lda_model, <span class="at">matrix =</span> <span class="st">"gamma"</span>)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>dominant_topic <span class="ot">&lt;-</span> document_topics <span class="sc">|&gt;</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(document) <span class="sc">|&gt;</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_max</span>(gamma, <span class="at">n =</span> <span class="dv">1</span>, <span class="at">with_ties =</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>() <span class="sc">|&gt;</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">doc_id =</span> <span class="fu">as.character</span>(document),</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">dominant_topic =</span> topic,</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">topic_probability =</span> gamma</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>topic_validation <span class="ot">&lt;-</span> dominant_topic <span class="sc">|&gt;</span></span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(</span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>    complaint_docs <span class="sc">|&gt;</span></span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>      <span class="fu">select</span>(doc_id, human_label, text_raw),</span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">by =</span> <span class="st">"doc_id"</span></span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a>topic_validation <span class="sc">|&gt;</span></span>
+<span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(topic_probability)) <span class="sc">|&gt;</span></span>
+<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">10</span>) <span class="sc">|&gt;</span></span>
+<span id="cb11-24"><a href="#cb11-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">topic_probability =</span> <span class="fu">round</span>(topic_probability, <span class="dv">3</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb11-25"><a href="#cb11-25" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 4%">
+<col style="width: 10%">
+<col style="width: 12%">
+<col style="width: 8%">
+<col style="width: 63%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">doc_id</th>
+<th style="text-align: right;">dominant_topic</th>
+<th style="text-align: right;">topic_probability</th>
+<th style="text-align: left;">human_label</th>
+<th style="text-align: left;">text_raw</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">C002</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.318</td>
+<td style="text-align: left;">环境污染</td>
+<td style="text-align: left;">居民来电反映；餐饮街；异味，扬尘；影响休息；开展夜间巡查；；此前曾经反映</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">C016</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.318</td>
+<td style="text-align: left;">环境污染</td>
+<td style="text-align: left;">居民来电反映；餐饮街；异味，噪声；影响休息；要求限期整改；；此前曾经反映</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C039</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.318</td>
+<td style="text-align: left;">环境污染</td>
+<td style="text-align: left;">群众通过平台反映；餐饮街；扬尘，噪声；影响休息；要求限期整改；；已经持续多日</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">C107</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.318</td>
+<td style="text-align: left;">交通出行</td>
+<td style="text-align: left;">群众通过平台反映；主干道路口；公交晚点，道路拥堵；通行困难；加强现场疏导；；希望尽快处理</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C111</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.318</td>
+<td style="text-align: left;">交通出行</td>
+<td style="text-align: left;">居民来电反映；公交站点；车辆违停，道路拥堵；通行困难；加强现场疏导；；请及时反馈</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">C113</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.318</td>
+<td style="text-align: left;">交通出行</td>
+<td style="text-align: left;">居民来电反映；地铁出口；公交晚点，信号灯故障；通行困难；加强现场疏导；；希望尽快处理</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C026</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.306</td>
+<td style="text-align: left;">环境污染</td>
+<td style="text-align: left;">群众通过平台反映；河道附近；扬尘；气味刺鼻；开展夜间巡查；；希望尽快处理</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">C090</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.306</td>
+<td style="text-align: left;">市政设施</td>
+<td style="text-align: left;">群众通过平台反映；背街小巷；井盖松动；夜间通行不便；尽快维修设施；；希望尽快处理</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C003</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.300</td>
+<td style="text-align: left;">环境污染</td>
+<td style="text-align: left;">群众通过平台反映；河道附近；扬尘，油烟；影响休息；要求限期整改；；希望尽快处理</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">C005</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.300</td>
+<td style="text-align: left;">环境污染</td>
+<td style="text-align: left;">群众通过平台反映；餐饮街；扬尘，油烟；影响休息；要求限期整改；；请及时反馈</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<section id="主题概率不是分类置信度" class="level3" data-number="5.4.1">
+<h3 data-number="5.4.1" class="anchored" data-anchor-id="主题概率不是分类置信度"><span class="header-section-number">5.4.1</span> 主题概率不是分类置信度</h3>
+<p><code>topic_probability = 0.70</code>表示模型估计该文档约70%的词项结构来自这个主题，并不表示“分类正确概率为70%”。一份投诉可以同时涉及道路积水和交通拥堵，因此保留多个主题比例往往比强行分到一个类别更有信息。</p>
+</section>
+</section>
+<section id="用人工类别检查主题可解释性" class="level2" data-number="5.5">
+<h2 data-number="5.5" class="anchored" data-anchor-id="用人工类别检查主题可解释性"><span class="header-section-number">5.5</span> 用人工类别检查主题可解释性</h2>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>topic_cross_table <span class="ot">&lt;-</span> <span class="fu">table</span>(</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  人工类别 <span class="ot">=</span> topic_validation<span class="sc">$</span>human_label,</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  主要主题 <span class="ot">=</span> topic_validation<span class="sc">$</span>dominant_topic</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(topic_cross_table)</span></code><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">1</th>
+<th style="text-align: right;">2</th>
+<th style="text-align: right;">3</th>
+<th style="text-align: right;">4</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">环境污染</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">31</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">市政设施</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">交通出行</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">社会服务</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">11</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>这张交叉表不是在计算传统分类准确率，因为主题编号与人工类别没有一一对应的预设关系。它用于观察：同一人工类别是否主要集中在某个主题，以及一个主题是否混合了多个难以解释的类别。</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+练习：主题应该怎样命名？
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>请根据高概率词表，为四个主题分别提出一个名称，并为每个名称写一句证据。不要根据主题编号猜测。</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+参考答案与判断标准
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>理想情况下，四个主题会分别接近环境污染、市政设施、交通出行和社会服务，但主题编号可能在不同运行中交换。</p>
+<p>合格的命名应同时引用多个高概率词，例如：“主题2可暂命名为市政设施，因为高概率词同时包含井盖松动、路灯损坏、路面破损和尽快维修设施。”如果一个主题只有一个词符合名称，其余词含义混杂，就不应急于命名，应检查主题数、词表和代表性原文。</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="把已知类别转化为监督分类任务" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> 把已知类别转化为监督分类任务</h1>
+<p>主题模型适合发现结构；如果管理部门已经制定了稳定的工单分类标准，任务就变成：用一批人工编码文本学习分类规则，再预测新文本类别。</p>
+<section id="先建立一个透明的词典基准" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="先建立一个透明的词典基准"><span class="header-section-number">6.1</span> 先建立一个透明的词典基准</h2>
+<p>第一讲已经使用词典测量政策注意力。这里把词典进一步用作最简单的分类器：某类关键词命中最多，就预测为该类别。</p>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 故意只为每类设置两个核心词，模拟现实中不完整的业务词典。</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>classification_dictionary <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="sc">~</span>term, <span class="sc">~</span>dictionary_label,</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"油烟"</span>, <span class="st">"环境污染"</span>,</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"噪声"</span>, <span class="st">"环境污染"</span>,</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"路灯损坏"</span>, <span class="st">"市政设施"</span>,</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">"道路积水"</span>, <span class="st">"市政设施"</span>,</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>  <span class="st">"车辆违停"</span>, <span class="st">"交通出行"</span>,</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>  <span class="st">"公交晚点"</span>, <span class="st">"交通出行"</span>,</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>  <span class="st">"养老服务"</span>, <span class="st">"社会服务"</span>,</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>  <span class="st">"低保办理"</span>, <span class="st">"社会服务"</span></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>rule_predictions <span class="ot">&lt;-</span> complaint_tokens <span class="sc">|&gt;</span></span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">inner_join</span>(classification_dictionary, <span class="at">by =</span> <span class="st">"term"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(doc_id, dictionary_label, <span class="at">name =</span> <span class="st">"matches"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(doc_id) <span class="sc">|&gt;</span></span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_max</span>(matches, <span class="at">n =</span> <span class="dv">1</span>, <span class="at">with_ties =</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>() <span class="sc">|&gt;</span></span>
+<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(doc_id, <span class="at">rule_label =</span> dictionary_label, matches)</span>
+<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a>rule_results <span class="ot">&lt;-</span> complaint_docs <span class="sc">|&gt;</span></span>
+<span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(doc_id, human_label, text_raw) <span class="sc">|&gt;</span></span>
+<span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(rule_predictions, <span class="at">by =</span> <span class="st">"doc_id"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb13-25"><a href="#cb13-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb13-26"><a href="#cb13-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">covered =</span> <span class="sc">!</span><span class="fu">is.na</span>(rule_label),</span>
+<span id="cb13-27"><a href="#cb13-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">correct =</span> <span class="fu">if_else</span>(</span>
+<span id="cb13-28"><a href="#cb13-28" aria-hidden="true" tabindex="-1"></a>      covered,</span>
+<span id="cb13-29"><a href="#cb13-29" aria-hidden="true" tabindex="-1"></a>      <span class="fu">as.character</span>(human_label) <span class="sc">==</span> rule_label,</span>
+<span id="cb13-30"><a href="#cb13-30" aria-hidden="true" tabindex="-1"></a>      <span class="cn">FALSE</span></span>
+<span id="cb13-31"><a href="#cb13-31" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb13-32"><a href="#cb13-32" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb13-33"><a href="#cb13-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-34"><a href="#cb13-34" aria-hidden="true" tabindex="-1"></a>rule_summary <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb13-35"><a href="#cb13-35" aria-hidden="true" tabindex="-1"></a>  <span class="at">indicator =</span> <span class="fu">c</span>(<span class="st">"词典覆盖率"</span>, <span class="st">"全部文本准确率"</span>, <span class="st">"已覆盖文本准确率"</span>),</span>
+<span id="cb13-36"><a href="#cb13-36" aria-hidden="true" tabindex="-1"></a>  <span class="at">value =</span> <span class="fu">c</span>(</span>
+<span id="cb13-37"><a href="#cb13-37" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mean</span>(rule_results<span class="sc">$</span>covered),</span>
+<span id="cb13-38"><a href="#cb13-38" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mean</span>(rule_results<span class="sc">$</span>correct),</span>
+<span id="cb13-39"><a href="#cb13-39" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mean</span>(rule_results<span class="sc">$</span>correct[rule_results<span class="sc">$</span>covered])</span>
+<span id="cb13-40"><a href="#cb13-40" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb13-41"><a href="#cb13-41" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb13-42"><a href="#cb13-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-43"><a href="#cb13-43" aria-hidden="true" tabindex="-1"></a>rule_summary <span class="sc">|&gt;</span></span>
+<span id="cb13-44"><a href="#cb13-44" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">value =</span> scales<span class="sc">::</span><span class="fu">percent</span>(value, <span class="at">accuracy =</span> <span class="fl">0.1</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb13-45"><a href="#cb13-45" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">indicator</th>
+<th style="text-align: left;">value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">词典覆盖率</td>
+<td style="text-align: left;">66.1%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">全部文本准确率</td>
+<td style="text-align: left;">63.9%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">已覆盖文本准确率</td>
+<td style="text-align: left;">96.6%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<section id="为什么需要基准" class="level3" data-number="6.1.1">
+<h3 data-number="6.1.1" class="anchored" data-anchor-id="为什么需要基准"><span class="header-section-number">6.1.1</span> 为什么需要基准</h3>
+<p>词典基准能让我们判断复杂模型究竟改善了什么。如果分类树只比简单词典提高一点点，却显著降低透明度，管理部门可能没有必要采用复杂模型。词典的主要局限是覆盖不足、同义表达遗漏，以及难以处理跨类别语境。</p>
+</section>
+</section>
+<section id="将词项转换为分类特征" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="将词项转换为分类特征"><span class="header-section-number">6.2</span> 将词项转换为分类特征</h2>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>term_features <span class="ot">&lt;-</span> complaint_tokens <span class="sc">|&gt;</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(doc_id, term, <span class="at">name =</span> <span class="st">"term_count"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">names_from =</span> term,</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">values_from =</span> term_count,</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">values_fill =</span> <span class="dv">0</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>classification_data <span class="ot">&lt;-</span> complaint_docs <span class="sc">|&gt;</span></span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(doc_id, human_label) <span class="sc">|&gt;</span></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(term_features, <span class="at">by =</span> <span class="st">"doc_id"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">across</span>(</span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>      <span class="sc">-</span><span class="fu">c</span>(doc_id, human_label),</span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>      <span class="sc">~</span> <span class="fu">replace_na</span>(.x, <span class="dv">0</span>)</span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>classification_data <span class="sc">|&gt;</span></span>
+<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">6</span>) <span class="sc">|&gt;</span></span>
+<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>) <span class="sc">|&gt;</span></span>
+<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 8%">
+<col style="width: 14%">
+<col style="width: 5%">
+<col style="width: 10%">
+<col style="width: 12%">
+<col style="width: 10%">
+<col style="width: 5%">
+<col style="width: 15%">
+<col style="width: 5%">
+<col style="width: 10%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">doc_id</th>
+<th style="text-align: left;">human_label</th>
+<th style="text-align: right;">噪声</th>
+<th style="text-align: right;">施工工地</th>
+<th style="text-align: right;">查处污染源</th>
+<th style="text-align: right;">水体污染</th>
+<th style="text-align: right;">油烟</th>
+<th style="text-align: right;">开展夜间巡查</th>
+<th style="text-align: right;">异味</th>
+<th style="text-align: right;">影响休息</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">C001</td>
+<td style="text-align: left;">环境污染</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">C002</td>
+<td style="text-align: left;">环境污染</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C003</td>
+<td style="text-align: left;">环境污染</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">C004</td>
+<td style="text-align: left;">环境污染</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C005</td>
+<td style="text-align: left;">环境污染</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">C006</td>
+<td style="text-align: left;">环境污染</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<section id="如何理解特征表" class="level3" data-number="6.2.1">
+<h3 data-number="6.2.1" class="anchored" data-anchor-id="如何理解特征表"><span class="header-section-number">6.2.1</span> 如何理解特征表</h3>
+<p>每一行仍是一条投诉，每个词项变成一个数值特征。例如，“油烟”列为1表示该投诉出现一次“油烟”。文本分类由此被转换为常见的表格型机器学习问题。</p>
+</section>
+</section>
+<section id="分层划分训练集和测试集" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="分层划分训练集和测试集"><span class="header-section-number">6.3</span> 分层划分训练集和测试集</h2>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 每个类别抽取75%进入训练集，保证四类都被训练数据覆盖。</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>train_ids <span class="ot">&lt;-</span> classification_data <span class="sc">|&gt;</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(human_label) <span class="sc">|&gt;</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_sample</span>(<span class="at">prop =</span> <span class="fl">0.75</span>) <span class="sc">|&gt;</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>() <span class="sc">|&gt;</span></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pull</span>(doc_id)</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>train_data <span class="ot">&lt;-</span> classification_data <span class="sc">|&gt;</span></span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(doc_id <span class="sc">%in%</span> train_ids) <span class="sc">|&gt;</span></span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>doc_id)</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>test_data <span class="ot">&lt;-</span> classification_data <span class="sc">|&gt;</span></span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span>doc_id <span class="sc">%in%</span> train_ids)</span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a>split_summary <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">dataset =</span> <span class="fu">c</span>(<span class="st">"训练集"</span>, <span class="st">"测试集"</span>),</span>
+<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a>  <span class="at">n =</span> <span class="fu">c</span>(<span class="fu">nrow</span>(train_data), <span class="fu">nrow</span>(test_data))</span>
+<span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-22"><a href="#cb15-22" aria-hidden="true" tabindex="-1"></a>split_summary <span class="sc">|&gt;</span></span>
+<span id="cb15-23"><a href="#cb15-23" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">dataset</th>
+<th style="text-align: right;">n</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">训练集</td>
+<td style="text-align: right;">132</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">测试集</td>
+<td style="text-align: right;">48</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>测试集只能用于最后评价。不能看完误分类结果后修改模型，再继续把同一测试集称为“独立测试”。如果需要调参，应在训练集内部再设置验证集或交叉验证。</p>
+</section>
+<section id="训练多类别分类树" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="训练多类别分类树"><span class="header-section-number">6.4</span> 训练多类别分类树</h2>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>text_tree <span class="ot">&lt;-</span> rpart<span class="sc">::</span><span class="fu">rpart</span>(</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  human_label <span class="sc">~</span> .,</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> train_data,</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">"class"</span>,</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">control =</span> rpart<span class="sc">::</span><span class="fu">rpart.control</span>(</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">cp =</span> <span class="fl">0.005</span>,</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">minsplit =</span> <span class="dv">10</span>,</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">maxdepth =</span> <span class="dv">6</span></span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>tree_predictions <span class="ot">&lt;-</span> <span class="fu">predict</span>(</span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>  text_tree,</span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">newdata =</span> test_data <span class="sc">|&gt;</span></span>
+<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(<span class="sc">-</span>doc_id),</span>
+<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="st">"class"</span></span>
+<span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb16-18"><a href="#cb16-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-19"><a href="#cb16-19" aria-hidden="true" tabindex="-1"></a>tree_results <span class="ot">&lt;-</span> test_data <span class="sc">|&gt;</span></span>
+<span id="cb16-20"><a href="#cb16-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(</span>
+<span id="cb16-21"><a href="#cb16-21" aria-hidden="true" tabindex="-1"></a>    doc_id,</span>
+<span id="cb16-22"><a href="#cb16-22" aria-hidden="true" tabindex="-1"></a>    human_label,</span>
+<span id="cb16-23"><a href="#cb16-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">predicted_label =</span> tree_predictions</span>
+<span id="cb16-24"><a href="#cb16-24" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb16-25"><a href="#cb16-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(</span>
+<span id="cb16-26"><a href="#cb16-26" aria-hidden="true" tabindex="-1"></a>    complaint_docs <span class="sc">|&gt;</span></span>
+<span id="cb16-27"><a href="#cb16-27" aria-hidden="true" tabindex="-1"></a>      <span class="fu">select</span>(doc_id, designed_ambiguity, text_raw),</span>
+<span id="cb16-28"><a href="#cb16-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">by =</span> <span class="st">"doc_id"</span></span>
+<span id="cb16-29"><a href="#cb16-29" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb16-30"><a href="#cb16-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-31"><a href="#cb16-31" aria-hidden="true" tabindex="-1"></a>tree_results <span class="sc">|&gt;</span></span>
+<span id="cb16-32"><a href="#cb16-32" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">10</span>) <span class="sc">|&gt;</span></span>
+<span id="cb16-33"><a href="#cb16-33" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 5%">
+<col style="width: 9%">
+<col style="width: 12%">
+<col style="width: 14%">
+<col style="width: 58%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">doc_id</th>
+<th style="text-align: left;">human_label</th>
+<th style="text-align: left;">predicted_label</th>
+<th style="text-align: left;">designed_ambiguity</th>
+<th style="text-align: left;">text_raw</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">C001</td>
+<td style="text-align: left;">环境污染</td>
+<td style="text-align: left;">市政设施</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">群众通过平台反映；施工工地；油烟，噪声；水体污染；查处污染源；；请及时反馈</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">C006</td>
+<td style="text-align: left;">环境污染</td>
+<td style="text-align: left;">环境污染</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">市民反映；居民小区；扬尘，油烟；灰尘很大；要求限期整改；；请及时反馈</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C007</td>
+<td style="text-align: left;">环境污染</td>
+<td style="text-align: left;">市政设施</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">群众通过平台反映；居民小区；异味；水体污染；查处污染源；；请及时反馈</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">C009</td>
+<td style="text-align: left;">环境污染</td>
+<td style="text-align: left;">市政设施</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">市民反映；河道附近；异味；灰尘很大；开展夜间巡查；；请及时反馈</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C011</td>
+<td style="text-align: left;">环境污染</td>
+<td style="text-align: left;">环境污染</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">居民来电反映；居民小区；扬尘，油烟；影响休息；查处污染源；；请及时反馈</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">C014</td>
+<td style="text-align: left;">环境污染</td>
+<td style="text-align: left;">市政设施</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">市民反映；居民小区；油烟；灰尘很大；查处污染源；；请及时反馈</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C017</td>
+<td style="text-align: left;">环境污染</td>
+<td style="text-align: left;">环境污染</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">居民来电反映；河道附近；异味，污水；灰尘很大；查处污染源；；已经持续多日</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">C020</td>
+<td style="text-align: left;">环境污染</td>
+<td style="text-align: left;">环境污染</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">群众通过平台反映；河道附近；扬尘；水体污染；查处污染源；；希望尽快处理</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C025</td>
+<td style="text-align: left;">环境污染</td>
+<td style="text-align: left;">市政设施</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">群众通过平台反映；河道附近；噪声；影响休息；开展夜间巡查；；已经持续多日</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">C035</td>
+<td style="text-align: left;">环境污染</td>
+<td style="text-align: left;">市政设施</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">市民反映；餐饮街；噪声；水体污染；查处污染源；；此前曾经反映</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="用混淆矩阵评价分类结果" class="level2" data-number="6.5">
+<h2 data-number="6.5" class="anchored" data-anchor-id="用混淆矩阵评价分类结果"><span class="header-section-number">6.5</span> 用混淆矩阵评价分类结果</h2>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>confusion_matrix <span class="ot">&lt;-</span> <span class="fu">table</span>(</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  实际类别 <span class="ot">=</span> tree_results<span class="sc">$</span>human_label,</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  预测类别 <span class="ot">=</span> tree_results<span class="sc">$</span>predicted_label</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(confusion_matrix)</span></code><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">环境污染</th>
+<th style="text-align: right;">市政设施</th>
+<th style="text-align: right;">交通出行</th>
+<th style="text-align: right;">社会服务</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">环境污染</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">市政设施</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">交通出行</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">社会服务</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">9</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>confusion_values <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(confusion_matrix)</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>overall_accuracy <span class="ot">&lt;-</span> <span class="fu">sum</span>(<span class="fu">diag</span>(confusion_values)) <span class="sc">/</span> <span class="fu">sum</span>(confusion_values)</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>class_metrics <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">category =</span> <span class="fu">rownames</span>(confusion_values),</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">recall =</span> <span class="fu">diag</span>(confusion_values) <span class="sc">/</span> <span class="fu">rowSums</span>(confusion_values),</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">precision =</span> <span class="fu">if_else</span>(</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">colSums</span>(confusion_values) <span class="sc">&gt;</span> <span class="dv">0</span>,</span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">diag</span>(confusion_values) <span class="sc">/</span> <span class="fu">colSums</span>(confusion_values),</span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>    <span class="cn">NA_real_</span></span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a>lowest_recall <span class="ot">&lt;-</span> class_metrics <span class="sc">|&gt;</span></span>
+<span id="cb18-16"><a href="#cb18-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_min</span>(recall, <span class="at">n =</span> <span class="dv">1</span>, <span class="at">with_ties =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb18-17"><a href="#cb18-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-18"><a href="#cb18-18" aria-hidden="true" tabindex="-1"></a>class_metrics <span class="sc">|&gt;</span></span>
+<span id="cb18-19"><a href="#cb18-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">c</span>(recall, precision), <span class="sc">~</span> scales<span class="sc">::</span><span class="fu">percent</span>(.x, <span class="at">accuracy =</span> <span class="fl">0.1</span>))) <span class="sc">|&gt;</span></span>
+<span id="cb18-20"><a href="#cb18-20" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">category</th>
+<th style="text-align: left;">recall</th>
+<th style="text-align: left;">precision</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">环境污染</td>
+<td style="text-align: left;">50.0%</td>
+<td style="text-align: left;">100.0%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">市政设施</td>
+<td style="text-align: left;">100.0%</td>
+<td style="text-align: left;">48.0%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">交通出行</td>
+<td style="text-align: left;">66.7%</td>
+<td style="text-align: left;">100.0%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">社会服务</td>
+<td style="text-align: left;">75.0%</td>
+<td style="text-align: left;">100.0%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<section id="如何解释输出" class="level3" data-number="6.5.1">
+<h3 data-number="6.5.1" class="anchored" data-anchor-id="如何解释输出"><span class="header-section-number">6.5.1</span> 如何解释输出</h3>
+<ul>
+<li><strong>准确率</strong>：所有测试文本中分类正确的比例，本次约为 72.9%；</li>
+<li><strong>召回率</strong>：某个真实类别中有多少被模型找到，适合关注漏判；</li>
+<li><strong>精确率</strong>：被模型判为某类的文本中有多少确实属于该类，适合关注误判；</li>
+<li><strong>混淆矩阵</strong>：具体显示哪些类别容易相互混淆。</li>
+</ul>
+<p>本次召回率最低的类别是“环境污染”，召回率约为 50.0%。研究者不应只报告总体准确率，还要说明模型是否系统性忽略某类公共问题。</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+为什么这个示例能够获得较好的分类效果
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>本例的分类效果较好是模拟数据设计的结果，而不是分类树在所有真实任务中都会有同样表现。四类样本数量相同，多数文本同时包含本类别的核心问题、影响后果和办理要求，跨类别词项只占较小比例；训练集与测试集也来自同一生成过程。因此，文本与人工标签之间存在比较清晰、稳定的对应关系。</p>
+<p>这个结果适合说明一条基本原理：<strong>当类别定义清楚、标签可靠，而且文本中确实存在可学习的语言信号时，监督分类可以较好地重复人工编码。</strong>真实政务文本通常更不平衡、表达更多样，部门类别也可能重叠，不能把这里的准确率直接当作真实项目的预期值。</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+公共管理中的指标取舍
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>如果分类用于一般统计汇总，可以综合关注准确率；如果用于发现高风险安全诉求，应更加重视该类召回率，因为漏判成本可能高于误判；如果分类结果会触发高成本执法，则还要重视精确率和人工复核。</p>
+</div>
+</div>
+</section>
+</section>
+<section id="返回误分类原文" class="level2" data-number="6.6">
+<h2 data-number="6.6" class="anchored" data-anchor-id="返回误分类原文"><span class="header-section-number">6.6</span> 返回误分类原文</h2>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>classification_errors <span class="ot">&lt;-</span> tree_results <span class="sc">|&gt;</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(human_label <span class="sc">!=</span> predicted_label) <span class="sc">|&gt;</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>    doc_id, human_label, predicted_label,</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>    designed_ambiguity, text_raw</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>classification_errors <span class="sc">|&gt;</span></span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">12</span>) <span class="sc">|&gt;</span></span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 4%">
+<col style="width: 8%">
+<col style="width: 10%">
+<col style="width: 12%">
+<col style="width: 63%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">doc_id</th>
+<th style="text-align: left;">human_label</th>
+<th style="text-align: left;">predicted_label</th>
+<th style="text-align: left;">designed_ambiguity</th>
+<th style="text-align: left;">text_raw</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">C001</td>
+<td style="text-align: left;">环境污染</td>
+<td style="text-align: left;">市政设施</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">群众通过平台反映；施工工地；油烟，噪声；水体污染；查处污染源；；请及时反馈</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">C007</td>
+<td style="text-align: left;">环境污染</td>
+<td style="text-align: left;">市政设施</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">群众通过平台反映；居民小区；异味；水体污染；查处污染源；；请及时反馈</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C009</td>
+<td style="text-align: left;">环境污染</td>
+<td style="text-align: left;">市政设施</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">市民反映；河道附近；异味；灰尘很大；开展夜间巡查；；请及时反馈</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">C014</td>
+<td style="text-align: left;">环境污染</td>
+<td style="text-align: left;">市政设施</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">市民反映；居民小区；油烟；灰尘很大；查处污染源；；请及时反馈</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C025</td>
+<td style="text-align: left;">环境污染</td>
+<td style="text-align: left;">市政设施</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">群众通过平台反映；河道附近；噪声；影响休息；开展夜间巡查；；已经持续多日</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">C035</td>
+<td style="text-align: left;">环境污染</td>
+<td style="text-align: left;">市政设施</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">市民反映；餐饮街；噪声；水体污染；查处污染源；；此前曾经反映</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C097</td>
+<td style="text-align: left;">交通出行</td>
+<td style="text-align: left;">市政设施</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">居民来电反映；地铁出口；车辆违停；上班容易迟到；加强现场疏导；；已经持续多日</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">C099</td>
+<td style="text-align: left;">交通出行</td>
+<td style="text-align: left;">市政设施</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">居民来电反映；农贸市场周边；共享单车堆积，公交晚点；站点十分拥挤；加强现场疏导；；希望尽快处理</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C104</td>
+<td style="text-align: left;">交通出行</td>
+<td style="text-align: left;">市政设施</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">市民反映；地铁出口；车辆违停；站点十分拥挤；加强现场疏导；；请及时反馈</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">C130</td>
+<td style="text-align: left;">交通出行</td>
+<td style="text-align: left;">市政设施</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">群众通过平台反映；主干道路口；公交晚点；容易发生事故；调整公交班次；；希望尽快处理</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C142</td>
+<td style="text-align: left;">社会服务</td>
+<td style="text-align: left;">市政设施</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">居民来电反映；社区窗口；医保报销；材料反复提交；增加服务人员；；请及时反馈</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">C155</td>
+<td style="text-align: left;">社会服务</td>
+<td style="text-align: left;">市政设施</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">居民来电反映；社区窗口；医保报销；材料反复提交；简化办理流程；；已经持续多日</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>误分类不是只用来说明“模型不好”，而是诊断研究设计：</p>
+<ul>
+<li>文本同时涉及两个部门，可能需要多标签分类；</li>
+<li>类别定义重叠，可能需要重写代码本；</li>
+<li>训练样本没有覆盖某种表达，需要补充标注；</li>
+<li>一个高频词在多个类别中出现，不能仅依赖词频；</li>
+<li>人工标签本身可能错误，应回到业务记录复核。</li>
+</ul>
+<p>可以进一步观察误分类是否集中在<code>designed_ambiguity = TRUE</code>的边界案例。如果是，说明模型的困难主要来自文本同时包含多个问题，而不只是算法没有学好。在真实研究中没有这个模拟标记，只能通过人工阅读错误案例识别类似情形。</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+练习：为什么分类树可能优于不完整词典？
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>请结合<code>rule_summary</code>、混淆矩阵和误分类原文，用两句话回答：分类树改善了什么？仍然存在哪些问题？</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+参考答案
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>分类树可以同时利用更多词项及其组合，因此能够覆盖词典中没有列出的“污水”“井盖松动”“医保报销”等表达；它还可能从后果和办理要求中学习类别差异。</p>
+<p>但分类树仍会在跨议题文本、少见表达和类别边界模糊时出错，而且学习到的是历史人工标签中的规律。若人工分类规则存在偏差，模型会把偏差批量复制。</p>
+</div>
+</div>
+</div>
+</section>
+<section id="分类效果不理想时怎样处理" class="level2" data-number="6.7">
+<h2 data-number="6.7" class="anchored" data-anchor-id="分类效果不理想时怎样处理"><span class="header-section-number">6.7</span> 分类效果不理想时怎样处理</h2>
+<p>分类效果不好时，不应马上换一个更复杂的算法。应先根据错误表现判断问题来自评价方式、标签、样本、文本表示还是数据分布。</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>观察到的现象</th>
+<th>可能原因</th>
+<th>优先处理方式</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>训练集和测试集表现都低</td>
+<td>文本信号不足、标签定义模糊或特征过少</td>
+<td>阅读错误原文，重写代码本，补充有区分度的词项或短语</td>
+</tr>
+<tr class="even">
+<td>训练集表现很高，测试集明显下降</td>
+<td>模型过拟合，或训练集与测试集分布不同</td>
+<td>限制模型复杂度，使用交叉验证，检查时间或地区分布变化</td>
+</tr>
+<tr class="odd">
+<td>只有某一类召回率很低</td>
+<td>该类样本少、表达多样，或与其他类别边界重叠</td>
+<td>补充该类标注样本，检查类别定义，必要时采用类别权重</td>
+</tr>
+<tr class="even">
+<td>各种模型都接近随机猜测</td>
+<td>标签与文本没有稳定关系，或标签存在大量错误</td>
+<td>先审计标签和研究任务，不要继续盲目调参</td>
+</tr>
+<tr class="odd">
+<td>上线一段时间后表现下降</td>
+<td>新政策、新词汇或诉求结构造成数据漂移</td>
+<td>建立定期抽样复核和重新训练机制</td>
+</tr>
+<tr class="even">
+<td>复杂模型与词典表现接近</td>
+<td>任务可能主要依靠少数稳定关键词</td>
+<td>优先采用更透明、成本更低的词典方法</td>
+</tr>
+</tbody>
+</table>
+<p>下面故意打乱训练集中的人工标签，使文本与类别之间的关系消失。这个反例不是一种可用的建模方法，而是用来说明标签质量的重要性。</p>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2028</span>)</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 复制训练数据，避免修改前面使用的正常训练集。</span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>shuffled_train_data <span class="ot">&lt;-</span> train_data</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a><span class="co"># 随机打乱标签，但保留文本特征不变。</span></span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 打乱后，“油烟”“医保报销”等词不再稳定对应原来的类别。</span></span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>shuffled_train_data<span class="sc">$</span>human_label <span class="ot">&lt;-</span> <span class="fu">sample</span>(</span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>  shuffled_train_data<span class="sc">$</span>human_label</span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a><span class="co"># 使用完全相同的算法和参数重新训练。</span></span>
+<span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a>shuffled_tree <span class="ot">&lt;-</span> rpart<span class="sc">::</span><span class="fu">rpart</span>(</span>
+<span id="cb20-14"><a href="#cb20-14" aria-hidden="true" tabindex="-1"></a>  human_label <span class="sc">~</span> .,</span>
+<span id="cb20-15"><a href="#cb20-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> shuffled_train_data,</span>
+<span id="cb20-16"><a href="#cb20-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">"class"</span>,</span>
+<span id="cb20-17"><a href="#cb20-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">control =</span> rpart<span class="sc">::</span><span class="fu">rpart.control</span>(</span>
+<span id="cb20-18"><a href="#cb20-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">cp =</span> <span class="fl">0.005</span>,</span>
+<span id="cb20-19"><a href="#cb20-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">minsplit =</span> <span class="dv">10</span>,</span>
+<span id="cb20-20"><a href="#cb20-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">maxdepth =</span> <span class="dv">6</span></span>
+<span id="cb20-21"><a href="#cb20-21" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb20-22"><a href="#cb20-22" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb20-23"><a href="#cb20-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-24"><a href="#cb20-24" aria-hidden="true" tabindex="-1"></a>shuffled_predictions <span class="ot">&lt;-</span> <span class="fu">predict</span>(</span>
+<span id="cb20-25"><a href="#cb20-25" aria-hidden="true" tabindex="-1"></a>  shuffled_tree,</span>
+<span id="cb20-26"><a href="#cb20-26" aria-hidden="true" tabindex="-1"></a>  <span class="at">newdata =</span> test_data <span class="sc">|&gt;</span></span>
+<span id="cb20-27"><a href="#cb20-27" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(<span class="sc">-</span>doc_id),</span>
+<span id="cb20-28"><a href="#cb20-28" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="st">"class"</span></span>
+<span id="cb20-29"><a href="#cb20-29" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb20-30"><a href="#cb20-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-31"><a href="#cb20-31" aria-hidden="true" tabindex="-1"></a>shuffled_accuracy <span class="ot">&lt;-</span> <span class="fu">mean</span>(</span>
+<span id="cb20-32"><a href="#cb20-32" aria-hidden="true" tabindex="-1"></a>  shuffled_predictions <span class="sc">==</span> test_data<span class="sc">$</span>human_label</span>
+<span id="cb20-33"><a href="#cb20-33" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb20-34"><a href="#cb20-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-35"><a href="#cb20-35" aria-hidden="true" tabindex="-1"></a>performance_comparison <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb20-36"><a href="#cb20-36" aria-hidden="true" tabindex="-1"></a>  <span class="at">model =</span> <span class="fu">c</span>(<span class="st">"正常人工标签"</span>, <span class="st">"打乱后的人工标签"</span>),</span>
+<span id="cb20-37"><a href="#cb20-37" aria-hidden="true" tabindex="-1"></a>  <span class="at">accuracy =</span> <span class="fu">c</span>(overall_accuracy, shuffled_accuracy)</span>
+<span id="cb20-38"><a href="#cb20-38" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb20-39"><a href="#cb20-39" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb20-40"><a href="#cb20-40" aria-hidden="true" tabindex="-1"></a>    <span class="at">accuracy =</span> scales<span class="sc">::</span><span class="fu">percent</span>(accuracy, <span class="at">accuracy =</span> <span class="fl">0.1</span>)</span>
+<span id="cb20-41"><a href="#cb20-41" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb20-42"><a href="#cb20-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-43"><a href="#cb20-43" aria-hidden="true" tabindex="-1"></a>performance_comparison <span class="sc">|&gt;</span></span>
+<span id="cb20-44"><a href="#cb20-44" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">model</th>
+<th style="text-align: left;">accuracy</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">正常人工标签</td>
+<td style="text-align: left;">72.9%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">打乱后的人工标签</td>
+<td style="text-align: left;">16.7%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<section id="如何解释这个反例" class="level3" data-number="6.7.1">
+<h3 data-number="6.7.1" class="anchored" data-anchor-id="如何解释这个反例"><span class="header-section-number">6.7.1</span> 如何解释这个反例</h3>
+<p>两次分析使用同一批文本特征、同一种分类树和相同参数，唯一变化是训练标签是否仍与文本相对应。正常标签的准确率为72.9%，打乱标签后的准确率为16.7%。四分类任务完全随机猜测的理论准确率约为25%。如果打乱标签后的结果接近这一水平，说明模型已经无法从文本中学到可推广的类别规律。</p>
+<p>因此，分类效果不佳时可以按以下顺序处理：</p>
+<ol type="1">
+<li>检查训练集和测试集是否真正独立，是否存在数据泄漏；</li>
+<li>阅读误分类原文，确认类别定义是否互斥、标签是否可靠；</li>
+<li>检查各类样本量，以及少数类别是否得到充分覆盖；</li>
+<li>检查分词、同义词、多词短语和否定表达是否被正确保留；</li>
+<li>比较训练集与测试集表现，区分欠拟合、过拟合和分布变化；</li>
+<li>最后才考虑调参、类别权重或更复杂的模型。</li>
+</ol>
+<p>如果一条文本本来就同时涉及多个部门，强制单标签分类可能不是算法问题，而是任务定义问题。此时可以改为多标签编码、分层类别或“自动初筛 + 人工复核”。</p>
+</section>
+</section>
+</section>
+<section id="llm怎样辅助文本编码" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> LLM怎样辅助文本编码</h1>
+<p>示例不直接调用外部大模型API。即使模型能够输出流畅解释，也必须把任务、类别、证据和验证方式固定下来。</p>
+<section id="一个可复核的编码提示模板" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="一个可复核的编码提示模板"><span class="header-section-number">7.1</span> 一个可复核的编码提示模板</h2>
+<pre class="text"><code>任务：判断一条12345诉求的主要类别。
+
+允许类别：
+1. 环境污染：油烟、噪声、异味、污水、扬尘等；
+2. 市政设施：路灯、井盖、道路积水、路面、垃圾设施等；
+3. 交通出行：违停、公交、信号灯、拥堵、共享单车等；
+4. 社会服务：养老、低保、医保、残疾人服务、社区服务等。
+
+编码规则：
+- 只根据文本中明确表达的主要诉求编码；
+- 如果同时涉及多个问题，选择居民最希望解决的主要问题；
+- 证据不足时不要猜测，将uncertain设为true；
+- 不补充文本中不存在的事实。
+
+请严格输出JSON：
+{
+  "label": "四个类别之一",
+  "evidence": "支持判断的原文短语",
+  "uncertain": true或false,
+  "alternative_label": "可能的备选类别或null"
+}
+
+待编码文本：{{text}}</code></pre>
+</section>
+<section id="一个完整的llm辅助编码例子" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="一个完整的llm辅助编码例子"><span class="header-section-number">7.2</span> 一个完整的LLM辅助编码例子</h2>
+<p>假设需要编码的原始诉求是：</p>
+<blockquote class="blockquote">
+<p>居民来电反映，社区养老服务站预约系统连续多日显示无名额，老人行动不便，希望增加上门服务；同时提到服务站门口共享单车堆积。</p>
+</blockquote>
+<p>按照前面的类别定义和输出格式，一个符合要求的模型输出可以是：</p>
+<div class="sourceCode" id="cb22"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"label"</span><span class="fu">:</span> <span class="st">"社会服务"</span><span class="fu">,</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"evidence"</span><span class="fu">:</span> <span class="st">"养老服务站预约系统连续多日显示无名额；老人行动不便；希望增加上门服务"</span><span class="fu">,</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"uncertain"</span><span class="fu">:</span> <span class="kw">false</span><span class="fu">,</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"alternative_label"</span><span class="fu">:</span> <span class="st">"交通出行"</span></span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>这个结果可以整理为结构化记录：</p>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>llm_example_result <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">doc_id =</span> <span class="st">"LLM_DEMO_001"</span>,</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">label =</span> <span class="st">"社会服务"</span>,</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">evidence =</span> <span class="fu">paste</span>(</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"养老服务站预约系统连续多日显示无名额；"</span>,</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"老人行动不便；希望增加上门服务"</span></span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">uncertain =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">alternative_label =</span> <span class="st">"交通出行"</span></span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 即使主要类别明确，只要存在跨类别信息，</span></span>
+<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 也可以把记录送入人工抽查队列。</span></span>
+<span id="cb23-14"><a href="#cb23-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">needs_human_review =</span> uncertain <span class="sc">|</span> <span class="sc">!</span><span class="fu">is.na</span>(alternative_label)</span>
+<span id="cb23-15"><a href="#cb23-15" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb23-16"><a href="#cb23-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-17"><a href="#cb23-17" aria-hidden="true" tabindex="-1"></a>llm_example_result <span class="sc">|&gt;</span></span>
+<span id="cb23-18"><a href="#cb23-18" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 9%">
+<col style="width: 6%">
+<col style="width: 50%">
+<col style="width: 7%">
+<col style="width: 12%">
+<col style="width: 13%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">doc_id</th>
+<th style="text-align: left;">label</th>
+<th style="text-align: left;">evidence</th>
+<th style="text-align: left;">uncertain</th>
+<th style="text-align: left;">alternative_label</th>
+<th style="text-align: left;">needs_human_review</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">LLM_DEMO_001</td>
+<td style="text-align: left;">社会服务</td>
+<td style="text-align: left;">养老服务站预约系统连续多日显示无名额； 老人行动不便；希望增加上门服务</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">交通出行</td>
+<td style="text-align: left;">TRUE</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<section id="如何解释输出结果" class="level3" data-number="7.2.1">
+<h3 data-number="7.2.1" class="anchored" data-anchor-id="如何解释输出结果"><span class="header-section-number">7.2.1</span> 如何解释输出结果</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>字段</th>
+<th>本例结果</th>
+<th>解释</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>label</code></td>
+<td>社会服务</td>
+<td>居民最希望解决的是养老服务无名额和上门服务不足，属于主要诉求</td>
+</tr>
+<tr class="even">
+<td><code>evidence</code></td>
+<td>三段原文证据</td>
+<td>证据直接来自原文，可以检查模型是否凭空补充事实</td>
+</tr>
+<tr class="odd">
+<td><code>uncertain</code></td>
+<td><code>false</code></td>
+<td>主要诉求比较清楚，不需要因为出现第二个问题就把主要类别判为不确定</td>
+</tr>
+<tr class="even">
+<td><code>alternative_label</code></td>
+<td>交通出行</td>
+<td>“共享单车堆积”是次要问题，保留它可以避免跨部门信息完全丢失</td>
+</tr>
+<tr class="odd">
+<td><code>needs_human_review</code></td>
+<td><code>true</code></td>
+<td>这是根据结构化字段生成的工作流变量，表示该记录包含跨类别信息，适合人工抽查</td>
+</tr>
+</tbody>
+</table>
+<p>如果研究目的只要求每条诉求保留一个主要类别，上述输出可以编码为“社会服务”；如果研究关注跨部门协同，则应把“社会服务”和“交通出行”都保留下来，改为多标签数据。由此可见，LLM输出的解释仍然要服从研究问题和代码本，不能由模型自行决定最终的数据结构。</p>
+<p>这个例子还说明，<code>uncertain = false</code>与<code>needs_human_review = true</code>并不矛盾：模型可以对主要类别有较高把握，但研究者仍可根据备选类别、高风险类别或随机抽样规则要求复核。</p>
+</section>
+<section id="为什么要求结构化输出" class="level3" data-number="7.2.2">
+<h3 data-number="7.2.2" class="anchored" data-anchor-id="为什么要求结构化输出"><span class="header-section-number">7.2.2</span> 为什么要求结构化输出</h3>
+<p>固定JSON字段可以保留预测类别、证据、不确定性和备选类别，便于批量检查。仅让模型“分析一下这条投诉”会得到格式不一的长段文字，难以转化为可重复的数据处理流程。</p>
+</section>
+</section>
+<section id="llm编码仍然需要测试集" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="llm编码仍然需要测试集"><span class="header-section-number">7.3</span> LLM编码仍然需要测试集</h2>
+<p>LLM评价可以沿用前面的监督分类流程：</p>
+<ol type="1">
+<li>先由两名研究者制定代码本并独立标注一批文本；</li>
+<li>解决分歧，形成冻结的参考测试集；</li>
+<li>固定模型名称、版本、提示词和参数；</li>
+<li>在测试集上计算混淆矩阵、每类召回率和精确率；</li>
+<li>优先复核<code>uncertain = true</code>及高风险类别；</li>
+<li>修改提示词后必须重新评价，并记录版本变化。</li>
+</ol>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+真实政务文本的隐私边界
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>12345诉求可能包含姓名、电话、地址、疾病、家庭困难和纠纷信息。未经授权，不应把原始敏感文本上传到公共在线模型。演示应使用模拟或充分脱敏数据；正式项目应核查数据授权、部署方式、日志保存和第三方服务条款。</p>
+</div>
+</div>
+</section>
+</section>
+<section id="从自动输出回到研究设计" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> 从自动输出回到研究设计</h1>
+<section id="不同输出怎样进入公共管理研究" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="不同输出怎样进入公共管理研究"><span class="header-section-number">8.1</span> 不同输出怎样进入公共管理研究</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>自动文本输出</th>
+<th>可以形成的研究变量</th>
+<th>公共管理研究示例</th>
+<th>不能直接推出什么</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>文档主题比例</td>
+<td>某类问题在每月投诉中的占比</td>
+<td>环境投诉是否在督察后上升？</td>
+<td>不能直接说明环境质量恶化</td>
+</tr>
+<tr class="even">
+<td>自动分类标签</td>
+<td>各区县、渠道、时段的诉求数量</td>
+<td>哪些地区养老服务诉求更集中？</td>
+<td>不能直接说明居民总体需求率</td>
+</tr>
+<tr class="odd">
+<td>不确定性标记</td>
+<td>需要人工复核的文本比例</td>
+<td>哪些类别边界最模糊？</td>
+<td>不能把高不确定性等同于问题严重</td>
+</tr>
+<tr class="even">
+<td>误分类模式</td>
+<td>类别间混淆和编码盲点</td>
+<td>部门职责边界是否与居民表达不一致？</td>
+<td>不能自动证明部门协同不足</td>
+</tr>
+<tr class="odd">
+<td>语义证据片段</td>
+<td>典型表达、政策工具或回应方式</td>
+<td>政府回应是程序性还是实质性？</td>
+<td>不能脱离完整语境作因果判断</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="一个完整的研究例子" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="一个完整的研究例子"><span class="header-section-number">8.2</span> 一个完整的研究例子</h2>
+<p>假设研究问题是：</p>
+<blockquote class="blockquote">
+<p>“环保督察是否改变了地方政府对环境投诉的响应？”</p>
+</blockquote>
+<p>文本分析可以承担：</p>
+<ol type="1">
+<li>用人工编码样本训练分类器，识别环境投诉；</li>
+<li>将投诉按城市—月份汇总，构造环境投诉数量或占比；</li>
+<li>从答复文本中识别“现场检查”“责令整改”等回应方式；</li>
+<li>抽样核查自动标签和回应方式；</li>
+<li>再把文本变量与督察时间、地区和办理结果连接。</li>
+</ol>
+<p>如果要判断督察的因果影响，还需要对照组、平行趋势和适当的DID设计。文本分类只是测量环节，不自动提供因果识别。</p>
+</section>
+</section>
+<section id="方法审计清单" class="level1" data-number="9">
+<h1 data-number="9"><span class="header-section-number">9</span> 方法审计清单</h1>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>环节</th>
+<th>必须回答的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>研究问题</td>
+<td>是探索未知主题，还是预测已知类别？</td>
+</tr>
+<tr class="even">
+<td>文本来源</td>
+<td>哪些人、部门或平台产生文本？谁没有进入数据？</td>
+</tr>
+<tr class="odd">
+<td>分析单位</td>
+<td>一条诉求、一段话、一次办理过程还是城市—月份？</td>
+</tr>
+<tr class="even">
+<td>预处理</td>
+<td>哪些词被删除、合并或保留？是否改变含义？</td>
+</tr>
+<tr class="odd">
+<td>主题模型</td>
+<td>主题数如何选择？主题是否稳定？怎样命名？</td>
+</tr>
+<tr class="even">
+<td>人工标签</td>
+<td>代码本是否清晰？标注者是否一致？</td>
+</tr>
+<tr class="odd">
+<td>分类评价</td>
+<td>是否保留测试集？是否报告每类错误？</td>
+</tr>
+<tr class="even">
+<td>LLM使用</td>
+<td>模型、提示词和版本是否记录？敏感数据是否合规？</td>
+</tr>
+<tr class="odd">
+<td>原文验证</td>
+<td>是否检查代表性文本、边界案例和错误案例？</td>
+</tr>
+<tr class="even">
+<td>推断边界</td>
+<td>输出支持描述、测量、相关还是因果结论？</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+核心结论
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>主题模型帮助发现可能存在的结构，分类模型帮助重复执行已定义的编码，LLM帮助处理复杂语境；三者都不能替代清晰概念、人工验证和研究设计。</strong></p>
+</div>
+</div>
+</section>
+<section id="综合检查" class="level1" data-number="10">
+<h1 data-number="10"><span class="header-section-number">10</span> 综合检查</h1>
+<ol type="1">
+<li>已经有稳定业务类别时，为什么不应直接使用主题模型代替分类模型？</li>
+<li>主题编号为什么不能直接命名为“环境”“交通”等？</li>
+<li>一项分类模型总体准确率很高，为什么仍要检查每类召回率？</li>
+<li>误分类原文能够帮助发现哪些研究设计问题？</li>
+<li>LLM输出带有解释文字，为什么仍需要人工测试集？</li>
+<li>文本分类结果进入DID模型后，文本模型是否自动获得因果解释？</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+参考答案
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-13" class="callout-13-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>主题模型发现共现结构，主题不一定对应既定业务类别；已有稳定类别时应使用人工标签开展监督分类；</li>
+<li>主题编号只是计算机内部索引，可能随随机种子改变，必须根据高概率词和代表性原文命名；</li>
+<li>类别不平衡时，高频类别可能主导准确率，少数但重要类别仍可能被大量漏判；</li>
+<li>可以发现类别边界重叠、词汇跨领域、训练样本不足、预处理错误和人工标签错误；</li>
+<li>流畅解释不等于判断正确，测试集用于量化错误、比较版本并识别系统性偏差；</li>
+<li>不能。文本分类只负责构造变量，DID是否具有因果解释取决于处理定义、对照组、平行趋势和其他识别假设。</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="附录a主题模型的进一步验证" class="level1" data-number="11">
+<h1 data-number="11"><span class="header-section-number">11</span> 附录A：主题模型的进一步验证</h1>
+<p>正式研究至少应增加以下检查：</p>
+<ol type="1">
+<li>比较不同主题数<span class="math inline">\(K\)</span>的结果；</li>
+<li>更换随机种子，检查核心主题是否重复出现；</li>
+<li>检查主题一致性、排他性和代表性文本；</li>
+<li>由两名研究者独立命名主题并讨论差异；</li>
+<li>检查主题是否被模板、地名或格式词主导；</li>
+<li>报告预处理、词表、模型参数和软件版本。</li>
+</ol>
+<p>下面代码可以用不同随机种子重新拟合，检查高概率词是否大幅变化：</p>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>lda_seed_2027 <span class="ot">&lt;-</span> topicmodels<span class="sc">::</span><span class="fu">LDA</span>(</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  complaint_dtm,</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">k =</span> <span class="dv">4</span>,</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">"Gibbs"</span>,</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">control =</span> <span class="fu">list</span>(<span class="at">seed =</span> <span class="dv">2027</span>, <span class="at">burnin =</span> <span class="dv">500</span>, <span class="at">iter =</span> <span class="dv">1200</span>, <span class="at">thin =</span> <span class="dv">50</span>)</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>tidytext<span class="sc">::</span><span class="fu">tidy</span>(lda_seed_2027, <span class="at">matrix =</span> <span class="st">"beta"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(topic) <span class="sc">|&gt;</span></span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_max</span>(beta, <span class="at">n =</span> <span class="dv">7</span>, <span class="at">with_ties =</span> <span class="cn">FALSE</span>)</span></code><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="附录b真实中文文本的分词选择" class="level1" data-number="12">
+<h1 data-number="12"><span class="header-section-number">12</span> 附录B：真实中文文本的分词选择</h1>
+<p>示例词表用于保证结果稳定复现，但真实项目不能只保留研究者事先知道的词。可以采用以下流程：</p>
+<ol type="1">
+<li>使用中文分词器生成较完整的候选词；</li>
+<li>加入公共管理领域自定义词典；</li>
+<li>保留“数字政府”“养老服务”等多词短语；</li>
+<li>建立并公开停用词表；</li>
+<li>人工抽查分词结果；</li>
+<li>比较不同分词方案是否改变主题和分类结果。</li>
+</ol>
+</section>
+<section id="附录c什么时候不需要llm" class="level1" data-number="13">
+<h1 data-number="13"><span class="header-section-number">13</span> 附录C：什么时候不需要LLM</h1>
+<p>以下情况下，传统方法往往更合适：</p>
+<ul>
+<li>类别少、关键词稳定且透明性要求高：使用词典；</li>
+<li>已有大量可靠人工标签：使用传统监督分类器；</li>
+<li>只需要词频、趋势或关键词语境：不需要LLM；</li>
+<li>数据敏感且没有合规部署环境：不要上传外部模型；</li>
+<li>结果必须长期稳定复现：优先选择版本可固定的方法。</li>
+</ul>
+</section>
+<section id="附录d参考文献" class="level1" data-number="14">
+<h1 data-number="14"><span class="header-section-number">14</span> 附录D：参考文献</h1>
+<ul>
+<li>冯国强（2024）。增长目标对地方环保注意力分配的影响研究。《公共管理评论》，6（4），230–255。<a href="https://doi.org/10.26599/CPAR.2024.9680410" class="uri">https://doi.org/10.26599/CPAR.2024.9680410</a></li>
+<li>李智超（2024）。政府政策注意力：我国多层级政府工作报告（2003—2023年）的议题与演化。《行政论坛》（6），82–92。</li>
+<li>Anastasopoulos, L. J., &amp; Whitford, A. B. (2019). Machine Learning for Public Administration Research, With Application to Organizational Reputation. <em>Journal of Public Administration Research and Theory, 29</em>(3), 491–510. <a href="https://doi.org/10.1093/jopart/muy060" class="uri">https://doi.org/10.1093/jopart/muy060</a></li>
+<li>Grimmer, J., &amp; Stewart, B. M. (2013). Text as Data: The Promise and Pitfalls of Automatic Content Analysis Methods for Political Texts. <em>Political Analysis, 21</em>(3), 267–297. <a href="https://doi.org/10.1093/pan/mps028" class="uri">https://doi.org/10.1093/pan/mps028</a></li>
+<li>Hollibaugh, G. E., Jr.&nbsp;(2019). The Use of Text as Data Methods in Public Administration: A Review and an Application to Agency Priorities. <em>Journal of Public Administration Research and Theory, 29</em>(3), 474–490. <a href="https://doi.org/10.1093/jopart/muy045" class="uri">https://doi.org/10.1093/jopart/muy045</a></li>
+<li>Roberts, M. E., Stewart, B. M., Tingley, D., Lucas, C., Leder-Luis, J., Gadarian, S. K., Albertson, B., &amp; Rand, D. G. (2014). Structural Topic Models for Open-Ended Survey Responses. <em>American Journal of Political Science, 58</em>(4), 1064–1082. <a href="https://doi.org/10.1111/ajps.12103" class="uri">https://doi.org/10.1111/ajps.12103</a></li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "已复制");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "已复制");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

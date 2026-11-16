@@ -2062,7 +2062,7 @@
     "href": "bigdata/index.html#课程学习模块",
     "title": "公共管理大数据分析",
     "section": "课程学习模块",
-    "text": "课程学习模块\n\n一、基础：从公共问题到数据\n这一部分建立课程的基本数据分析工作流，重点不是单纯学习软件操作，而是形成可重复、可解释的公共管理数据分析习惯。\n\n课程介绍\nR语言基础\n数据收集与预处理\n数据描述与可视化\n\n\n\n二、预测：从统计模型到机器学习\n这一部分介绍机器学习的基本思想，并通过回归、树模型和集成学习理解预测、模型评价、过拟合与变量重要性等核心问题。\n\n机器学习基础\n有监督学习：回归模型\n有监督学习：决策树与装袋\n有监督学习：随机森林与梯度提升\n\n\n学习重点： 不只是“如何运行模型”，更要回答：\n为什么使用这个模型？模型表现如何？分析结果能够支持怎样的公共管理解释？\n\n\n\n三、公共管理计算方法\n这一部分逐步引入更具有公共管理研究特色的方法。部分专题将在本学期教学过程中持续补充和更新。\n\n文本分析与自然语言处理\n政策文件、政府工作报告、公众投诉、网络舆情和访谈材料都可以转化为可分析的文本数据。\n计划内容： 文本预处理、词频与 TF-IDF、主题分析、文本分类、Embedding 与大语言模型辅助文本分析。\n\n课程页面建设中，将随教学进度更新。\n\n\n\n空间数据分析\n公共服务供给、环境污染、人口流动和区域发展等公共管理问题往往具有明显的空间特征。\n\n空间数据分析基础\n空间数据分析模型\n\n\n\n网络分析\n政府部门协同、政策共同发文、组织合作和政策扩散等问题都可以从“关系结构”的角度进行分析。\n计划内容： 网络数据、中心性、凝聚子群、网络可视化，以及公共管理中的协同治理网络分析。\n\n课程页面建设中，将随教学进度更新。\n\n\n\n因果推断与政策评估\n预测能够回答“什么可能发生”，而公共政策研究还需要进一步回答“政策是否真正产生了影响”。\n计划内容： 反事实思维、选择偏差、DID、RDD、匹配方法与合成控制等。\n\n课程页面建设中，将随教学进度更新。"
+    "text": "课程学习模块\n\n一、基础：从公共问题到数据\n这一部分建立课程的基本数据分析工作流，重点不是单纯学习软件操作，而是形成可重复、可解释的公共管理数据分析习惯。\n\n课程介绍\nR语言基础\n数据收集与预处理\n数据描述与可视化\n\n\n\n二、预测：从统计模型到机器学习\n这一部分介绍机器学习的基本思想，并通过回归、树模型和集成学习理解预测、模型评价、过拟合与变量重要性等核心问题。\n\n机器学习基础\n有监督学习：回归模型\n有监督学习：决策树与装袋\n有监督学习：随机森林与梯度提升\n\n\n学习重点： 不只是“如何运行模型”，更要回答：\n为什么使用这个模型？模型表现如何？分析结果能够支持怎样的公共管理解释？\n\n\n\n三、公共管理计算方法\n这一部分逐步引入更具有公共管理研究特色的方法。部分专题将在本学期教学过程中持续补充和更新。\n\n文本分析与自然语言处理\n政策文件、政府工作报告、公众投诉、网络舆情和访谈材料都可以转化为可分析的文本数据。\n\n文本分析（一）：从政策文本到可验证的数据证据\n文本分析（二）：从主题发现到自动分类与LLM辅助审计\n\n\n\n空间数据分析\n公共服务供给、环境污染、人口流动和区域发展等公共管理问题往往具有明显的空间特征。\n\n空间数据分析基础\n空间数据分析模型\n\n\n\n网络分析\n政府部门协同、政策共同发文、组织合作和政策扩散等问题都可以从“关系结构”的角度进行分析。\n计划内容： 网络数据、中心性、凝聚子群、网络可视化，以及公共管理中的协同治理网络分析。\n\n课程页面建设中，将随教学进度更新。\n\n\n\n因果推断与政策评估\n预测能够回答“什么可能发生”，而公共政策研究还需要进一步回答“政策是否真正产生了影响”。\n计划内容： 反事实思维、选择偏差、DID、RDD、匹配方法与合成控制等。\n\n课程页面建设中，将随教学进度更新。"
   },
   {
     "objectID": "bigdata/index.html#课程项目",
@@ -3771,5 +3771,292 @@
     "title": "机器学习（四）：随机森林与梯度提升",
     "section": "10.1 离堂检查",
     "text": "10.1 离堂检查\n\n随机森林为什么在每个节点只提供部分候选特征？\nOOB误差为什么不能完全替代未来时间测试？\n学习率降低后，树的数量一般需要怎样调整？\n某变量排列重要性最高，能否证明优先治理它最有效？\n为什么ROC AUC较高时，精确率仍可能很低？\n为什么不能根据最终测试期反复修改预警阈值？\n\n下一部分可进入无监督学习或文本分析：当没有明确结果标签时，如何从公共管理数据中发现结构与主题。"
+  },
+  {
+    "objectID": "bigdata/textanalysis/textanalysis01.html",
+    "href": "bigdata/textanalysis/textanalysis01.html",
+    "title": "文本分析（一）：从政策文本到可验证的数据证据",
+    "section": "",
+    "text": "本讲的核心问题\n\n\n\n我们不是为了“数词”而数词，而是要回答：\n\n如何把政府报告、政策文件、公众留言等非结构化文本，转化为可核查、可比较、可解释的公共管理证据？"
+  },
+  {
+    "objectID": "bigdata/textanalysis/textanalysis01.html#四类常见研究问题",
+    "href": "bigdata/textanalysis/textanalysis01.html#四类常见研究问题",
+    "title": "文本分析（一）：从政策文本到可验证的数据证据",
+    "section": "2.1 四类常见研究问题",
+    "text": "2.1 四类常见研究问题\n\n\n\n\n\n\n\n\n研究目的\n公共管理问题示例\n可采用的入门方法\n\n\n\n\n描述“关注什么”\n各地政府对养老服务的关注是否上升？\n词频、词典计数、TF–IDF\n\n\n比较“怎样表达”\n不同部门如何界定同一个政策问题？\n关键词语境、共现、框架词典\n\n\n识别“属于哪类”\n哪些投诉属于环境、交通或公共服务问题？\n人工编码、监督分类\n\n\n发现“潜在主题”\n大量政策文件主要包含哪些议题？\n主题模型及其验证\n\n\n\n\n\n\n\n\n\n先有研究问题，再选文本方法\n\n\n\n“我有一批文本，能做什么模型？”通常不是好的研究起点。更好的顺序是：\n公共管理问题 → 理论概念 → 文本来源 → 分析单位 → 测量规则 → 验证方式。"
+  },
+  {
+    "objectID": "bigdata/textanalysis/textanalysis01.html#可供模仿的研究案例",
+    "href": "bigdata/textanalysis/textanalysis01.html#可供模仿的研究案例",
+    "title": "文本分析（一）：从政策文本到可验证的数据证据",
+    "section": "3.1 可供模仿的研究案例",
+    "text": "3.1 可供模仿的研究案例\n\n\n\n\n\n\n\n\n\n论文\n文本数据与研究问题\n主要方法\n可以模仿什么\n\n\n\n\n李智超（2024）\n2003—2023年6,086份多层级政府工作报告；不同层级、议题、时间和地区的政策注意力如何演化？\nLDA主题模型与多维统计比较\n将文本主题比例转化为“政策注意力”，再比较层级共变、地区差异和议题挤出\n\n\n冯国强（2024）\n地方政府工作报告；增长目标压力是否挤压地方政府的环保注意力？\n文本挖掘、注意力测量与计量模型\n先从报告中构造环保注意力指标，再与增长目标、官员激励和治理结果连接\n\n\nHollibaugh（2019）\n美国医疗保险与医疗补助服务中心发布的大量文件；政府机构的政策优先事项如何变化？\n主题模型与文档协变量\n用多年政府文件测量“政策注意力”，再与时间、领导更替等变量比较\n\n\nAnastasopoulos & Whitford（2019）\n13个美国联邦行政机构的推文；如何测量行政机构的组织声誉？\n机器学习与文本分类\n先人工标注一部分文本，再训练分类器测量理论概念；必须检查测量效度\n\n\nLaver、Benoit & Garry（2003）\n政党宣言与立法演讲；如何从词语使用中估计政策立场？\nWordscores文本标度\n用有已知立场的参照文本，估计新文本在政策维度上的相对位置\n\n\nRoberts等（2014）\n开放式问卷与实验回答；受访者讨论了哪些主题，主题是否随个体特征或处理条件变化？\n结构主题模型（STM）\n将文档元数据纳入主题分析，并把主题结果重新连接到研究设计\n\n\nNowlin（2016）\n1975—2012年美国国会关于乏核燃料的听证证词；政策问题如何被不同维度定义？\nLDA主题模型与效度检验\n用主题模型发现问题定义，同时用关键政策变化检验结果是否具有构念效度\n\n\nSchiff（2024）\n约500万条公众AI相关推文及国会议员信息；公众的议题框架是否影响政策制定者注意力？\n词典/文本测量与时间序列模型\n先把文本转成“框架注意力”的时间序列，再检验不同政策参与者之间的动态关系\n\n\n\n这些研究覆盖了不同层次的任务：\n\n描述：某类议题出现了多少；\n测量：把组织声誉、政策立场、问题框架等概念变成变量；\n比较：跨机构、跨群体或跨时间比较；\n解释：将文本变量与组织、制度或政策过程变量连接；\n验证：通过人工编码、原文抽查、外部事件或替代测量检查结果。\n\n\n\n\n\n\n\n方法论文带来的共同提醒\n\n\n\nGrimmer与Stewart（2013）指出，自动文本分析可以降低处理大规模文本的成本，但不能替代细读，而且需要针对具体问题做充分验证。Wilkerson与Casas（2017）也把研究设计、预处理、分析和验证看作相互连接的阶段。\n因此，本课程不会把词频图或主题模型图直接当作最终结论。"
+  },
+  {
+    "objectID": "bigdata/textanalysis/textanalysis01.html#文献拆解",
+    "href": "bigdata/textanalysis/textanalysis01.html#文献拆解",
+    "title": "文本分析（一）：从政策文本到可验证的数据证据",
+    "section": "3.2 文献拆解",
+    "text": "3.2 文献拆解\n冯国强（2024）的研究，要沿着下面的证据链观察。\n\n\n\n\n\n\n\n\n拆解步骤\n论文中的具体做法\n本讲需要理解的要点\n\n\n\n\n研究问题\n增长目标压力是否挤压地方环保注意力？\n问题不是“报告里有哪些词”，而是多任务压力如何改变政府注意力分配\n\n\n理论概念\n增长目标压力、环保注意力、官员激励\n文本方法主要承担“测量环保注意力”的任务，并不替代理论\n\n\n文本数据\n地方政府工作报告\n报告是政府公开表达政策优先事项的制度化文本，但不等于实际投入和治理绩效\n\n\n文本输出\n从报告中构造地方政府环保注意力指标\n词频或文本比例被进一步转化为“城市—年份”变量\n\n\n后续分析\n将环保注意力与增长目标、官员特征等变量连接\n文本输出可以进入回归、面板分析或因果识别设计\n\n\n有效性检查\n检查注意力指标是否真正代表环保关注\n必须说明词典、文本范围、人工核查和替代指标\n\n\n\n\n\n\n\n\n\n如果换成学生熟悉的中国公共管理问题\n\n\n\n\n\n\n养老服务：用政府工作报告测量养老注意力，再与老龄化率、养老财政支出或设施供给比较；\n应急管理：用应急预案、工作报告和事故通报测量风险关注，再分析重大事件前后的变化；\n生态治理：用政府报告构造环保注意力，与增长目标压力、空气污染或环保督察连接；\n公众诉求回应：用12345答复文本识别回应方式，再与办结时间和满意度连接。\n\n这些设计的共同点是：文本不是研究终点，而是理论概念的一个测量来源。"
+  },
+  {
+    "objectID": "bigdata/textanalysis/textanalysis01.html#五个核心概念",
+    "href": "bigdata/textanalysis/textanalysis01.html#五个核心概念",
+    "title": "文本分析（一）：从政策文本到可验证的数据证据",
+    "section": "4.1 五个核心概念",
+    "text": "4.1 五个核心概念\n文档（document）\n一份具有边界的文本，例如一份政府工作报告、一条投诉或一段开放式问卷回答。\n语料库（corpus）\n为特定研究问题收集的一组文档。\n分析单位（unit of analysis）\n研究中被比较的单位。它可能是一份报告、一段话、一条留言，也可能是“城市—年份”。\n词项（token）\n文本被拆分或识别后的基本单元，例如“数字政府”“养老服务”。中文分析中，一个词项可能包含多个汉字。\n文档特征（metadata）\n不属于正文、但描述文档的信息，例如城市、年份、部门、政策层级、发文日期和文本来源。\n\n\n\n\n\n\n经常被忽略的决定\n\n\n\n同一份报告按“全文”分析，回答的是整体注意力；按“段落”分析，回答的是不同政策议题如何出现；按“句子”分析，则更适合识别具体政策工具或行动承诺。\n分析单位不同，结论也会不同。"
+  },
+  {
+    "objectID": "bigdata/textanalysis/textanalysis01.html#文本不是对现实的直接复制",
+    "href": "bigdata/textanalysis/textanalysis01.html#文本不是对现实的直接复制",
+    "title": "文本分析（一）：从政策文本到可验证的数据证据",
+    "section": "4.2 文本不是对现实的直接复制",
+    "text": "4.2 文本不是对现实的直接复制\n政府文件中的高频词，可能表示：\n\n政府高度重视；\n上级政策要求反复表述；\n某种固定写作模板；\n某项工作问题突出；\n某个概念的名称更长或同义词更多。\n\n所以“出现次数更多”不必然等于“实际投入更多”或“政策效果更好”。"
+  },
+  {
+    "objectID": "bigdata/textanalysis/textanalysis01.html#生成模拟语料库",
+    "href": "bigdata/textanalysis/textanalysis01.html#生成模拟语料库",
+    "title": "文本分析（一）：从政策文本到可验证的数据证据",
+    "section": "5.1 生成模拟语料库",
+    "text": "5.1 生成模拟语料库\n\n# 每个年份设置一个主要政策背景。\nyear_text &lt;- tibble::tribble(\n  ~year, ~year_emphasis,\n  2019, \"优化营商环境，稳定就业服务，提升基本公共服务供给水平。\",\n  2020, \"完善应急管理和公共卫生体系，强化应急管理、基层医疗、社会救助和社区治理。\",\n  2021, \"推进数字政府建设和数据共享，扩大一网通办范围，提升数字政府服务能力。\",\n  2022, \"完善养老服务和托育服务，依托社区治理增加公共服务供给。\",\n  2023, \"推进绿色低碳转型，加强生态治理和空气质量改善，探索协同治理。\",\n  2024, \"发展人工智能，健全数据治理制度，深化数字政府建设和公共服务智能化。\"\n)\n\n# 三个虚构城市具有不同的政策重点。\ncity_text &lt;- tibble::tribble(\n  ~city, ~city_emphasis,\n  \"海州市\", \"推进港口绿色低碳发展，加强生态治理和空气质量改善。\",\n  \"河川市\", \"健全养老服务网络，提升社区治理和社会救助能力。\",\n  \"新城市\", \"支持科技创新，优化营商环境，推进数字政府和数据共享。\"\n)\n\n# crossing()生成“城市 × 年份”的完整组合，共18份文档。\npolicy_docs &lt;- tidyr::crossing(city_text, year_text) |&gt;\n  mutate(\n    doc_id = paste0(city, \"_\", year),\n    source = \"模拟政府工作报告\",\n    # 为三个典型“城市—年份”加入更具体的地方行动。\n    local_action = case_when(\n      city == \"海州市\" & year == 2023 ~\n        \"实施港区空气质量专项治理，扩大生态治理项目。\",\n      city == \"河川市\" & year == 2022 ~\n        \"新增社区养老服务中心，完善养老服务转介机制。\",\n      city == \"新城市\" & year == 2024 ~\n        \"建设人工智能政务平台，推动跨部门数据共享。\",\n      TRUE ~ \"完善公众参与和绩效评估机制。\"\n    ),\n    text_raw = paste0(\n      \"坚持以人民为中心，提高政府治理效能。\",\n      year_emphasis,\n      city_emphasis,\n      local_action,\n      \"持续提升群众获得感。\"\n    )\n  ) |&gt;\n  select(doc_id, city, year, source, text_raw)\n\n# 查看前6份文档及其元数据。\npolicy_docs |&gt;\n  slice_head(n = 6) |&gt;\n  knitr::kable()\n\n\n\n\n\n\n\n\n\n\n\ndoc_id\ncity\nyear\nsource\ntext_raw\n\n\n\n\n新城市_2019\n新城市\n2019\n模拟政府工作报告\n坚持以人民为中心，提高政府治理效能。优化营商环境，稳定就业服务，提升基本公共服务供给水平。支持科技创新，优化营商环境，推进数字政府和数据共享。完善公众参与和绩效评估机制。持续提升群众获得感。\n\n\n新城市_2020\n新城市\n2020\n模拟政府工作报告\n坚持以人民为中心，提高政府治理效能。完善应急管理和公共卫生体系，强化应急管理、基层医疗、社会救助和社区治理。支持科技创新，优化营商环境，推进数字政府和数据共享。完善公众参与和绩效评估机制。持续提升群众获得感。\n\n\n新城市_2021\n新城市\n2021\n模拟政府工作报告\n坚持以人民为中心，提高政府治理效能。推进数字政府建设和数据共享，扩大一网通办范围，提升数字政府服务能力。支持科技创新，优化营商环境，推进数字政府和数据共享。完善公众参与和绩效评估机制。持续提升群众获得感。\n\n\n新城市_2022\n新城市\n2022\n模拟政府工作报告\n坚持以人民为中心，提高政府治理效能。完善养老服务和托育服务，依托社区治理增加公共服务供给。支持科技创新，优化营商环境，推进数字政府和数据共享。完善公众参与和绩效评估机制。持续提升群众获得感。\n\n\n新城市_2023\n新城市\n2023\n模拟政府工作报告\n坚持以人民为中心，提高政府治理效能。推进绿色低碳转型，加强生态治理和空气质量改善，探索协同治理。支持科技创新，优化营商环境，推进数字政府和数据共享。完善公众参与和绩效评估机制。持续提升群众获得感。\n\n\n新城市_2024\n新城市\n2024\n模拟政府工作报告\n坚持以人民为中心，提高政府治理效能。发展人工智能，健全数据治理制度，深化数字政府建设和公共服务智能化。支持科技创新，优化营商环境，推进数字政府和数据共享。建设人工智能政务平台，推动跨部门数据共享。持续提升群众获得感。\n\n\n\n\n\n\n5.1.1 如何理解输出\n\n每一行是一份文档；\ndoc_id是唯一标识；\ncity和year是后续比较所需的文档特征；\ntext_raw保留原始文本，后续清理时不直接覆盖它。\n\n在真实研究中，这张表就是“语料库清单”。研究者应进一步保存文件网址、抓取日期、发布部门、行政层级和原始文件名。这样才能说明样本从哪里来、是否漏掉文件，并在结果异常时定位到原文。\n\n\n\n\n\n\n课堂检查点1\n\n\n\n请指出这份数据的：\n\n文档是什么？\n语料库是什么？\n当前分析单位是什么？\n如果要研究“政策工具”，是否应把全文改成句子或段落？\n\n\n\n\n\n\n\n\n\n参考答案\n\n\n\n\n\n\n文档是每个城市每一年的一份模拟工作报告；\n语料库是18份城市—年份报告的集合；\n当前分析单位是一份“城市—年份”报告；\n如果研究政策工具，最好把报告拆成句子或段落，因为一份全文可能同时包含规制、财政投入、信息公开和公共服务等多种工具。拆分后仍要保留doc_id，才能追溯到原报告。"
+  },
+  {
+    "objectID": "bigdata/textanalysis/textanalysis01.html#检查文档数量年份和缺失",
+    "href": "bigdata/textanalysis/textanalysis01.html#检查文档数量年份和缺失",
+    "title": "文本分析（一）：从政策文本到可验证的数据证据",
+    "section": "6.1 检查文档数量、年份和缺失",
+    "text": "6.1 检查文档数量、年份和缺失\n\naudit_result &lt;- policy_docs |&gt;\n  summarise(\n    n_documents = n(),                    # 文档总数\n    n_cities = n_distinct(city),          # 城市数量\n    first_year = min(year),               # 最早年份\n    last_year = max(year),                # 最晚年份\n    missing_text = sum(is.na(text_raw)),   # 正文缺失数\n    duplicated_id = sum(duplicated(doc_id))# 重复主键数\n  )\n\naudit_result |&gt;\n  knitr::kable()\n\n\n\n\n\n\n\n\n\n\n\n\nn_documents\nn_cities\nfirst_year\nlast_year\nmissing_text\nduplicated_id\n\n\n\n\n18\n3\n2019\n2024\n0\n0\n\n\n\n\n\n\n6.1.1 如何理解输出\n在本例中，理想结果应为：18份文档、3个城市、2019—2024年、正文无缺失、doc_id无重复。如果duplicated_id不为0，说明同一文档可能被重复导入；如果missing_text不为0，后续词项识别可能悄悄丢失样本。\n在具体研究中，这些输出应写入“样本构建流程”：初始获得多少文件、删除多少重复或空文件、最终保留多少城市—年份观测。它们不仅是技术检查，也是研究可重复性和样本选择透明度的一部分。"
+  },
+  {
+    "objectID": "bigdata/textanalysis/textanalysis01.html#用程序化规则阻止错误继续传播",
+    "href": "bigdata/textanalysis/textanalysis01.html#用程序化规则阻止错误继续传播",
+    "title": "文本分析（一）：从政策文本到可验证的数据证据",
+    "section": "6.2 用程序化规则阻止错误继续传播",
+    "text": "6.2 用程序化规则阻止错误继续传播\n\n# 条件不成立时，stopifnot()会立即停止渲染。\n# 这样可以避免带着错误数据继续生成“看起来正常”的图表。\nstopifnot(\n  !anyDuplicated(policy_docs$doc_id),\n  !any(is.na(policy_docs$text_raw)),\n  all(nchar(policy_docs$text_raw) &gt; 20)\n)"
+  },
+  {
+    "objectID": "bigdata/textanalysis/textanalysis01.html#建立领域词典",
+    "href": "bigdata/textanalysis/textanalysis01.html#建立领域词典",
+    "title": "文本分析（一）：从政策文本到可验证的数据证据",
+    "section": "8.1 建立领域词典",
+    "text": "8.1 建立领域词典\n\npolicy_dictionary &lt;- tibble::tribble(\n  ~term, ~category,\n  \"数字政府\", \"数字治理\",\n  \"数据共享\", \"数字治理\",\n  \"数据治理\", \"数字治理\",\n  \"人工智能\", \"数字治理\",\n  \"一网通办\", \"数字治理\",\n  \"养老服务\", \"民生服务\",\n  \"托育服务\", \"民生服务\",\n  \"社会救助\", \"民生服务\",\n  \"公共服务\", \"民生服务\",\n  \"就业服务\", \"民生服务\",\n  \"基层医疗\", \"民生服务\",\n  \"社区治理\", \"基层治理\",\n  \"基层治理\", \"基层治理\",\n  \"公众参与\", \"基层治理\",\n  \"协同治理\", \"基层治理\",\n  \"生态治理\", \"绿色发展\",\n  \"绿色低碳\", \"绿色发展\",\n  \"空气质量\", \"绿色发展\",\n  \"营商环境\", \"发展治理\",\n  \"科技创新\", \"发展治理\",\n  \"绩效评估\", \"政府管理\",\n  \"应急管理\", \"政府管理\"\n)\n\npolicy_dictionary |&gt;\n  arrange(category, term) |&gt;\n  knitr::kable()\n\n\n\n\nterm\ncategory\n\n\n\n\n科技创新\n发展治理\n\n\n营商环境\n发展治理\n\n\n公众参与\n基层治理\n\n\n协同治理\n基层治理\n\n\n基层治理\n基层治理\n\n\n社区治理\n基层治理\n\n\n应急管理\n政府管理\n\n\n绩效评估\n政府管理\n\n\n一网通办\n数字治理\n\n\n人工智能\n数字治理\n\n\n数字政府\n数字治理\n\n\n数据共享\n数字治理\n\n\n数据治理\n数字治理\n\n\n公共服务\n民生服务\n\n\n养老服务\n民生服务\n\n\n基层医疗\n民生服务\n\n\n就业服务\n民生服务\n\n\n托育服务\n民生服务\n\n\n社会救助\n民生服务\n\n\n生态治理\n绿色发展\n\n\n空气质量\n绿色发展\n\n\n绿色低碳\n绿色发展\n\n\n\n\n\n\n\n\n\n\n\n词典不是“客观真理”\n\n\n\n词典反映研究者对概念的定义。正式研究至少要报告：词项从哪里来、是否经过专家或人工样本检验、同义词如何处理、否定表达是否识别、不同版本是否改变结果。"
+  },
+  {
+    "objectID": "bigdata/textanalysis/textanalysis01.html#从每份文档中识别词项",
+    "href": "bigdata/textanalysis/textanalysis01.html#从每份文档中识别词项",
+    "title": "文本分析（一）：从政策文本到可验证的数据证据",
+    "section": "8.2 从每份文档中识别词项",
+    "text": "8.2 从每份文档中识别词项\n这一步要把“每行一份完整文档”的宽表，转换为“每行一次词项出现”的长表。转换过程分为四步：\n\n按词项长度排序，优先识别较长、含义更完整的短语；\n把词典组合成一个正则表达式；\n在每份文档中找出所有匹配项，暂时保存为列表列；\n展开列表列，并连接词典中的政策类别。\n\n\n# 第1步：按字符数从长到短排列词典。\n# 如果词典同时包含“数据”和“数据治理”，应优先匹配“数据治理”，\n# 避免先识别短词后破坏长短语的完整含义。\ndictionary_ordered &lt;- policy_dictionary |&gt;\n  arrange(desc(nchar(term)))\n\n# 第2步：把多个词项连接为一个正则表达式。\n# 正则表达式中的“|”表示“或者”。例如：\n# “数字政府|数据共享|养老服务”表示匹配其中任意一个词项。\n# 本例词典只包含普通中文短语，没有括号、加号等特殊正则字符，\n# 因此可以直接连接；正式研究若含特殊字符，应先进行转义处理。\ndictionary_pattern &lt;- paste(dictionary_ordered$term, collapse = \"|\")\n\npolicy_tokens &lt;- policy_docs |&gt;\n  # 第3步：只保留后续识别和分组统计需要的字段。\n  # transmute()与mutate()的区别是：它只保留这里明确列出的变量。\n  transmute(doc_id, city, year, text_clean) |&gt;\n  mutate(\n    # str_extract_all()查找一份文档中的“所有”匹配项。\n    # 一份文档通常会匹配多个词，因此term此时是一个列表列：\n    # 每一行仍是一份文档，但单元格中保存一个字符向量。\n    # 同一个词出现两次会被保留两次，方便后面统计真实出现次数。\n    term = str_extract_all(text_clean, dictionary_pattern)\n  ) |&gt;\n  # 第4步：把列表列向下展开。\n  # 展开后，每一行表示“某个词项在某份文档中的一次出现”。\n  # doc_id、city和year会自动复制到对应的每一行。\n  unnest_longer(term) |&gt;\n  # 根据term连接词典，添加category变量。\n  # 这样既能统计单个词，也能汇总“数字治理”“民生服务”等类别。\n  left_join(policy_dictionary, by = \"term\")\n\npolicy_tokens |&gt;\n  select(doc_id, city, year, term, category) |&gt;\n  slice_head(n = 12) |&gt;\n  knitr::kable()\n\n\n\n\ndoc_id\ncity\nyear\nterm\ncategory\n\n\n\n\n新城市_2019\n新城市\n2019\n营商环境\n发展治理\n\n\n新城市_2019\n新城市\n2019\n就业服务\n民生服务\n\n\n新城市_2019\n新城市\n2019\n公共服务\n民生服务\n\n\n新城市_2019\n新城市\n2019\n科技创新\n发展治理\n\n\n新城市_2019\n新城市\n2019\n营商环境\n发展治理\n\n\n新城市_2019\n新城市\n2019\n数字政府\n数字治理\n\n\n新城市_2019\n新城市\n2019\n数据共享\n数字治理\n\n\n新城市_2019\n新城市\n2019\n公众参与\n基层治理\n\n\n新城市_2019\n新城市\n2019\n绩效评估\n政府管理\n\n\n新城市_2020\n新城市\n2020\n应急管理\n政府管理\n\n\n新城市_2020\n新城市\n2020\n应急管理\n政府管理\n\n\n新城市_2020\n新城市\n2020\n基层医疗\n民生服务\n\n\n\n\n\n\n8.2.1 如何理解输出\n原来每行是一份文档；展开后，每行是某个词项在某份文档中的一次出现。这样的长表便于按城市、年份、词项类别进行统计。\n本次运行后，policy_tokens共有 168 行。这不是文档数量，而是18份文档中全部词典命中的总次数。如果同一份文档出现两次“数字政府”，长表中会保留两行，这是后面能够正确计算词频的原因。\n\n\n\n\n\n\n\n\n代码环节\n数据此时的形状\n为什么需要这一步\n\n\n\n\npolicy_docs\n一行一份文档\n保存原始分析单位和文档特征\n\n\nstr_extract_all()\n一行一份文档，term是列表列\n允许一份文档对应多个匹配词项\n\n\nunnest_longer()\n一行一次词项出现\n便于使用count()、group_by()等函数统计\n\n\nleft_join()\n每次词项出现附带政策类别\n可以同时开展词项层面与议题类别层面的分析\n\n\n\n\n\n8.2.2 查看一份文档是怎样被展开的\n\npolicy_tokens |&gt;\n  filter(doc_id == \"新城市_2024\") |&gt;\n  select(doc_id, term, category) |&gt;\n  knitr::kable()\n\n\n\n\ndoc_id\nterm\ncategory\n\n\n\n\n新城市_2024\n人工智能\n数字治理\n\n\n新城市_2024\n数据治理\n数字治理\n\n\n新城市_2024\n数字政府\n数字治理\n\n\n新城市_2024\n公共服务\n民生服务\n\n\n新城市_2024\n科技创新\n发展治理\n\n\n新城市_2024\n营商环境\n发展治理\n\n\n新城市_2024\n数字政府\n数字治理\n\n\n新城市_2024\n数据共享\n数字治理\n\n\n新城市_2024\n人工智能\n数字治理\n\n\n新城市_2024\n数据共享\n数字治理\n\n\n\n\n\n这个输出应当同时包含2024年的共同政策词项和新城市自身的重点词项，例如“人工智能”“数据治理”“数字政府”“数据共享”和“营商环境”。它说明词项识别既保留了时间信息，也保留了城市差异。\n在具体研究中，这张长表相当于“文本测量的底层记录”。后面的所有词频、比例和趋势都应能追溯到这里。研究者可以随机抽取若干行返回原文，检查词项是否被正确识别；如果误识别较多，就应先修改词典和规则，而不是继续运行更复杂的模型。\n\n\n\n\n\n\n课堂检查点2\n\n\n\n把词典中的“养老服务”暂时改成“养老”，重新运行后比较结果。思考：范围变宽以后，召回率可能提高，但误识别风险是否也会增加？\n\n\n\n\n\n\n\n\n参考答案\n\n\n\n\n\n使用“养老”可能识别“养老服务”“养老机构”“养老保险”等更多表达，减少漏检；但这些词对应的理论概念并不完全相同。例如，养老保险属于社会保障制度，养老服务更偏向服务供给。如果研究问题只关心养老服务，把它们合并会降低测量效度。\n正式研究可以先扩大词表提高召回率，再人工抽查语境，将不同含义分类，而不是仅凭一个宽泛关键词直接计数。"
+  },
+  {
+    "objectID": "bigdata/textanalysis/textanalysis01.html#统计总体词频",
+    "href": "bigdata/textanalysis/textanalysis01.html#统计总体词频",
+    "title": "文本分析（一）：从政策文本到可验证的数据证据",
+    "section": "9.1 统计总体词频",
+    "text": "9.1 统计总体词频\n\nterm_frequency &lt;- policy_tokens |&gt;\n  count(term, category, sort = TRUE)\n\nterm_frequency |&gt;\n  slice_head(n = 12) |&gt;\n  knitr::kable()\n\n\n\n\nterm\ncategory\nn\n\n\n\n\n公众参与\n基层治理\n15\n\n\n数字政府\n数字治理\n15\n\n\n绩效评估\n政府管理\n15\n\n\n社区治理\n基层治理\n12\n\n\n养老服务\n民生服务\n11\n\n\n数据共享\n数字治理\n10\n\n\n生态治理\n绿色发展\n10\n\n\n空气质量\n绿色发展\n10\n\n\n公共服务\n民生服务\n9\n\n\n社会救助\n民生服务\n9\n\n\n绿色低碳\n绿色发展\n9\n\n\n营商环境\n发展治理\n9\n\n\n\n\n\n\ntop_terms &lt;- term_frequency |&gt;\n  slice_max(n, n = 10, with_ties = FALSE) |&gt;\n  mutate(term = reorder(term, n))\n\nggplot(top_terms, aes(x = n, y = term, fill = category)) +\n  geom_col(show.legend = TRUE) +\n  labs(\n    title = \"模拟政策文本中的高频政策词项\",\n    subtitle = \"词频反映文本中的出现次数，不直接代表财政投入或政策绩效\",\n    x = \"出现次数\",\n    y = NULL,\n    fill = \"词项类别\"\n  )\n\n\n\n\n\n\n\n\n\n9.1.1 如何解释词频\n可以说：\n\n在这组模拟报告中，“公共服务”等词项出现较多，说明它们在语料库中被反复表达。\n\n不应直接说：\n\n出现次数最多，所以政府在该领域投入最多，政策效果也最好。\n\n从“说了什么”推到“做了什么”或“效果如何”，需要财政支出、政策工具、项目执行或绩效数据等额外证据。"
+  },
+  {
+    "objectID": "bigdata/textanalysis/textanalysis01.html#词频结果可以怎样用于研究",
+    "href": "bigdata/textanalysis/textanalysis01.html#词频结果可以怎样用于研究",
+    "title": "文本分析（一）：从政策文本到可验证的数据证据",
+    "section": "9.2 词频结果可以怎样用于研究",
+    "text": "9.2 词频结果可以怎样用于研究\n词频最适合承担三类任务：\n\n探索语料库：快速发现反复出现的议题，为后续词典或人工编码提供线索；\n描述总体结构：比较民生、数字治理、绿色发展等议题在全部文本中的相对可见度；\n形成待解释现象：发现某词突然增加后，返回原文并结合政策事件提出解释。\n\n但总体词频会把城市和年份混合在一起。例如，“养老服务”总体次数较多，可能只是河川市长期反复使用，并不表示所有城市都同样重视。因此，研究中通常需要继续做分组统计或标准化。"
+  },
+  {
+    "objectID": "bigdata/textanalysis/textanalysis01.html#先理解三个公式",
+    "href": "bigdata/textanalysis/textanalysis01.html#先理解三个公式",
+    "title": "文本分析（一）：从政策文本到可验证的数据证据",
+    "section": "10.1 先理解三个公式",
+    "text": "10.1 先理解三个公式\n设 \\(n_{t,d}\\) 为词项 \\(t\\) 在年份 \\(d\\) 中出现的次数，\\(D\\)为年份总数，\\(df_t\\)为包含词项\\(t\\)的年份数：\n\\[\nTF_{t,d}=\\frac{n_{t,d}}{\\sum_k n_{k,d}}\n\\]\n\\[\nIDF_t=\\log\\left(\\frac{D}{df_t}\\right)\n\\]\n\\[\nTFIDF_{t,d}=TF_{t,d}\\times IDF_t\n\\]\n三个量分别回答不同问题：\n\nTF：这个词在当年全部词典命中中占多大比例？\nIDF：这个词在跨年份比较中是否稀有？\nTF–IDF：这个词是否既在当年突出，又能把当年与其他年份区分开？\n\n这里把同一年三个城市的文本合并成一个“年份文档组”。因此结果回答的是“哪些词能够区分年份”，而不是“哪些词能够区分单份报告”。如果研究问题改为城市差异，就应把year改成city；如果研究城市—年份差异，则应使用doc_id。\n\n# 第1步：统计每个词项在每个年份出现多少次，得到n。\nyear_term_count &lt;- policy_tokens |&gt;\n  count(year, term, sort = TRUE)\n\n# 第2步：记录比较对象的总数D。本例共有6个年份。\nn_years &lt;- n_distinct(policy_docs$year)\n\nyear_tfidf &lt;- year_term_count |&gt;\n  # 第3步：在每个年份内部计算TF。\n  # 分母sum(n)是当年所有词典词项的命中总次数。\n  group_by(year) |&gt;\n  mutate(\n    tf = n / sum(n)  # 该词出现次数 ÷ 当年全部匹配词项数\n  ) |&gt;\n  # 结束“按年份分组”，避免下一步仍在年份内部计算。\n  ungroup() |&gt;\n  # 第4步：改为按词项分组，计算该词出现过多少个年份。\n  group_by(term) |&gt;\n  mutate(\n    df = n_distinct(year),     # 该词出现过的年份数\n    idf = log(n_years / df),   # 出现年份越少，IDF越高\n    tf_idf = tf * idf\n  ) |&gt;\n  # 计算结束后取消分组，便于排序和筛选。\n  ungroup()\n\n# 第5步：每个年份保留TF–IDF最高的3个词项。\ntop_tfidf &lt;- year_tfidf |&gt;\n  group_by(year) |&gt;\n  slice_max(tf_idf, n = 3, with_ties = FALSE) |&gt;\n  ungroup() |&gt;\n  arrange(year, desc(tf_idf))\n\ntop_tfidf |&gt;\n  select(year, term, n, tf, df, idf, tf_idf) |&gt;\n  mutate(across(c(tf, idf, tf_idf), ~ round(.x, 3))) |&gt;\n  knitr::kable()\n\n\n\n\nyear\nterm\nn\ntf\ndf\nidf\ntf_idf\n\n\n\n\n2019\n就业服务\n3\n0.120\n1\n1.792\n0.215\n\n\n2019\n公共服务\n3\n0.120\n3\n0.693\n0.083\n\n\n2019\n营商环境\n4\n0.160\n6\n0.000\n0.000\n\n\n2020\n应急管理\n6\n0.194\n1\n1.792\n0.347\n\n\n2020\n基层医疗\n3\n0.097\n1\n1.792\n0.173\n\n\n2020\n社会救助\n4\n0.129\n6\n0.000\n0.000\n\n\n2021\n一网通办\n3\n0.107\n1\n1.792\n0.192\n\n\n2021\n数字政府\n7\n0.250\n6\n0.000\n0.000\n\n\n2021\n数据共享\n4\n0.143\n6\n0.000\n0.000\n\n\n2022\n托育服务\n3\n0.107\n1\n1.792\n0.192\n\n\n2022\n公共服务\n3\n0.107\n3\n0.693\n0.074\n\n\n2022\n养老服务\n6\n0.214\n6\n0.000\n0.000\n\n\n2023\n协同治理\n3\n0.107\n1\n1.792\n0.192\n\n\n2023\n生态治理\n5\n0.179\n6\n0.000\n0.000\n\n\n2023\n空气质量\n5\n0.179\n6\n0.000\n0.000\n\n\n2024\n人工智能\n4\n0.143\n1\n1.792\n0.256\n\n\n2024\n数据治理\n3\n0.107\n1\n1.792\n0.192\n\n\n2024\n公共服务\n3\n0.107\n3\n0.693\n0.074\n\n\n\n\n\n\n10.1.1 用“人工智能”完成一次数值拆解\n\ntfidf_example &lt;- year_tfidf |&gt;\n  filter(year == 2024, term == \"人工智能\") |&gt;\n  select(year, term, n, tf, df, idf, tf_idf)\n\ntfidf_example |&gt;\n  mutate(across(c(tf, idf, tf_idf), ~ round(.x, 3))) |&gt;\n  knitr::kable()\n\n\n\n\nyear\nterm\nn\ntf\ndf\nidf\ntf_idf\n\n\n\n\n2024\n人工智能\n4\n0.143\n1\n1.792\n0.256\n\n\n\n\n\n在模拟数据中，“人工智能”在2024年出现 4 次，占2024年全部词典命中的比例约为 14.3%；它只出现在 1 个年份中，因此IDF约为 1.792，最终TF–IDF约为 0.256。\n这一计算说明：TF–IDF高并不一定因为某词的绝对次数最多，也可能因为它集中出现在某个特定年份，具有较强区分力。\n\n\n10.1.2 如何理解输出中的数值\n\nn：某词在该年份的实际出现次数；\ntf：它在当年全部词典命中中的比例；\ndf：它出现过的年份数量；\nidf：跨年份的稀有程度；\ntf_idf：当前年份中相对突出、同时又不普遍的程度。\n\n如果一个词在6个年份都出现，则\\(IDF=\\log(6/6)=0\\)，TF–IDF也会变成0。这不表示该词“不重要”，只表示它不能区分年份。例如，一个长期稳定出现的核心政策词可能具有很高的政策重要性，却没有年份区分力。\n不同软件可能采用\\(\\log((D+1)/(df+1))+1\\)等平滑公式，所以数值不一定完全相同。研究中最重要的是说明比较单位和计算方式，并保持所有文档使用同一规则。\n例如，一个词在某年占比较高，但五年都出现，idf会较低；另一个词只在2024年集中出现，即使次数不算最多，也可能获得较高的TF–IDF。因此，TF–IDF更适合寻找“某年特别突出什么”，而不是判断政策是否重要。\n在本例中，预期能够看到：2020年的应急管理与基层医疗、2021年的一网通办、2023年的绿色低碳、2024年的人工智能和数据治理具有较强年份区分度。这些结果可以帮助研究者定位政策议程的转折点，再结合重大事件、上级政策或地方行动解释变化。\nTF–IDF尤其适合回答“这一年与其他年份相比有什么不同”，但不适合直接回答“哪个政策领域最重要”。前者是区分性问题，后者需要更完整的注意力或资源投入测量。"
+  },
+  {
+    "objectID": "bigdata/textanalysis/textanalysis01.html#tfidf结果可以怎样用于具体研究",
+    "href": "bigdata/textanalysis/textanalysis01.html#tfidf结果可以怎样用于具体研究",
+    "title": "文本分析（一）：从政策文本到可验证的数据证据",
+    "section": "10.2 TF–IDF结果可以怎样用于具体研究",
+    "text": "10.2 TF–IDF结果可以怎样用于具体研究\n\n\n\n\n\n\n\n\n研究用途\nTF–IDF承担的作用\n后续还要做什么\n\n\n\n\n发现政策转折\n找到某一年突然具有区分力的词项\n对照政策发布时间和重大事件，并返回原文核查\n\n\n比较地区特色\n把比较单位改为城市或省份，识别地方特有表达\n控制文本长度、文件数量和地区固定模板\n\n\n辅助建立词典\n从高TF–IDF词中发现研究者原先遗漏的候选词\n人工判断词义，不能自动全部纳入词典\n\n\n选择细读样本\n定位具有异常或独特表达的文档\n对典型与非典型文本进行对照阅读\n\n\n\nTF–IDF通常是探索和定位工具。它能告诉研究者“值得进一步看哪里”，但不能单独证明政策注意力变化的原因，更不能直接识别政策效果。"
+  },
+  {
+    "objectID": "bigdata/textanalysis/textanalysis01.html#编写一个简化的语境提取函数",
+    "href": "bigdata/textanalysis/textanalysis01.html#编写一个简化的语境提取函数",
+    "title": "文本分析（一）：从政策文本到可验证的数据证据",
+    "section": "11.1 编写一个简化的语境提取函数",
+    "text": "11.1 编写一个简化的语境提取函数\n\nextract_context &lt;- function(text, keyword, window = 18) {\n  # 找到关键词在文本中的起止位置。\n  locations &lt;- str_locate_all(text, fixed(keyword))[[1]]\n\n  # 没有找到关键词时，返回长度为0的字符向量。\n  if (nrow(locations) == 0) {\n    return(character(0))\n  }\n\n  # 对每一次出现，截取前后各window个字符。\n  purrr::map_chr(seq_len(nrow(locations)), function(i) {\n    context_start &lt;- max(1, locations[i, 1] - window)\n    context_end &lt;- min(nchar(text), locations[i, 2] + window)\n    str_sub(text, context_start, context_end)\n  })\n}"
+  },
+  {
+    "objectID": "bigdata/textanalysis/textanalysis01.html#查看数字政府的出现语境",
+    "href": "bigdata/textanalysis/textanalysis01.html#查看数字政府的出现语境",
+    "title": "文本分析（一）：从政策文本到可验证的数据证据",
+    "section": "11.2 查看“数字政府”的出现语境",
+    "text": "11.2 查看“数字政府”的出现语境\n\nfocus_keyword &lt;- \"数字政府\"\n\nkeyword_context &lt;- policy_docs |&gt;\n  transmute(\n    doc_id,\n    city,\n    year,\n    context = purrr::map(\n      text_clean,\n      extract_context,\n      keyword = focus_keyword,\n      window = 18\n    )\n  ) |&gt;\n  unnest_longer(context)\n\nkeyword_context |&gt;\n  select(city, year, context) |&gt;\n  knitr::kable()\n\n\n\n\n\n\n\n\n\ncity\nyear\ncontext\n\n\n\n\n新城市\n2019\n平 支持科技创新 优化营商环境 推进数字政府和数据共享 完善公众参与和绩效评估机\n\n\n新城市\n2020\n理 支持科技创新 优化营商环境 推进数字政府和数据共享 完善公众参与和绩效评估机\n\n\n新城市\n2021\n以人民为中心 提高政府治理效能 推进数字政府建设和数据共享 扩大一网通办范围 提\n\n\n新城市\n2021\n设和数据共享 扩大一网通办范围 提升数字政府服务能力 支持科技创新 优化营商环境\n\n\n新城市\n2021\n力 支持科技创新 优化营商环境 推进数字政府和数据共享 完善公众参与和绩效评估机\n\n\n新城市\n2022\n给 支持科技创新 优化营商环境 推进数字政府和数据共享 完善公众参与和绩效评估机\n\n\n新城市\n2023\n理 支持科技创新 优化营商环境 推进数字政府和数据共享 完善公众参与和绩效评估机\n\n\n新城市\n2024\n发展人工智能 健全数据治理制度 深化数字政府建设和公共服务智能化 支持科技创新\n\n\n新城市\n2024\n化 支持科技创新 优化营商环境 推进数字政府和数据共享 建设人工智能政务平台 推\n\n\n河川市\n2021\n以人民为中心 提高政府治理效能 推进数字政府建设和数据共享 扩大一网通办范围 提\n\n\n河川市\n2021\n设和数据共享 扩大一网通办范围 提升数字政府服务能力 健全养老服务网络 提升社区\n\n\n河川市\n2024\n发展人工智能 健全数据治理制度 深化数字政府建设和公共服务智能化 健全养老服务网\n\n\n海州市\n2021\n以人民为中心 提高政府治理效能 推进数字政府建设和数据共享 扩大一网通办范围 提\n\n\n海州市\n2021\n设和数据共享 扩大一网通办范围 提升数字政府服务能力 推进港口绿色低碳发展 加强\n\n\n海州市\n2024\n发展人工智能 健全数据治理制度 深化数字政府建设和公共服务智能化 推进港口绿色低\n\n\n\n\n\n\n11.2.1 如何解释语境结果\n语境表帮助我们判断“数字政府”是：\n\n一般目标；\n具体工具；\n与数据共享相连的制度建设；\n还是模板化表达。\n\n正式研究还可以从语境片段抽取一部分进行人工编码，检验词典测量是否真正对应理论概念。\n\n\n\n\n\n\n课堂练习：修改一个参数并重新解释\n\n\n\n将代码中的：\nfocus_keyword &lt;- \"数字政府\"\n改为：\nfocus_keyword &lt;- \"养老服务\"\n重新运行后回答：\n\n哪些城市—年份出现该词？\n它与哪些政策行动共同出现？\n单凭这些语境，能否判断养老服务绩效？\n\n\n\n\n\n\n\n\n\n参考答案\n\n\n\n\n\n\n“养老服务”应在河川市多个年份以及2022年三个城市的共同政策表述中出现；\n语境可能把养老服务与社区治理、社会救助、托育或公共服务联系起来，说明它被放在民生服务体系中表达；\n不能据此判断绩效。语境只能说明政策如何被表达。判断绩效还需要养老床位、服务覆盖率、财政投入、满意度或可及性等数据。\n\n研究价值在于：语境分析能够帮助研究者判断同一个关键词是否表达同一概念，并据此修订词典或建立更细的人工编码规则。"
+  },
+  {
+    "objectID": "bigdata/textanalysis/textanalysis01.html#构造城市年份注意力比例",
+    "href": "bigdata/textanalysis/textanalysis01.html#构造城市年份注意力比例",
+    "title": "文本分析（一）：从政策文本到可验证的数据证据",
+    "section": "13.1 构造城市—年份注意力比例",
+    "text": "13.1 构造城市—年份注意力比例\n\nattention_panel &lt;- policy_tokens |&gt;\n  count(city, year, category, name = \"mentions\") |&gt;\n  group_by(city, year) |&gt;\n  mutate(\n    # 同一城市—年份内，各类别命中次数占全部命中的比例。\n    total_mentions = sum(mentions),\n    attention_share = mentions / total_mentions\n  ) |&gt;\n  ungroup() |&gt;\n  select(city, year, category, attention_share) |&gt;\n  pivot_wider(\n    names_from = category,\n    values_from = attention_share,\n    values_fill = 0\n  )\n\nattention_panel |&gt;\n  arrange(city, year) |&gt;\n  knitr::kable(digits = 3)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\ncity\nyear\n发展治理\n基层治理\n政府管理\n数字治理\n民生服务\n绿色发展\n\n\n\n\n新城市\n2019\n0.333\n0.111\n0.111\n0.222\n0.222\n0.000\n\n\n新城市\n2020\n0.182\n0.182\n0.273\n0.182\n0.182\n0.000\n\n\n新城市\n2021\n0.200\n0.100\n0.100\n0.600\n0.000\n0.000\n\n\n新城市\n2022\n0.200\n0.200\n0.100\n0.200\n0.300\n0.000\n\n\n新城市\n2023\n0.200\n0.200\n0.100\n0.200\n0.000\n0.300\n\n\n新城市\n2024\n0.200\n0.000\n0.000\n0.700\n0.100\n0.000\n\n\n河川市\n2019\n0.125\n0.250\n0.125\n0.000\n0.500\n0.000\n\n\n河川市\n2020\n0.000\n0.300\n0.300\n0.000\n0.400\n0.000\n\n\n河川市\n2021\n0.000\n0.222\n0.111\n0.444\n0.222\n0.000\n\n\n河川市\n2022\n0.000\n0.222\n0.000\n0.000\n0.778\n0.000\n\n\n河川市\n2023\n0.000\n0.333\n0.111\n0.000\n0.222\n0.333\n\n\n河川市\n2024\n0.000\n0.222\n0.111\n0.333\n0.333\n0.000\n\n\n海州市\n2019\n0.125\n0.125\n0.125\n0.000\n0.250\n0.375\n\n\n海州市\n2020\n0.000\n0.200\n0.300\n0.000\n0.200\n0.300\n\n\n海州市\n2021\n0.000\n0.111\n0.111\n0.444\n0.000\n0.333\n\n\n海州市\n2022\n0.000\n0.222\n0.111\n0.000\n0.333\n0.333\n\n\n海州市\n2023\n0.000\n0.111\n0.000\n0.000\n0.000\n0.889\n\n\n海州市\n2024\n0.000\n0.111\n0.111\n0.333\n0.111\n0.333\n\n\n\n\n\n\n13.1.1 如何理解这张表\n每一行现在是一个城市—年份观测，每个议题列表示它在该文档全部词典命中中的比例。例如，绿色发展 = 0.30表示绿色发展类词项占该城市当年全部政策词项命中的30%，而不是政府将30%的财政用于绿色发展。\n这一步完成了从“文本”到“结构化变量”的转换。接下来可以按研究问题加入外部数据：\n\n\n\n\n\n\n\n\n文本指标的角色\n研究问题示例\n需要连接的外部数据\n\n\n\n\n因变量\n增长目标压力是否降低环保注意力？\nGDP增长目标、上级目标、官员特征\n\n\n自变量\n政府对养老的注意力能否促进服务供给？\n养老床位、财政支出、服务机构数量\n\n\n中介变量\n环保督察是否先提升政策注意力，再改善环境治理？\n督察时间、环保支出、污染指标\n\n\n描述性指标\n数字治理议题如何在地区间扩散？\n行政层级、邻接关系、数字基础设施\n\n\n\n\n\n\n\n\n\n进入回归之前还要做什么\n\n\n\n本例用“词典命中占比”便于教学。正式研究还应考虑报告总字数、不同词典规模、同义表达、固定模板和零值过多等问题，并通过人工编码样本检验测量效度。文本指标的精确小数并不自动意味着测量准确。"
+  },
+  {
+    "objectID": "bigdata/textanalysis/textanalysis01.html#参考文献",
+    "href": "bigdata/textanalysis/textanalysis01.html#参考文献",
+    "title": "文本分析（一）：从政策文本到可验证的数据证据",
+    "section": "18.1 参考文献",
+    "text": "18.1 参考文献\n\n冯国强（2024）。增长目标对地方环保注意力分配的影响研究。《公共管理评论》，6（4），230–255。https://doi.org/10.26599/CPAR.2024.9680410\n李智超（2024）。政府政策注意力：我国多层级政府工作报告（2003—2023年）的议题与演化。《行政论坛》（6），82–92。\nAnastasopoulos, L. J., & Whitford, A. B. (2019). Machine Learning for Public Administration Research, With Application to Organizational Reputation. Journal of Public Administration Research and Theory, 29(3), 491–510. https://doi.org/10.1093/jopart/muy060\nGrimmer, J., & Stewart, B. M. (2013). Text as Data: The Promise and Pitfalls of Automatic Content Analysis Methods for Political Texts. Political Analysis, 21(3), 267–297. https://doi.org/10.1093/pan/mps028\nHollibaugh, G. E., Jr. (2019). The Use of Text as Data Methods in Public Administration: A Review and an Application to Agency Priorities. Journal of Public Administration Research and Theory, 29(3), 474–490. https://doi.org/10.1093/jopart/muy045\nLaver, M., Benoit, K., & Garry, J. (2003). Extracting Policy Positions from Political Texts Using Words as Data. American Political Science Review, 97(2), 311–331. https://doi.org/10.1017/S0003055403000698\nNowlin, M. C. (2016). Modeling Issue Definitions Using Quantitative Text Analysis. Policy Studies Journal, 44(3), 309–331. https://doi.org/10.1111/psj.12110\nRoberts, M. E., Stewart, B. M., Tingley, D., Lucas, C., Leder-Luis, J., Gadarian, S. K., Albertson, B., & Rand, D. G. (2014). Structural Topic Models for Open-Ended Survey Responses. American Journal of Political Science, 58(4), 1064–1082. https://doi.org/10.1111/ajps.12103\nSchiff, D. S. (2024). Framing Contestation and Public Influence on Policymakers: Evidence from US Artificial Intelligence Policy Discourse. Policy and Society, 43(3), 255–288. https://doi.org/10.1093/polsoc/puae007\nWilkerson, J., & Casas, A. (2017). Large-Scale Computerized Text Analysis in Political Science: Opportunities and Challenges. Annual Review of Political Science, 20, 529–544. https://doi.org/10.1146/annurev-polisci-052615-025542"
+  },
+  {
+    "objectID": "bigdata/textanalysis/textanalysis02.html",
+    "href": "bigdata/textanalysis/textanalysis02.html",
+    "title": "文本分析（二）：从主题发现到自动分类与LLM辅助审计",
+    "section": "",
+    "text": "中心问题\n\n\n\n当公共管理部门面对数百、数万甚至数百万条政策文本或公众诉求时，需要区分三个不同任务：\n\n不知道有哪些问题时，怎样发现主题？已经有分类标准时，怎样自动编码？使用大模型时，怎样证明自动结果可信？"
+  },
+  {
+    "objectID": "bigdata/textanalysis/textanalysis02.html#四类方法不是简单的新旧替代",
+    "href": "bigdata/textanalysis/textanalysis02.html#四类方法不是简单的新旧替代",
+    "title": "文本分析（二）：从主题发现到自动分类与LLM辅助审计",
+    "section": "2.1 四类方法不是简单的“新旧替代”",
+    "text": "2.1 四类方法不是简单的“新旧替代”\n\n\n\n\n\n\n\n\n\n\n方法\n适合回答的问题\n需要什么先验信息\n主要优势\n主要风险\n\n\n\n\n词典方法\n预先定义的概念出现了多少？\n明确的关键词和分类规则\n透明、稳定、便于复核\n漏掉同义表达，一词多义\n\n\n主题模型\n大量文本中可能有哪些共同议题？\n主题数量及预处理选择\n适合探索未知结构\n主题不稳定，命名依赖研究者\n\n\n监督分类\n新文本属于哪个已知类别？\n一批可靠的人工标签\n可批量编码并评价误差\n复制人工标签和历史数据中的偏差\n\n\nLLM辅助编码\n文本在具体语境下应如何解释或编码？\n清晰代码本、示例和输出格式\n语义灵活，少量示例即可启动\n版本漂移、不可重复、隐私与幻觉\n\n\n\n\n\n\n\n\n\n先判断研究任务\n\n\n\n\n没有稳定类别、希望探索议题：优先考虑主题模型；\n已经有明确类别和人工编码样本：优先考虑监督分类；\n概念边界清楚、透明性优先：词典可能已经足够；\n需要理解复杂语境或降低人工初筛成本：可以使用LLM辅助，但必须验证。\n\n模型越复杂，不等于研究设计越好。"
+  },
+  {
+    "objectID": "bigdata/textanalysis/textanalysis02.html#期刊论文中的对应研究设计",
+    "href": "bigdata/textanalysis/textanalysis02.html#期刊论文中的对应研究设计",
+    "title": "文本分析（二）：从主题发现到自动分类与LLM辅助审计",
+    "section": "2.2 期刊论文中的对应研究设计",
+    "text": "2.2 期刊论文中的对应研究设计\n\n\n\n\n\n\n\n\n研究\n文本任务\n对应方法\n\n\n\n\nHollibaugh（2019）研究行政机构政策优先事项\n用主题模型发现大量机构文件中的议题变化\nLDA主题发现与文档比较\n\n\nRoberts等（2014）研究开放式问卷\n识别主题，并考察主题与个体特征、实验处理的关系\n主题比例与外部变量连接\n\n\nAnastasopoulos与Whitford（2019）研究行政机构声誉\n用带标签文本训练机器学习模型\n自动分类与测量效度\n\n\n李智超（2024）研究多层级政府政策注意力\n从6,086份政府工作报告中提取议题并比较层级、时间和地区\n文本指标化与公共管理解释"
+  },
+  {
+    "objectID": "bigdata/textanalysis/textanalysis02.html#生成模拟投诉文本",
+    "href": "bigdata/textanalysis/textanalysis02.html#生成模拟投诉文本",
+    "title": "文本分析（二）：从主题发现到自动分类与LLM辅助审计",
+    "section": "3.1 生成模拟投诉文本",
+    "text": "3.1 生成模拟投诉文本\n\n# 四类诉求的核心词、后果描述、地点和办理要求。\ncore_terms &lt;- list(\n  \"环境污染\" = c(\"油烟\", \"噪声\", \"异味\", \"污水\", \"扬尘\"),\n  \"市政设施\" = c(\"路灯损坏\", \"井盖松动\", \"道路积水\", \"路面破损\", \"垃圾堆放\"),\n  \"交通出行\" = c(\"车辆违停\", \"公交晚点\", \"信号灯故障\", \"道路拥堵\", \"共享单车堆积\"),\n  \"社会服务\" = c(\"养老服务\", \"低保办理\", \"医保报销\", \"残疾人服务\", \"社区食堂\")\n)\n\neffect_terms &lt;- list(\n  \"环境污染\" = c(\"影响休息\", \"气味刺鼻\", \"水体污染\", \"灰尘很大\"),\n  \"市政设施\" = c(\"行人容易摔倒\", \"夜间通行不便\", \"车辆可能受损\", \"存在安全隐患\"),\n  \"交通出行\" = c(\"上班容易迟到\", \"通行困难\", \"容易发生事故\", \"站点十分拥挤\"),\n  \"社会服务\" = c(\"等待时间过长\", \"材料反复提交\", \"服务无法预约\", \"老人行动不便\")\n)\n\nplace_terms &lt;- list(\n  \"环境污染\" = c(\"居民小区\", \"餐饮街\", \"施工工地\", \"河道附近\"),\n  \"市政设施\" = c(\"小区门口\", \"人行道\", \"背街小巷\", \"学校周边\"),\n  \"交通出行\" = c(\"主干道路口\", \"公交站点\", \"地铁出口\", \"农贸市场周边\"),\n  \"社会服务\" = c(\"街道服务中心\", \"社区窗口\", \"医院大厅\", \"养老服务站\")\n)\n\naction_terms &lt;- list(\n  \"环境污染\" = c(\"查处污染源\", \"开展夜间巡查\", \"要求限期整改\"),\n  \"市政设施\" = c(\"尽快维修设施\", \"设置安全警示\", \"安排现场排查\"),\n  \"交通出行\" = c(\"优化交通组织\", \"加强现场疏导\", \"调整公交班次\"),\n  \"社会服务\" = c(\"简化办理流程\", \"增加服务人员\", \"提供上门服务\")\n)\n\nopeners &lt;- c(\"市民反映\", \"居民来电反映\", \"群众通过平台反映\")\nurgency_terms &lt;- c(\"已经持续多日\", \"此前曾经反映\", \"希望尽快处理\", \"请及时反馈\")\nissue_levels &lt;- names(core_terms)\n\n# 一般性表达不提供明确类别线索，用于制造更真实的边界案例。\ngeneric_places &lt;- c(\"居民区附近\", \"公共场所\", \"街道辖区\", \"社区周边\")\ngeneric_effects &lt;- c(\"影响日常生活\", \"群众意见较大\", \"带来不便\", \"希望得到重视\")\ngeneric_actions &lt;- c(\"请有关部门核实\", \"希望协调处理\", \"请尽快解决\", \"请告知办理结果\")\n\nmake_complaints &lt;- function(issue_type, n = 45) {\n  # 其他类别的核心词，用于模拟跨议题或表达含混的投诉。\n  other_core_terms &lt;- unlist(\n    core_terms[names(core_terms) != issue_type],\n    use.names = FALSE\n  )\n\n  purrr::map_dfr(seq_len(n), function(i) {\n      # 约5%的文本被设计为边界案例：\n      # 它同时包含两个类别的核心词，其他表达均为一般性语言。\n      designed_ambiguity &lt;- runif(1) &lt; 0.05\n\n      # 普通文本约65%包含两个本类核心词；边界案例只保留一个。\n      n_primary &lt;- if (designed_ambiguity) {\n        1\n      } else {\n        sample(c(1, 2), 1, prob = c(0.35, 0.65))\n      }\n\n      primary_terms &lt;- sample(\n        core_terms[[issue_type]],\n        size = n_primary,\n        replace = FALSE\n      )\n\n      # 边界案例一定混入另一类词；普通文本约5%出现跨议题表达。\n      cross_term &lt;- if (designed_ambiguity || runif(1) &lt; 0.05) {\n        paste0(\"同时提到\", sample(other_core_terms, 1))\n      } else {\n        \"\"\n      }\n\n      selected_place &lt;- if (designed_ambiguity) {\n        sample(generic_places, 1)\n      } else {\n        sample(place_terms[[issue_type]], 1)\n      }\n\n      selected_effect &lt;- if (designed_ambiguity) {\n        sample(generic_effects, 1)\n      } else {\n        sample(effect_terms[[issue_type]], 1)\n      }\n\n      selected_action &lt;- if (designed_ambiguity) {\n        sample(generic_actions, 1)\n      } else {\n        sample(action_terms[[issue_type]], 1)\n      }\n\n      tibble::tibble(\n        human_label = issue_type,\n        designed_ambiguity = designed_ambiguity,\n        text_raw = paste(\n          sample(openers, 1),\n          selected_place,\n          paste(primary_terms, collapse = \"，\"),\n          selected_effect,\n          selected_action,\n          cross_term,\n          sample(urgency_terms, 1),\n          sep = \"；\"\n        )\n      )\n    })\n}\n\ncomplaint_docs &lt;- purrr::map_dfr(\n  issue_levels,\n  make_complaints,\n  n = 45\n) |&gt;\n  mutate(\n    doc_id = sprintf(\"C%03d\", row_number()),\n    human_label = factor(human_label, levels = issue_levels),\n    received_date = as.Date(\"2024-01-01\") + sample(0:364, n(), replace = TRUE),\n    channel = sample(\n      c(\"热线\", \"政务平台\", \"微信公众号\"),\n      n(),\n      replace = TRUE,\n      prob = c(0.55, 0.30, 0.15)\n    )\n  ) |&gt;\n  select(\n    doc_id, received_date, channel, human_label,\n    designed_ambiguity, text_raw\n  )\n\ncomplaint_docs |&gt;\n  slice_sample(n = 8) |&gt;\n  knitr::kable()\n\n\n\n\n\n\n\n\n\n\n\n\ndoc_id\nreceived_date\nchannel\nhuman_label\ndesigned_ambiguity\ntext_raw\n\n\n\n\nC013\n2024-07-01\n政务平台\n环境污染\nFALSE\n市民反映；河道附近；噪声，油烟；影响休息；开展夜间巡查；同时提到共享单车堆积；希望尽快处理\n\n\nC144\n2024-09-10\n热线\n社会服务\nFALSE\n居民来电反映；社区窗口；养老服务，社区食堂；服务无法预约；增加服务人员；；希望尽快处理\n\n\nC042\n2024-03-30\n微信公众号\n环境污染\nTRUE\n居民来电反映；居民区附近；噪声；群众意见较大；请告知办理结果；同时提到医保报销；希望尽快处理\n\n\nC036\n2024-05-23\n微信公众号\n环境污染\nFALSE\n市民反映；施工工地；噪声，扬尘；气味刺鼻；要求限期整改；；希望尽快处理\n\n\nC171\n2024-06-17\n热线\n社会服务\nFALSE\n居民来电反映；社区窗口；养老服务；老人行动不便；简化办理流程；；此前曾经反映\n\n\nC136\n2024-06-25\n热线\n社会服务\nFALSE\n市民反映；养老服务站；残疾人服务，低保办理；等待时间过长；增加服务人员；；请及时反馈\n\n\nC163\n2024-01-15\n热线\n社会服务\nFALSE\n市民反映；医院大厅；低保办理，养老服务；老人行动不便；提供上门服务；；此前曾经反映\n\n\nC062\n2024-03-18\n微信公众号\n市政设施\nFALSE\n市民反映；小区门口；垃圾堆放，路灯损坏；夜间通行不便；设置安全警示；；希望尽快处理\n\n\n\n\n\n\n3.1.1 如何理解数据\n\ndoc_id是一条诉求的唯一标识；\nhuman_label是模拟数据生成时保留的人工类别，后续作为参考标签；\ndesigned_ambiguity标记模拟时有意设置的边界案例，仅用于结果核查，不作为模型输入；\ntext_raw是模型真正需要处理的文本；\n日期和渠道是文档特征，可用于分析议题随时间或渠道的差异。\n\n在真实研究中，“人工标签”也可能出错，因此不能把业务系统中的既有类别无条件视为绝对真值。研究者需要检查分类规则、标注者一致性和标签形成过程。"
+  },
+  {
+    "objectID": "bigdata/textanalysis/textanalysis02.html#数据审计",
+    "href": "bigdata/textanalysis/textanalysis02.html#数据审计",
+    "title": "文本分析（二）：从主题发现到自动分类与LLM辅助审计",
+    "section": "3.2 数据审计",
+    "text": "3.2 数据审计\n\ncomplaint_audit &lt;- complaint_docs |&gt;\n  summarise(\n    n_documents = n(),\n    duplicated_id = sum(duplicated(doc_id)),\n    missing_text = sum(is.na(text_raw)),\n    ambiguous_cases = sum(designed_ambiguity),\n    shortest_text = min(nchar(text_raw)),\n    longest_text = max(nchar(text_raw))\n  )\n\nlabel_distribution &lt;- complaint_docs |&gt;\n  count(human_label) |&gt;\n  mutate(proportion = n / sum(n))\n\ncomplaint_audit |&gt;\n  knitr::kable()\n\n\n\n\n\n\n\n\n\n\n\n\nn_documents\nduplicated_id\nmissing_text\nambiguous_cases\nshortest_text\nlongest_text\n\n\n\n\n180\n0\n0\n6\n30\n57\n\n\n\n\nlabel_distribution |&gt;\n  knitr::kable(digits = 3)\n\n\n\n\nhuman_label\nn\nproportion\n\n\n\n\n环境污染\n45\n0.25\n\n\n市政设施\n45\n0.25\n\n\n交通出行\n45\n0.25\n\n\n社会服务\n45\n0.25\n\n\n\n\nstopifnot(\n  !anyDuplicated(complaint_docs$doc_id),\n  !any(is.na(complaint_docs$text_raw)),\n  all(table(complaint_docs$human_label) == 45)\n)\n\n\n3.2.1 审计结果怎样用于研究\n本例四类样本数量相同，便于比较方法表现。真实12345数据往往高度不平衡：少数高频问题占据大部分记录，而罕见但高风险的问题样本很少。此时总体准确率可能掩盖少数类别的大量漏判，必须继续检查每一类的召回率。"
+  },
+  {
+    "objectID": "bigdata/textanalysis/textanalysis02.html#主题模型解决什么问题",
+    "href": "bigdata/textanalysis/textanalysis02.html#主题模型解决什么问题",
+    "title": "文本分析（二）：从主题发现到自动分类与LLM辅助审计",
+    "section": "5.1 主题模型解决什么问题",
+    "text": "5.1 主题模型解决什么问题\nLDA将每份文档表示为若干主题的混合，同时将每个主题表示为一组具有不同概率的词：\n\n主题—词概率 \\(\\beta\\)：一个主题中哪些词更典型；\n文档—主题比例 \\(\\gamma\\)：一份文档在多大程度上属于各个主题。\n\n主题不是模型自动给出的规范名称。研究者需要根据高概率词、代表性文本和研究语境进行命名，并说明命名依据。\n\n\n\n\n\n\n为什么这里直接设定4个主题\n\n\n\n模拟数据预设了四类诉求，因此示例设定\\(K=4\\)。真实研究通常不知道主题数，应比较多个\\(K\\)值，并综合语义可解释性、主题区分度、模型稳定性和代表性原文决定，不能只选择“图最好看”的结果。"
+  },
+  {
+    "objectID": "bigdata/textanalysis/textanalysis02.html#构造文档词项矩阵",
+    "href": "bigdata/textanalysis/textanalysis02.html#构造文档词项矩阵",
+    "title": "文本分析（二）：从主题发现到自动分类与LLM辅助审计",
+    "section": "5.2 构造文档—词项矩阵",
+    "text": "5.2 构造文档—词项矩阵\n\ncomplaint_dtm &lt;- complaint_tokens |&gt;\n  count(doc_id, term, name = \"n\") |&gt;\n  tidytext::cast_dtm(document = doc_id, term = term, value = n)\n\ncomplaint_dtm\n\n&lt;&lt;DocumentTermMatrix (documents: 180, terms: 64)&gt;&gt;\nNon-/sparse entries: 831/10689\nSparsity           : 93%\nMaximal term length: 6\nWeighting          : term frequency (tf)\n\n\n\n5.2.1 如何理解矩阵\n矩阵中的行是投诉文档，列是词项，单元格是出现次数。大部分投诉只包含词表中的少数词，因此这是一个稀疏矩阵。主题模型利用的是词项在不同文档中的共同出现规律，而不是预先给定的投诉类别。"
+  },
+  {
+    "objectID": "bigdata/textanalysis/textanalysis02.html#拟合lda主题模型",
+    "href": "bigdata/textanalysis/textanalysis02.html#拟合lda主题模型",
+    "title": "文本分析（二）：从主题发现到自动分类与LLM辅助审计",
+    "section": "5.3 拟合LDA主题模型",
+    "text": "5.3 拟合LDA主题模型\n\nlda_model &lt;- topicmodels::LDA(\n  complaint_dtm,\n  k = 4,\n  method = \"Gibbs\",\n  control = list(\n    seed = 2026,\n    burnin = 500,\n    iter = 1200,\n    thin = 50\n  )\n)\n\n# beta表示“给定主题时某个词出现的概率”。\ntopic_terms &lt;- tidytext::tidy(lda_model, matrix = \"beta\")\n\ntop_topic_terms &lt;- topic_terms |&gt;\n  group_by(topic) |&gt;\n  slice_max(beta, n = 7, with_ties = FALSE) |&gt;\n  ungroup() |&gt;\n  arrange(topic, desc(beta))\n\ntop_topic_terms |&gt;\n  mutate(beta = round(beta, 3)) |&gt;\n  knitr::kable()\n\n\n\n\ntopic\nterm\nbeta\n\n\n\n\n1\n养老服务\n0.108\n\n\n1\n夜间通行不便\n0.074\n\n\n1\n油烟\n0.069\n\n\n1\n残疾人服务\n0.065\n\n\n1\n尽快维修设施\n0.065\n\n\n1\n查处污染源\n0.056\n\n\n1\n路灯损坏\n0.056\n\n\n2\n路面破损\n0.088\n\n\n2\n服务无法预约\n0.083\n\n\n2\n共享单车堆积\n0.078\n\n\n2\n井盖松动\n0.073\n\n\n2\n垃圾堆放\n0.073\n\n\n2\n优化交通组织\n0.073\n\n\n2\n存在安全隐患\n0.062\n\n\n3\n信号灯故障\n0.101\n\n\n3\n加强现场疏导\n0.086\n\n\n3\n公交晚点\n0.071\n\n\n3\n道路拥堵\n0.071\n\n\n3\n低保办理\n0.071\n\n\n3\n社区食堂\n0.066\n\n\n3\n医保报销\n0.061\n\n\n4\n扬尘\n0.079\n\n\n4\n医院大厅\n0.079\n\n\n4\n要求限期整改\n0.070\n\n\n4\n餐饮街\n0.061\n\n\n4\n开展夜间巡查\n0.057\n\n\n4\n影响休息\n0.053\n\n\n4\n河道附近\n0.053\n\n\n\n\n\n\ntop_topic_terms |&gt;\n  mutate(term = tidytext::reorder_within(term, beta, topic)) |&gt;\n  ggplot(aes(x = beta, y = term, fill = factor(topic))) +\n  geom_col(show.legend = FALSE) +\n  facet_wrap(~ topic, scales = \"free_y\") +\n  tidytext::scale_y_reordered() +\n  labs(\n    title = \"四个主题中概率较高的词项\",\n    subtitle = \"主题编号没有固定含义，需要结合高概率词和代表性文本命名\",\n    x = \"主题—词概率（beta）\",\n    y = NULL\n  )\n\n\n\n\n\n\n\n\n\n5.3.1 怎样解释主题词结果\n如果一个主题的高概率词包括“油烟”“异味”“查处污染源”“餐饮街”，可以暂时命名为“环境污染投诉”；如果另一个主题主要包含“低保办理”“医保报销”“简化办理流程”，可命名为“社会服务办理”。\n命名时不应只看排名第一的词。至少要同时查看：\n\n前5—10个高概率词是否具有共同含义；\n该主题概率最高的若干原始文本；\n主题是否被某个固定模板、地点或渠道词主导；\n不同研究者能否对主题形成相近理解。"
+  },
+  {
+    "objectID": "bigdata/textanalysis/textanalysis02.html#查看每份文档的主要主题",
+    "href": "bigdata/textanalysis/textanalysis02.html#查看每份文档的主要主题",
+    "title": "文本分析（二）：从主题发现到自动分类与LLM辅助审计",
+    "section": "5.4 查看每份文档的主要主题",
+    "text": "5.4 查看每份文档的主要主题\n\n# gamma表示“给定文档时属于某个主题的比例”。\ndocument_topics &lt;- tidytext::tidy(lda_model, matrix = \"gamma\")\n\ndominant_topic &lt;- document_topics |&gt;\n  group_by(document) |&gt;\n  slice_max(gamma, n = 1, with_ties = FALSE) |&gt;\n  ungroup() |&gt;\n  transmute(\n    doc_id = as.character(document),\n    dominant_topic = topic,\n    topic_probability = gamma\n  )\n\ntopic_validation &lt;- dominant_topic |&gt;\n  left_join(\n    complaint_docs |&gt;\n      select(doc_id, human_label, text_raw),\n    by = \"doc_id\"\n  )\n\ntopic_validation |&gt;\n  arrange(desc(topic_probability)) |&gt;\n  slice_head(n = 10) |&gt;\n  mutate(topic_probability = round(topic_probability, 3)) |&gt;\n  knitr::kable()\n\n\n\n\n\n\n\n\n\n\n\ndoc_id\ndominant_topic\ntopic_probability\nhuman_label\ntext_raw\n\n\n\n\nC002\n4\n0.318\n环境污染\n居民来电反映；餐饮街；异味，扬尘；影响休息；开展夜间巡查；；此前曾经反映\n\n\nC016\n4\n0.318\n环境污染\n居民来电反映；餐饮街；异味，噪声；影响休息；要求限期整改；；此前曾经反映\n\n\nC039\n4\n0.318\n环境污染\n群众通过平台反映；餐饮街；扬尘，噪声；影响休息；要求限期整改；；已经持续多日\n\n\nC107\n3\n0.318\n交通出行\n群众通过平台反映；主干道路口；公交晚点，道路拥堵；通行困难；加强现场疏导；；希望尽快处理\n\n\nC111\n3\n0.318\n交通出行\n居民来电反映；公交站点；车辆违停，道路拥堵；通行困难；加强现场疏导；；请及时反馈\n\n\nC113\n3\n0.318\n交通出行\n居民来电反映；地铁出口；公交晚点，信号灯故障；通行困难；加强现场疏导；；希望尽快处理\n\n\nC026\n4\n0.306\n环境污染\n群众通过平台反映；河道附近；扬尘；气味刺鼻；开展夜间巡查；；希望尽快处理\n\n\nC090\n1\n0.306\n市政设施\n群众通过平台反映；背街小巷；井盖松动；夜间通行不便；尽快维修设施；；希望尽快处理\n\n\nC003\n4\n0.300\n环境污染\n群众通过平台反映；河道附近；扬尘，油烟；影响休息；要求限期整改；；希望尽快处理\n\n\nC005\n4\n0.300\n环境污染\n群众通过平台反映；餐饮街；扬尘，油烟；影响休息；要求限期整改；；请及时反馈\n\n\n\n\n\n\n5.4.1 主题概率不是分类置信度\ntopic_probability = 0.70表示模型估计该文档约70%的词项结构来自这个主题，并不表示“分类正确概率为70%”。一份投诉可以同时涉及道路积水和交通拥堵，因此保留多个主题比例往往比强行分到一个类别更有信息。"
+  },
+  {
+    "objectID": "bigdata/textanalysis/textanalysis02.html#用人工类别检查主题可解释性",
+    "href": "bigdata/textanalysis/textanalysis02.html#用人工类别检查主题可解释性",
+    "title": "文本分析（二）：从主题发现到自动分类与LLM辅助审计",
+    "section": "5.5 用人工类别检查主题可解释性",
+    "text": "5.5 用人工类别检查主题可解释性\n\ntopic_cross_table &lt;- table(\n  人工类别 = topic_validation$human_label,\n  主要主题 = topic_validation$dominant_topic\n)\n\nknitr::kable(topic_cross_table)\n\n\n\n\n\n1\n2\n3\n4\n\n\n\n\n环境污染\n10\n0\n4\n31\n\n\n市政设施\n26\n19\n0\n0\n\n\n交通出行\n9\n4\n30\n2\n\n\n社会服务\n14\n12\n8\n11\n\n\n\n\n\n这张交叉表不是在计算传统分类准确率，因为主题编号与人工类别没有一一对应的预设关系。它用于观察：同一人工类别是否主要集中在某个主题，以及一个主题是否混合了多个难以解释的类别。\n\n\n\n\n\n\n练习：主题应该怎样命名？\n\n\n\n请根据高概率词表，为四个主题分别提出一个名称，并为每个名称写一句证据。不要根据主题编号猜测。\n\n\n\n\n\n\n\n\n参考答案与判断标准\n\n\n\n\n\n理想情况下，四个主题会分别接近环境污染、市政设施、交通出行和社会服务，但主题编号可能在不同运行中交换。\n合格的命名应同时引用多个高概率词，例如：“主题2可暂命名为市政设施，因为高概率词同时包含井盖松动、路灯损坏、路面破损和尽快维修设施。”如果一个主题只有一个词符合名称，其余词含义混杂，就不应急于命名，应检查主题数、词表和代表性原文。"
+  },
+  {
+    "objectID": "bigdata/textanalysis/textanalysis02.html#先建立一个透明的词典基准",
+    "href": "bigdata/textanalysis/textanalysis02.html#先建立一个透明的词典基准",
+    "title": "文本分析（二）：从主题发现到自动分类与LLM辅助审计",
+    "section": "6.1 先建立一个透明的词典基准",
+    "text": "6.1 先建立一个透明的词典基准\n第一讲已经使用词典测量政策注意力。这里把词典进一步用作最简单的分类器：某类关键词命中最多，就预测为该类别。\n\n# 故意只为每类设置两个核心词，模拟现实中不完整的业务词典。\nclassification_dictionary &lt;- tibble::tribble(\n  ~term, ~dictionary_label,\n  \"油烟\", \"环境污染\",\n  \"噪声\", \"环境污染\",\n  \"路灯损坏\", \"市政设施\",\n  \"道路积水\", \"市政设施\",\n  \"车辆违停\", \"交通出行\",\n  \"公交晚点\", \"交通出行\",\n  \"养老服务\", \"社会服务\",\n  \"低保办理\", \"社会服务\"\n)\n\nrule_predictions &lt;- complaint_tokens |&gt;\n  inner_join(classification_dictionary, by = \"term\") |&gt;\n  count(doc_id, dictionary_label, name = \"matches\") |&gt;\n  group_by(doc_id) |&gt;\n  slice_max(matches, n = 1, with_ties = FALSE) |&gt;\n  ungroup() |&gt;\n  select(doc_id, rule_label = dictionary_label, matches)\n\nrule_results &lt;- complaint_docs |&gt;\n  select(doc_id, human_label, text_raw) |&gt;\n  left_join(rule_predictions, by = \"doc_id\") |&gt;\n  mutate(\n    covered = !is.na(rule_label),\n    correct = if_else(\n      covered,\n      as.character(human_label) == rule_label,\n      FALSE\n    )\n  )\n\nrule_summary &lt;- tibble::tibble(\n  indicator = c(\"词典覆盖率\", \"全部文本准确率\", \"已覆盖文本准确率\"),\n  value = c(\n    mean(rule_results$covered),\n    mean(rule_results$correct),\n    mean(rule_results$correct[rule_results$covered])\n  )\n)\n\nrule_summary |&gt;\n  mutate(value = scales::percent(value, accuracy = 0.1)) |&gt;\n  knitr::kable()\n\n\n\n\nindicator\nvalue\n\n\n\n\n词典覆盖率\n66.1%\n\n\n全部文本准确率\n63.9%\n\n\n已覆盖文本准确率\n96.6%\n\n\n\n\n\n\n6.1.1 为什么需要基准\n词典基准能让我们判断复杂模型究竟改善了什么。如果分类树只比简单词典提高一点点，却显著降低透明度，管理部门可能没有必要采用复杂模型。词典的主要局限是覆盖不足、同义表达遗漏，以及难以处理跨类别语境。"
+  },
+  {
+    "objectID": "bigdata/textanalysis/textanalysis02.html#将词项转换为分类特征",
+    "href": "bigdata/textanalysis/textanalysis02.html#将词项转换为分类特征",
+    "title": "文本分析（二）：从主题发现到自动分类与LLM辅助审计",
+    "section": "6.2 将词项转换为分类特征",
+    "text": "6.2 将词项转换为分类特征\n\nterm_features &lt;- complaint_tokens |&gt;\n  count(doc_id, term, name = \"term_count\") |&gt;\n  pivot_wider(\n    names_from = term,\n    values_from = term_count,\n    values_fill = 0\n  )\n\nclassification_data &lt;- complaint_docs |&gt;\n  select(doc_id, human_label) |&gt;\n  left_join(term_features, by = \"doc_id\") |&gt;\n  mutate(\n    across(\n      -c(doc_id, human_label),\n      ~ replace_na(.x, 0)\n    )\n  )\n\nclassification_data |&gt;\n  slice_head(n = 6) |&gt;\n  select(1:10) |&gt;\n  knitr::kable()\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\ndoc_id\nhuman_label\n噪声\n施工工地\n查处污染源\n水体污染\n油烟\n开展夜间巡查\n异味\n影响休息\n\n\n\n\nC001\n环境污染\n1\n1\n1\n1\n1\n0\n0\n0\n\n\nC002\n环境污染\n0\n0\n0\n0\n0\n1\n1\n1\n\n\nC003\n环境污染\n0\n0\n0\n0\n1\n0\n0\n1\n\n\nC004\n环境污染\n0\n0\n1\n0\n0\n0\n0\n0\n\n\nC005\n环境污染\n0\n0\n0\n0\n1\n0\n0\n1\n\n\nC006\n环境污染\n0\n0\n0\n0\n1\n0\n0\n0\n\n\n\n\n\n\n6.2.1 如何理解特征表\n每一行仍是一条投诉，每个词项变成一个数值特征。例如，“油烟”列为1表示该投诉出现一次“油烟”。文本分类由此被转换为常见的表格型机器学习问题。"
+  },
+  {
+    "objectID": "bigdata/textanalysis/textanalysis02.html#分层划分训练集和测试集",
+    "href": "bigdata/textanalysis/textanalysis02.html#分层划分训练集和测试集",
+    "title": "文本分析（二）：从主题发现到自动分类与LLM辅助审计",
+    "section": "6.3 分层划分训练集和测试集",
+    "text": "6.3 分层划分训练集和测试集\n\nset.seed(2026)\n\n# 每个类别抽取75%进入训练集，保证四类都被训练数据覆盖。\ntrain_ids &lt;- classification_data |&gt;\n  group_by(human_label) |&gt;\n  slice_sample(prop = 0.75) |&gt;\n  ungroup() |&gt;\n  pull(doc_id)\n\ntrain_data &lt;- classification_data |&gt;\n  filter(doc_id %in% train_ids) |&gt;\n  select(-doc_id)\n\ntest_data &lt;- classification_data |&gt;\n  filter(!doc_id %in% train_ids)\n\nsplit_summary &lt;- tibble::tibble(\n  dataset = c(\"训练集\", \"测试集\"),\n  n = c(nrow(train_data), nrow(test_data))\n)\n\nsplit_summary |&gt;\n  knitr::kable()\n\n\n\n\ndataset\nn\n\n\n\n\n训练集\n132\n\n\n测试集\n48\n\n\n\n\n\n测试集只能用于最后评价。不能看完误分类结果后修改模型，再继续把同一测试集称为“独立测试”。如果需要调参，应在训练集内部再设置验证集或交叉验证。"
+  },
+  {
+    "objectID": "bigdata/textanalysis/textanalysis02.html#训练多类别分类树",
+    "href": "bigdata/textanalysis/textanalysis02.html#训练多类别分类树",
+    "title": "文本分析（二）：从主题发现到自动分类与LLM辅助审计",
+    "section": "6.4 训练多类别分类树",
+    "text": "6.4 训练多类别分类树\n\ntext_tree &lt;- rpart::rpart(\n  human_label ~ .,\n  data = train_data,\n  method = \"class\",\n  control = rpart::rpart.control(\n    cp = 0.005,\n    minsplit = 10,\n    maxdepth = 6\n  )\n)\n\ntree_predictions &lt;- predict(\n  text_tree,\n  newdata = test_data |&gt;\n    select(-doc_id),\n  type = \"class\"\n)\n\ntree_results &lt;- test_data |&gt;\n  transmute(\n    doc_id,\n    human_label,\n    predicted_label = tree_predictions\n  ) |&gt;\n  left_join(\n    complaint_docs |&gt;\n      select(doc_id, designed_ambiguity, text_raw),\n    by = \"doc_id\"\n  )\n\ntree_results |&gt;\n  slice_head(n = 10) |&gt;\n  knitr::kable()\n\n\n\n\n\n\n\n\n\n\n\ndoc_id\nhuman_label\npredicted_label\ndesigned_ambiguity\ntext_raw\n\n\n\n\nC001\n环境污染\n市政设施\nFALSE\n群众通过平台反映；施工工地；油烟，噪声；水体污染；查处污染源；；请及时反馈\n\n\nC006\n环境污染\n环境污染\nFALSE\n市民反映；居民小区；扬尘，油烟；灰尘很大；要求限期整改；；请及时反馈\n\n\nC007\n环境污染\n市政设施\nFALSE\n群众通过平台反映；居民小区；异味；水体污染；查处污染源；；请及时反馈\n\n\nC009\n环境污染\n市政设施\nFALSE\n市民反映；河道附近；异味；灰尘很大；开展夜间巡查；；请及时反馈\n\n\nC011\n环境污染\n环境污染\nFALSE\n居民来电反映；居民小区；扬尘，油烟；影响休息；查处污染源；；请及时反馈\n\n\nC014\n环境污染\n市政设施\nFALSE\n市民反映；居民小区；油烟；灰尘很大；查处污染源；；请及时反馈\n\n\nC017\n环境污染\n环境污染\nFALSE\n居民来电反映；河道附近；异味，污水；灰尘很大；查处污染源；；已经持续多日\n\n\nC020\n环境污染\n环境污染\nFALSE\n群众通过平台反映；河道附近；扬尘；水体污染；查处污染源；；希望尽快处理\n\n\nC025\n环境污染\n市政设施\nFALSE\n群众通过平台反映；河道附近；噪声；影响休息；开展夜间巡查；；已经持续多日\n\n\nC035\n环境污染\n市政设施\nFALSE\n市民反映；餐饮街；噪声；水体污染；查处污染源；；此前曾经反映"
+  },
+  {
+    "objectID": "bigdata/textanalysis/textanalysis02.html#用混淆矩阵评价分类结果",
+    "href": "bigdata/textanalysis/textanalysis02.html#用混淆矩阵评价分类结果",
+    "title": "文本分析（二）：从主题发现到自动分类与LLM辅助审计",
+    "section": "6.5 用混淆矩阵评价分类结果",
+    "text": "6.5 用混淆矩阵评价分类结果\n\nconfusion_matrix &lt;- table(\n  实际类别 = tree_results$human_label,\n  预测类别 = tree_results$predicted_label\n)\n\nknitr::kable(confusion_matrix)\n\n\n\n\n\n环境污染\n市政设施\n交通出行\n社会服务\n\n\n\n\n环境污染\n6\n6\n0\n0\n\n\n市政设施\n0\n12\n0\n0\n\n\n交通出行\n0\n4\n8\n0\n\n\n社会服务\n0\n3\n0\n9\n\n\n\n\nconfusion_values &lt;- as.matrix(confusion_matrix)\n\noverall_accuracy &lt;- sum(diag(confusion_values)) / sum(confusion_values)\n\nclass_metrics &lt;- tibble::tibble(\n  category = rownames(confusion_values),\n  recall = diag(confusion_values) / rowSums(confusion_values),\n  precision = if_else(\n    colSums(confusion_values) &gt; 0,\n    diag(confusion_values) / colSums(confusion_values),\n    NA_real_\n  )\n)\n\nlowest_recall &lt;- class_metrics |&gt;\n  slice_min(recall, n = 1, with_ties = FALSE)\n\nclass_metrics |&gt;\n  mutate(across(c(recall, precision), ~ scales::percent(.x, accuracy = 0.1))) |&gt;\n  knitr::kable()\n\n\n\n\ncategory\nrecall\nprecision\n\n\n\n\n环境污染\n50.0%\n100.0%\n\n\n市政设施\n100.0%\n48.0%\n\n\n交通出行\n66.7%\n100.0%\n\n\n社会服务\n75.0%\n100.0%\n\n\n\n\n\n\n6.5.1 如何解释输出\n\n准确率：所有测试文本中分类正确的比例，本次约为 72.9%；\n召回率：某个真实类别中有多少被模型找到，适合关注漏判；\n精确率：被模型判为某类的文本中有多少确实属于该类，适合关注误判；\n混淆矩阵：具体显示哪些类别容易相互混淆。\n\n本次召回率最低的类别是“环境污染”，召回率约为 50.0%。研究者不应只报告总体准确率，还要说明模型是否系统性忽略某类公共问题。\n\n\n\n\n\n\n为什么这个示例能够获得较好的分类效果\n\n\n\n本例的分类效果较好是模拟数据设计的结果，而不是分类树在所有真实任务中都会有同样表现。四类样本数量相同，多数文本同时包含本类别的核心问题、影响后果和办理要求，跨类别词项只占较小比例；训练集与测试集也来自同一生成过程。因此，文本与人工标签之间存在比较清晰、稳定的对应关系。\n这个结果适合说明一条基本原理：当类别定义清楚、标签可靠，而且文本中确实存在可学习的语言信号时，监督分类可以较好地重复人工编码。真实政务文本通常更不平衡、表达更多样，部门类别也可能重叠，不能把这里的准确率直接当作真实项目的预期值。\n\n\n\n\n\n\n\n\n公共管理中的指标取舍\n\n\n\n如果分类用于一般统计汇总，可以综合关注准确率；如果用于发现高风险安全诉求，应更加重视该类召回率，因为漏判成本可能高于误判；如果分类结果会触发高成本执法，则还要重视精确率和人工复核。"
+  },
+  {
+    "objectID": "bigdata/textanalysis/textanalysis02.html#返回误分类原文",
+    "href": "bigdata/textanalysis/textanalysis02.html#返回误分类原文",
+    "title": "文本分析（二）：从主题发现到自动分类与LLM辅助审计",
+    "section": "6.6 返回误分类原文",
+    "text": "6.6 返回误分类原文\n\nclassification_errors &lt;- tree_results |&gt;\n  filter(human_label != predicted_label) |&gt;\n  select(\n    doc_id, human_label, predicted_label,\n    designed_ambiguity, text_raw\n  )\n\nclassification_errors |&gt;\n  slice_head(n = 12) |&gt;\n  knitr::kable()\n\n\n\n\n\n\n\n\n\n\n\ndoc_id\nhuman_label\npredicted_label\ndesigned_ambiguity\ntext_raw\n\n\n\n\nC001\n环境污染\n市政设施\nFALSE\n群众通过平台反映；施工工地；油烟，噪声；水体污染；查处污染源；；请及时反馈\n\n\nC007\n环境污染\n市政设施\nFALSE\n群众通过平台反映；居民小区；异味；水体污染；查处污染源；；请及时反馈\n\n\nC009\n环境污染\n市政设施\nFALSE\n市民反映；河道附近；异味；灰尘很大；开展夜间巡查；；请及时反馈\n\n\nC014\n环境污染\n市政设施\nFALSE\n市民反映；居民小区；油烟；灰尘很大；查处污染源；；请及时反馈\n\n\nC025\n环境污染\n市政设施\nFALSE\n群众通过平台反映；河道附近；噪声；影响休息；开展夜间巡查；；已经持续多日\n\n\nC035\n环境污染\n市政设施\nFALSE\n市民反映；餐饮街；噪声；水体污染；查处污染源；；此前曾经反映\n\n\nC097\n交通出行\n市政设施\nFALSE\n居民来电反映；地铁出口；车辆违停；上班容易迟到；加强现场疏导；；已经持续多日\n\n\nC099\n交通出行\n市政设施\nFALSE\n居民来电反映；农贸市场周边；共享单车堆积，公交晚点；站点十分拥挤；加强现场疏导；；希望尽快处理\n\n\nC104\n交通出行\n市政设施\nFALSE\n市民反映；地铁出口；车辆违停；站点十分拥挤；加强现场疏导；；请及时反馈\n\n\nC130\n交通出行\n市政设施\nFALSE\n群众通过平台反映；主干道路口；公交晚点；容易发生事故；调整公交班次；；希望尽快处理\n\n\nC142\n社会服务\n市政设施\nFALSE\n居民来电反映；社区窗口；医保报销；材料反复提交；增加服务人员；；请及时反馈\n\n\nC155\n社会服务\n市政设施\nFALSE\n居民来电反映；社区窗口；医保报销；材料反复提交；简化办理流程；；已经持续多日\n\n\n\n\n\n误分类不是只用来说明“模型不好”，而是诊断研究设计：\n\n文本同时涉及两个部门，可能需要多标签分类；\n类别定义重叠，可能需要重写代码本；\n训练样本没有覆盖某种表达，需要补充标注；\n一个高频词在多个类别中出现，不能仅依赖词频；\n人工标签本身可能错误，应回到业务记录复核。\n\n可以进一步观察误分类是否集中在designed_ambiguity = TRUE的边界案例。如果是，说明模型的困难主要来自文本同时包含多个问题，而不只是算法没有学好。在真实研究中没有这个模拟标记，只能通过人工阅读错误案例识别类似情形。\n\n\n\n\n\n\n练习：为什么分类树可能优于不完整词典？\n\n\n\n请结合rule_summary、混淆矩阵和误分类原文，用两句话回答：分类树改善了什么？仍然存在哪些问题？\n\n\n\n\n\n\n\n\n参考答案\n\n\n\n\n\n分类树可以同时利用更多词项及其组合，因此能够覆盖词典中没有列出的“污水”“井盖松动”“医保报销”等表达；它还可能从后果和办理要求中学习类别差异。\n但分类树仍会在跨议题文本、少见表达和类别边界模糊时出错，而且学习到的是历史人工标签中的规律。若人工分类规则存在偏差，模型会把偏差批量复制。"
+  },
+  {
+    "objectID": "bigdata/textanalysis/textanalysis02.html#分类效果不理想时怎样处理",
+    "href": "bigdata/textanalysis/textanalysis02.html#分类效果不理想时怎样处理",
+    "title": "文本分析（二）：从主题发现到自动分类与LLM辅助审计",
+    "section": "6.7 分类效果不理想时怎样处理",
+    "text": "6.7 分类效果不理想时怎样处理\n分类效果不好时，不应马上换一个更复杂的算法。应先根据错误表现判断问题来自评价方式、标签、样本、文本表示还是数据分布。\n\n\n\n\n\n\n\n\n观察到的现象\n可能原因\n优先处理方式\n\n\n\n\n训练集和测试集表现都低\n文本信号不足、标签定义模糊或特征过少\n阅读错误原文，重写代码本，补充有区分度的词项或短语\n\n\n训练集表现很高，测试集明显下降\n模型过拟合，或训练集与测试集分布不同\n限制模型复杂度，使用交叉验证，检查时间或地区分布变化\n\n\n只有某一类召回率很低\n该类样本少、表达多样，或与其他类别边界重叠\n补充该类标注样本，检查类别定义，必要时采用类别权重\n\n\n各种模型都接近随机猜测\n标签与文本没有稳定关系，或标签存在大量错误\n先审计标签和研究任务，不要继续盲目调参\n\n\n上线一段时间后表现下降\n新政策、新词汇或诉求结构造成数据漂移\n建立定期抽样复核和重新训练机制\n\n\n复杂模型与词典表现接近\n任务可能主要依靠少数稳定关键词\n优先采用更透明、成本更低的词典方法\n\n\n\n下面故意打乱训练集中的人工标签，使文本与类别之间的关系消失。这个反例不是一种可用的建模方法，而是用来说明标签质量的重要性。\n\nset.seed(2028)\n\n# 复制训练数据，避免修改前面使用的正常训练集。\nshuffled_train_data &lt;- train_data\n\n# 随机打乱标签，但保留文本特征不变。\n# 打乱后，“油烟”“医保报销”等词不再稳定对应原来的类别。\nshuffled_train_data$human_label &lt;- sample(\n  shuffled_train_data$human_label\n)\n\n# 使用完全相同的算法和参数重新训练。\nshuffled_tree &lt;- rpart::rpart(\n  human_label ~ .,\n  data = shuffled_train_data,\n  method = \"class\",\n  control = rpart::rpart.control(\n    cp = 0.005,\n    minsplit = 10,\n    maxdepth = 6\n  )\n)\n\nshuffled_predictions &lt;- predict(\n  shuffled_tree,\n  newdata = test_data |&gt;\n    select(-doc_id),\n  type = \"class\"\n)\n\nshuffled_accuracy &lt;- mean(\n  shuffled_predictions == test_data$human_label\n)\n\nperformance_comparison &lt;- tibble::tibble(\n  model = c(\"正常人工标签\", \"打乱后的人工标签\"),\n  accuracy = c(overall_accuracy, shuffled_accuracy)\n) |&gt;\n  mutate(\n    accuracy = scales::percent(accuracy, accuracy = 0.1)\n  )\n\nperformance_comparison |&gt;\n  knitr::kable()\n\n\n\n\nmodel\naccuracy\n\n\n\n\n正常人工标签\n72.9%\n\n\n打乱后的人工标签\n16.7%\n\n\n\n\n\n\n6.7.1 如何解释这个反例\n两次分析使用同一批文本特征、同一种分类树和相同参数，唯一变化是训练标签是否仍与文本相对应。正常标签的准确率为72.9%，打乱标签后的准确率为16.7%。四分类任务完全随机猜测的理论准确率约为25%。如果打乱标签后的结果接近这一水平，说明模型已经无法从文本中学到可推广的类别规律。\n因此，分类效果不佳时可以按以下顺序处理：\n\n检查训练集和测试集是否真正独立，是否存在数据泄漏；\n阅读误分类原文，确认类别定义是否互斥、标签是否可靠；\n检查各类样本量，以及少数类别是否得到充分覆盖；\n检查分词、同义词、多词短语和否定表达是否被正确保留；\n比较训练集与测试集表现，区分欠拟合、过拟合和分布变化；\n最后才考虑调参、类别权重或更复杂的模型。\n\n如果一条文本本来就同时涉及多个部门，强制单标签分类可能不是算法问题，而是任务定义问题。此时可以改为多标签编码、分层类别或“自动初筛 + 人工复核”。"
+  },
+  {
+    "objectID": "bigdata/textanalysis/textanalysis02.html#一个可复核的编码提示模板",
+    "href": "bigdata/textanalysis/textanalysis02.html#一个可复核的编码提示模板",
+    "title": "文本分析（二）：从主题发现到自动分类与LLM辅助审计",
+    "section": "7.1 一个可复核的编码提示模板",
+    "text": "7.1 一个可复核的编码提示模板\n任务：判断一条12345诉求的主要类别。\n\n允许类别：\n1. 环境污染：油烟、噪声、异味、污水、扬尘等；\n2. 市政设施：路灯、井盖、道路积水、路面、垃圾设施等；\n3. 交通出行：违停、公交、信号灯、拥堵、共享单车等；\n4. 社会服务：养老、低保、医保、残疾人服务、社区服务等。\n\n编码规则：\n- 只根据文本中明确表达的主要诉求编码；\n- 如果同时涉及多个问题，选择居民最希望解决的主要问题；\n- 证据不足时不要猜测，将uncertain设为true；\n- 不补充文本中不存在的事实。\n\n请严格输出JSON：\n{\n  \"label\": \"四个类别之一\",\n  \"evidence\": \"支持判断的原文短语\",\n  \"uncertain\": true或false,\n  \"alternative_label\": \"可能的备选类别或null\"\n}\n\n待编码文本：{{text}}"
+  },
+  {
+    "objectID": "bigdata/textanalysis/textanalysis02.html#一个完整的llm辅助编码例子",
+    "href": "bigdata/textanalysis/textanalysis02.html#一个完整的llm辅助编码例子",
+    "title": "文本分析（二）：从主题发现到自动分类与LLM辅助审计",
+    "section": "7.2 一个完整的LLM辅助编码例子",
+    "text": "7.2 一个完整的LLM辅助编码例子\n假设需要编码的原始诉求是：\n\n居民来电反映，社区养老服务站预约系统连续多日显示无名额，老人行动不便，希望增加上门服务；同时提到服务站门口共享单车堆积。\n\n按照前面的类别定义和输出格式，一个符合要求的模型输出可以是：\n{\n  \"label\": \"社会服务\",\n  \"evidence\": \"养老服务站预约系统连续多日显示无名额；老人行动不便；希望增加上门服务\",\n  \"uncertain\": false,\n  \"alternative_label\": \"交通出行\"\n}\n这个结果可以整理为结构化记录：\n\nllm_example_result &lt;- tibble::tibble(\n  doc_id = \"LLM_DEMO_001\",\n  label = \"社会服务\",\n  evidence = paste(\n    \"养老服务站预约系统连续多日显示无名额；\",\n    \"老人行动不便；希望增加上门服务\"\n  ),\n  uncertain = FALSE,\n  alternative_label = \"交通出行\"\n) |&gt;\n  mutate(\n    # 即使主要类别明确，只要存在跨类别信息，\n    # 也可以把记录送入人工抽查队列。\n    needs_human_review = uncertain | !is.na(alternative_label)\n  )\n\nllm_example_result |&gt;\n  knitr::kable()\n\n\n\n\n\n\n\n\n\n\n\n\ndoc_id\nlabel\nevidence\nuncertain\nalternative_label\nneeds_human_review\n\n\n\n\nLLM_DEMO_001\n社会服务\n养老服务站预约系统连续多日显示无名额； 老人行动不便；希望增加上门服务\nFALSE\n交通出行\nTRUE\n\n\n\n\n\n\n7.2.1 如何解释输出结果\n\n\n\n\n\n\n\n\n字段\n本例结果\n解释\n\n\n\n\nlabel\n社会服务\n居民最希望解决的是养老服务无名额和上门服务不足，属于主要诉求\n\n\nevidence\n三段原文证据\n证据直接来自原文，可以检查模型是否凭空补充事实\n\n\nuncertain\nfalse\n主要诉求比较清楚，不需要因为出现第二个问题就把主要类别判为不确定\n\n\nalternative_label\n交通出行\n“共享单车堆积”是次要问题，保留它可以避免跨部门信息完全丢失\n\n\nneeds_human_review\ntrue\n这是根据结构化字段生成的工作流变量，表示该记录包含跨类别信息，适合人工抽查\n\n\n\n如果研究目的只要求每条诉求保留一个主要类别，上述输出可以编码为“社会服务”；如果研究关注跨部门协同，则应把“社会服务”和“交通出行”都保留下来，改为多标签数据。由此可见，LLM输出的解释仍然要服从研究问题和代码本，不能由模型自行决定最终的数据结构。\n这个例子还说明，uncertain = false与needs_human_review = true并不矛盾：模型可以对主要类别有较高把握，但研究者仍可根据备选类别、高风险类别或随机抽样规则要求复核。\n\n\n7.2.2 为什么要求结构化输出\n固定JSON字段可以保留预测类别、证据、不确定性和备选类别，便于批量检查。仅让模型“分析一下这条投诉”会得到格式不一的长段文字，难以转化为可重复的数据处理流程。"
+  },
+  {
+    "objectID": "bigdata/textanalysis/textanalysis02.html#llm编码仍然需要测试集",
+    "href": "bigdata/textanalysis/textanalysis02.html#llm编码仍然需要测试集",
+    "title": "文本分析（二）：从主题发现到自动分类与LLM辅助审计",
+    "section": "7.3 LLM编码仍然需要测试集",
+    "text": "7.3 LLM编码仍然需要测试集\nLLM评价可以沿用前面的监督分类流程：\n\n先由两名研究者制定代码本并独立标注一批文本；\n解决分歧，形成冻结的参考测试集；\n固定模型名称、版本、提示词和参数；\n在测试集上计算混淆矩阵、每类召回率和精确率；\n优先复核uncertain = true及高风险类别；\n修改提示词后必须重新评价，并记录版本变化。\n\n\n\n\n\n\n\n真实政务文本的隐私边界\n\n\n\n12345诉求可能包含姓名、电话、地址、疾病、家庭困难和纠纷信息。未经授权，不应把原始敏感文本上传到公共在线模型。演示应使用模拟或充分脱敏数据；正式项目应核查数据授权、部署方式、日志保存和第三方服务条款。"
+  },
+  {
+    "objectID": "bigdata/textanalysis/textanalysis02.html#不同输出怎样进入公共管理研究",
+    "href": "bigdata/textanalysis/textanalysis02.html#不同输出怎样进入公共管理研究",
+    "title": "文本分析（二）：从主题发现到自动分类与LLM辅助审计",
+    "section": "8.1 不同输出怎样进入公共管理研究",
+    "text": "8.1 不同输出怎样进入公共管理研究\n\n\n\n\n\n\n\n\n\n自动文本输出\n可以形成的研究变量\n公共管理研究示例\n不能直接推出什么\n\n\n\n\n文档主题比例\n某类问题在每月投诉中的占比\n环境投诉是否在督察后上升？\n不能直接说明环境质量恶化\n\n\n自动分类标签\n各区县、渠道、时段的诉求数量\n哪些地区养老服务诉求更集中？\n不能直接说明居民总体需求率\n\n\n不确定性标记\n需要人工复核的文本比例\n哪些类别边界最模糊？\n不能把高不确定性等同于问题严重\n\n\n误分类模式\n类别间混淆和编码盲点\n部门职责边界是否与居民表达不一致？\n不能自动证明部门协同不足\n\n\n语义证据片段\n典型表达、政策工具或回应方式\n政府回应是程序性还是实质性？\n不能脱离完整语境作因果判断"
+  },
+  {
+    "objectID": "bigdata/textanalysis/textanalysis02.html#一个完整的研究例子",
+    "href": "bigdata/textanalysis/textanalysis02.html#一个完整的研究例子",
+    "title": "文本分析（二）：从主题发现到自动分类与LLM辅助审计",
+    "section": "8.2 一个完整的研究例子",
+    "text": "8.2 一个完整的研究例子\n假设研究问题是：\n\n“环保督察是否改变了地方政府对环境投诉的响应？”\n\n文本分析可以承担：\n\n用人工编码样本训练分类器，识别环境投诉；\n将投诉按城市—月份汇总，构造环境投诉数量或占比；\n从答复文本中识别“现场检查”“责令整改”等回应方式；\n抽样核查自动标签和回应方式；\n再把文本变量与督察时间、地区和办理结果连接。\n\n如果要判断督察的因果影响，还需要对照组、平行趋势和适当的DID设计。文本分类只是测量环节，不自动提供因果识别。"
   }
 ]
