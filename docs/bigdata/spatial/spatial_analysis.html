@@ -1,0 +1,1995 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN" xml:lang="zh-CN"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>公共管理研究中的空间数据分析 – course</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-0585ecd9bf90291318964618ea5c323d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "没有结果",
+    "search-matching-documents-text": "匹配的文档",
+    "search-copy-link-title": "复制搜索链接",
+    "search-hide-matches-text": "隐藏其它匹配结果",
+    "search-more-match-text": "更多匹配结果",
+    "search-more-matches-text": "更多匹配结果",
+    "search-clear-button-title": "清除",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "取消",
+    "search-submit-button-title": "提交",
+    "search-label": "搜索"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">course</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="搜索"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="展开或折叠导航栏" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">该页面内容</h2>
+   
+  <ul class="collapse">
+  <li><a href="#空间数据分析单位与地图表达" id="toc-空间数据分析单位与地图表达" class="nav-link active" data-scroll-target="#空间数据分析单位与地图表达"><span class="header-section-number">1</span> 空间数据、分析单位与地图表达</a>
+  <ul class="collapse">
+  <li><a href="#空间对象属性与坐标参考系" id="toc-空间对象属性与坐标参考系" class="nav-link" data-scroll-target="#空间对象属性与坐标参考系"><span class="header-section-number">1.1</span> 空间对象、属性与坐标参考系</a></li>
+  <li><a href="#空间尺度与区域汇总" id="toc-空间尺度与区域汇总" class="nav-link" data-scroll-target="#空间尺度与区域汇总"><span class="header-section-number">1.2</span> 空间尺度与区域汇总</a></li>
+  <li><a href="#事件数暴露分母与分级设色图" id="toc-事件数暴露分母与分级设色图" class="nav-link" data-scroll-target="#事件数暴露分母与分级设色图"><span class="header-section-number">1.3</span> 事件数、暴露分母与分级设色图</a></li>
+  </ul></li>
+  <li><a href="#空间关系权重矩阵与空间滞后" id="toc-空间关系权重矩阵与空间滞后" class="nav-link" data-scroll-target="#空间关系权重矩阵与空间滞后"><span class="header-section-number">2</span> 空间关系、权重矩阵与空间滞后</a>
+  <ul class="collapse">
+  <li><a href="#邻接距离与有向联系" id="toc-邻接距离与有向联系" class="nav-link" data-scroll-target="#邻接距离与有向联系"><span class="header-section-number">2.1</span> 邻接、距离与有向联系</a></li>
+  <li><a href="#空间权重矩阵与行标准化" id="toc-空间权重矩阵与行标准化" class="nav-link" data-scroll-target="#空间权重矩阵与行标准化"><span class="header-section-number">2.2</span> 空间权重矩阵与行标准化</a></li>
+  <li><a href="#空间滞后的计算与解释" id="toc-空间滞后的计算与解释" class="nav-link" data-scroll-target="#空间滞后的计算与解释"><span class="header-section-number">2.3</span> 空间滞后的计算与解释</a></li>
+  </ul></li>
+  <li><a href="#全局空间自相关与全局莫兰指数" id="toc-全局空间自相关与全局莫兰指数" class="nav-link" data-scroll-target="#全局空间自相关与全局莫兰指数"><span class="header-section-number">3</span> 全局空间自相关与全局莫兰指数</a>
+  <ul class="collapse">
+  <li><a href="#空间依赖与空间自相关" id="toc-空间依赖与空间自相关" class="nav-link" data-scroll-target="#空间依赖与空间自相关"><span class="header-section-number">3.1</span> 空间依赖与空间自相关</a></li>
+  <li><a href="#全局莫兰指数的计算与含义" id="toc-全局莫兰指数的计算与含义" class="nav-link" data-scroll-target="#全局莫兰指数的计算与含义"><span class="header-section-number">3.2</span> 全局莫兰指数的计算与含义</a></li>
+  <li><a href="#随机置换检验与莫兰散点图" id="toc-随机置换检验与莫兰散点图" class="nav-link" data-scroll-target="#随机置换检验与莫兰散点图"><span class="header-section-number">3.3</span> 随机置换检验与莫兰散点图</a></li>
+  </ul></li>
+  <li><a href="#局部空间自相关聚集与空间异常值" id="toc-局部空间自相关聚集与空间异常值" class="nav-link" data-scroll-target="#局部空间自相关聚集与空间异常值"><span class="header-section-number">4</span> 局部空间自相关、聚集与空间异常值</a>
+  <ul class="collapse">
+  <li><a href="#局部莫兰指数与条件置换" id="toc-局部莫兰指数与条件置换" class="nav-link" data-scroll-target="#局部莫兰指数与条件置换"><span class="header-section-number">4.1</span> 局部莫兰指数与条件置换</a></li>
+  <li><a href="#象限分类与局部聚集图" id="toc-象限分类与局部聚集图" class="nav-link" data-scroll-target="#象限分类与局部聚集图"><span class="header-section-number">4.2</span> 象限分类与局部聚集图</a></li>
+  <li><a href="#县级局部指标与地图判读" id="toc-县级局部指标与地图判读" class="nav-link" data-scroll-target="#县级局部指标与地图判读"><span class="header-section-number">4.3</span> 县级局部指标与地图判读</a></li>
+  </ul></li>
+  <li><a href="#空间回归与跨区域机制" id="toc-空间回归与跨区域机制" class="nav-link" data-scroll-target="#空间回归与跨区域机制"><span class="header-section-number">5</span> 空间回归与跨区域机制</a>
+  <ul class="collapse">
+  <li><a href="#空间依赖的模型设定" id="toc-空间依赖的模型设定" class="nav-link" data-scroll-target="#空间依赖的模型设定"><span class="header-section-number">5.1</span> 空间依赖的模型设定</a></li>
+  <li><a href="#残差诊断与政策解释" id="toc-残差诊断与政策解释" class="nav-link" data-scroll-target="#残差诊断与政策解释"><span class="header-section-number">5.2</span> 残差诊断与政策解释</a></li>
+  <li><a href="#县域格局的研究表述" id="toc-县域格局的研究表述" class="nav-link" data-scroll-target="#县域格局的研究表述"><span class="header-section-number">5.3</span> 县域格局的研究表述</a></li>
+  </ul></li>
+  <li><a href="#公共管理研究中的空间分析示例" id="toc-公共管理研究中的空间分析示例" class="nav-link" data-scroll-target="#公共管理研究中的空间分析示例"><span class="header-section-number">6</span> 公共管理研究中的空间分析示例</a>
+  <ul class="collapse">
+  <li><a href="#基层医疗可达性与服务资源配置" id="toc-基层医疗可达性与服务资源配置" class="nav-link" data-scroll-target="#基层医疗可达性与服务资源配置"><span class="header-section-number">6.1</span> 基层医疗可达性与服务资源配置</a></li>
+  <li><a href="#监测断面与流域监管差异" id="toc-监测断面与流域监管差异" class="nav-link" data-scroll-target="#监测断面与流域监管差异"><span class="header-section-number">6.2</span> 监测断面与流域监管差异</a></li>
+  <li><a href="#城市积水投诉与巡查布点" id="toc-城市积水投诉与巡查布点" class="nav-link" data-scroll-target="#城市积水投诉与巡查布点"><span class="header-section-number">6.3</span> 城市积水投诉与巡查布点</a></li>
+  </ul></li>
+  <li><a href="#附录-a-权重设定分母调整与多重比较" id="toc-附录-a-权重设定分母调整与多重比较" class="nav-link" data-scroll-target="#附录-a-权重设定分母调整与多重比较">附录 A　权重设定、分母调整与多重比较</a>
+  <ul class="collapse">
+  <li><a href="#邻接规则与小分母的敏感性分析" id="toc-邻接规则与小分母的敏感性分析" class="nav-link" data-scroll-target="#邻接规则与小分母的敏感性分析"><span class="header-section-number">6.4</span> 邻接规则与小分母的敏感性分析</a></li>
+  <li><a href="#次局部检验的多重比较" id="toc-次局部检验的多重比较" class="nav-link" data-scroll-target="#次局部检验的多重比较"><span class="header-section-number">6.5</span> 100次局部检验的多重比较</a></li>
+  </ul></li>
+  <li><a href="#附录-b-属性连接与空间连接" id="toc-附录-b-属性连接与空间连接" class="nav-link" data-scroll-target="#附录-b-属性连接与空间连接">附录 B　属性连接与空间连接</a></li>
+  <li><a href="#附录-c-空间回归估计与效应分解" id="toc-附录-c-空间回归估计与效应分解" class="nav-link" data-scroll-target="#附录-c-空间回归估计与效应分解">附录 C　空间回归估计与效应分解</a></li>
+  <li><a href="#数据与方法出处" id="toc-数据与方法出处" class="nav-link" data-scroll-target="#数据与方法出处">数据与方法出处</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">公共管理研究中的空间数据分析</h1>
+<p class="subtitle lead">空间数据、邻域关系、莫兰指数与公共管理应用</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>一张地图能标出医院的位置。要判断居民就医是否方便，还得知道他们住在哪里、路上要花多长时间，以及同一家医院要服务多少人。<strong>空间分析</strong>把位置、距离、边界和流向纳入研究。用在公共管理中，它可以帮助判断服务缺口在哪里、风险是否连片，以及政策执行差异是否与地理条件有关。</p>
+<p>本章用北卡罗来纳州100个县的婴儿猝死与活产记录贯穿四个环节。先确定每个县用什么指标比较，再把邻县关系写成权重，据此判断全州和局部的聚集，最后讨论空间回归可以表达哪些机制。</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+运行准备
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>在 RStudio 打开本文件，从上到下运行代码块，或点击 <strong>Render</strong> 生成完整网页。县界和观测数据随 <code>sf</code> 包提供，分析使用本地数据。首次使用时，在 R 控制台运行下面一行。<code>knitr</code> 和 <code>rmarkdown</code> 用于渲染，<code>spatialreg</code> 仅用于附录 C 的空间回归估计。</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">"sf"</span>, <span class="st">"spdep"</span>, <span class="st">"ggplot2"</span>, <span class="st">"knitr"</span>, <span class="st">"rmarkdown"</span>))</span></code><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>文中的县名保留英文，便于在原数据中检索。图中的分类代码与正文对照表一一对应。中文图题、单位说明和图注由网页显示，可随网页文字一起缩放。</p>
+</div>
+</div>
+</div>
+<section id="空间数据分析单位与地图表达" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> 空间数据、分析单位与地图表达</h1>
+<section id="空间对象属性与坐标参考系" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="空间对象属性与坐标参考系"><span class="header-section-number">1.1</span> 空间对象、属性与坐标参考系</h2>
+<p>一条空间记录有两部分。<strong>几何</strong>说明对象在哪里、占据什么范围，<strong>属性</strong>说明该对象具有什么特征。北卡数据中，一行对应一个县，县界存放在 <code>geometry</code> 列，县代码、活产数和婴儿猝死数是同一行的属性。</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>数据表示</th>
+<th>位置如何记录</th>
+<th>公共管理研究中可以测量什么</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>矢量点</td>
+<td>一组坐标标记一个位置</td>
+<td>把养老服务站标成点，测量居民到最近站点的路程</td>
+</tr>
+<tr class="even">
+<td>矢量线</td>
+<td>依次连接坐标，保留路径</td>
+<td>用道路或河道表达通行路线、上下游联系</td>
+</tr>
+<tr class="odd">
+<td>矢量面</td>
+<td>用封闭边界表示一个区域</td>
+<td>按社区、街道或县汇总财政投入、人口与服务量</td>
+</tr>
+<tr class="even">
+<td>栅格</td>
+<td>将空间划成规则像元，每格记录一个值</td>
+<td>将降雨栅格与街道边界叠加，估算街道平均降雨量</td>
+</tr>
+</tbody>
+</table>
+<p><strong>坐标参考系（CRS）</strong>规定坐标数值如何对应地球上的位置。经纬度用角度表示位置，投影坐标系把地球表面的一部分映射到平面，可以使用米等长度单位。经度相差一度对应的地面距离随纬度而变。若要量算服务半径，需要使用合适的投影或专门的地表距离算法。下面用适用于北卡的投影表达县界。</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># system.file() 查找已安装的包所带的文件。st_read() 同时读入县界和属性。</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>nc_path <span class="ot">&lt;-</span> <span class="fu">system.file</span>(<span class="st">"shape/nc.shp"</span>, <span class="at">package =</span> <span class="st">"sf"</span>, <span class="at">mustWork =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>nc <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_read</span>(nc_path, <span class="at">quiet =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>sf<span class="sc">::</span><span class="fu">st_crs</span>(nc)<span class="sc">$</span>input                    <span class="co"># 查看原坐标参考系（CRS）</span></span></code><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "NAD27"</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>nc <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_transform</span>(nc, <span class="dv">32119</span>)        <span class="co"># 北卡州平面投影，坐标单位为米</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>nc<span class="sc">$</span>FIPS <span class="ot">&lt;-</span> <span class="fu">as.character</span>(nc<span class="sc">$</span>FIPS)         <span class="co"># 作为县代码保存，后面核对行序</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">nrow</span>(nc) <span class="sc">==</span> <span class="dv">100</span>L, <span class="sc">!</span><span class="fu">anyDuplicated</span>(nc<span class="sc">$</span>FIPS),</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>          <span class="fu">all</span>(<span class="fu">is.finite</span>(nc<span class="sc">$</span>SID74)), <span class="fu">all</span>(nc<span class="sc">$</span>SID74 <span class="sc">&gt;=</span> <span class="dv">0</span>),</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>          <span class="fu">all</span>(<span class="fu">is.finite</span>(nc<span class="sc">$</span>BIR74)), <span class="fu">all</span>(nc<span class="sc">$</span>BIR74 <span class="sc">&gt;</span> <span class="dv">0</span>))</span></code><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><code>st_crs()</code> 读取坐标的含义，<code>st_transform()</code> 重新计算坐标。后面用平面县界判断接触关系。<code>FIPS</code> 是匹配外部统计表的键，例如按县合并医院数时，它可用于检查县级数据是否匹配。</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>字段</th>
+<th>观测内容</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>NAME</code>、<code>FIPS</code></td>
+<td>县名、县代码</td>
+<td>查找地区、连接属性表</td>
+</tr>
+<tr class="even">
+<td><code>BIR74</code></td>
+<td>1974年7月1日至1978年6月30日的活产数</td>
+<td>同期分母</td>
+</tr>
+<tr class="odd">
+<td><code>SID74</code></td>
+<td>同一观察期内记录的婴儿猝死数</td>
+<td>事件数、比率的分子</td>
+</tr>
+<tr class="even">
+<td><code>geometry</code></td>
+<td>县域多边形</td>
+<td>绘图、确定邻县</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="空间尺度与区域汇总" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="空间尺度与区域汇总"><span class="header-section-number">1.2</span> 空间尺度与区域汇总</h2>
+<p><strong>分析单位</strong>是一条观测所指的对象，本例是县。<strong>空间尺度</strong>涉及研究覆盖多大范围，以及以多细的单位观察。本例范围为北卡全州，结果精确到县。若改用街区，同一县内部的差异才可能显现。</p>
+<p>同一批带地址的投诉，按社区汇总时可能集中在两三个相邻小区，合到街道后，高值会与周围低值平均。即使单位大小相近，改变边界也可能把同一片高值区拆到不同组。这称为<strong>可变空间单元问题（MAUP）</strong>。从区域统计推断个人还涉及<strong>生态谬误</strong>。例如，县级就医便利度与县级健康指标相关，仍需个体就医和健康记录，才能判断实际使用服务的人群获得了何种结果。</p>
+</section>
+<section id="事件数暴露分母与分级设色图" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="事件数暴露分母与分级设色图"><span class="header-section-number">1.3</span> 事件数、暴露分母与分级设色图</h2>
+<p><strong>事件数</strong>指一个地区在给定时期记录的病例数。为比较活产规模不同的县，将每个县的猝死数除以同期活产数，再乘以1,000，得到每千活产猝死数。下文把这一指标简称为<strong>猝死比率</strong>。它是按原始分母直接换算的粗比率，未对人口构成等因素作调整。<strong>分级设色图</strong>用颜色深浅显示各区域指标的高低，本例分别用事件数和猝死比率为同一组县着色。</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 暂时去掉几何列，按给定顺序取出两个县，保留全州地图对象 nc。</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>attributes_nc <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_drop_geometry</span>(nc)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>two <span class="ot">&lt;-</span> <span class="fu">match</span>(<span class="fu">c</span>(<span class="st">"Surry"</span>, <span class="st">"Warren"</span>), attributes_nc<span class="sc">$</span>NAME)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(attributes_nc[two, <span class="fu">c</span>(<span class="st">"NAME"</span>, <span class="st">"SID74"</span>, <span class="st">"BIR74"</span>)],</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>             <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"县"</span>, <span class="st">"猝死数"</span>, <span class="st">"活产数"</span>), <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">县</th>
+<th style="text-align: right;">猝死数</th>
+<th style="text-align: right;">活产数</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Surry</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">3188</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Warren</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">968</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>两县原表中，Surry 记录5例，Warren 记录4例。将各自的事件数除以同期活产数，再乘以1,000，得到下面的结果。</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 单位是“例 / 每1,000名活产婴儿”。全程保留精度，只在显示时四舍五入。</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>nc<span class="sc">$</span>rate <span class="ot">&lt;-</span> <span class="dv">1000</span> <span class="sc">*</span> nc<span class="sc">$</span>SID74 <span class="sc">/</span> nc<span class="sc">$</span>BIR74</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(sf<span class="sc">::</span><span class="fu">st_drop_geometry</span>(nc[two, <span class="fu">c</span>(<span class="st">"NAME"</span>, <span class="st">"SID74"</span>, <span class="st">"BIR74"</span>, <span class="st">"rate"</span>)]),</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>             <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"县"</span>, <span class="st">"猝死数"</span>, <span class="st">"活产数"</span>, <span class="st">"每千活产猝死数"</span>),</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>             <span class="at">digits =</span> <span class="dv">2</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">县</th>
+<th style="text-align: right;">猝死数</th>
+<th style="text-align: right;">活产数</th>
+<th style="text-align: right;">每千活产猝死数</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Surry</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">3188</td>
+<td style="text-align: right;">1.57</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Warren</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">968</td>
+<td style="text-align: right;">4.13</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Surry 每千活产的观测比率为 <span class="math inline">\(5/3188\times1000\approx1.57\)</span>，Warren 为 <span class="math inline">\(4/968\times1000\approx4.13\)</span>。两县排序发生了变化。Warren 的活产数不足 Surry 的三分之一。在分母固定时，Warren 多记录1例，换算后每千活产约多1.03例。这解释了为何读比率图时还要同时查看分母。</p>
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>map_base <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(nc) <span class="sc">+</span> <span class="fu">coord_sf</span>(<span class="at">datum =</span> <span class="cn">NA</span>) <span class="sc">+</span> <span class="fu">theme_void</span>() <span class="sc">+</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 只改变填色变量和单位，便于追踪两幅地图为什么不同。</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>count_map <span class="ot">&lt;-</span> map_base <span class="sc">+</span> <span class="fu">geom_sf</span>(<span class="fu">aes</span>(<span class="at">fill =</span> SID74), <span class="at">colour =</span> <span class="st">"white"</span>, <span class="at">linewidth =</span> <span class="fl">0.18</span>) <span class="sc">+</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_viridis_c</span>(<span class="at">name =</span> <span class="st">"Cases"</span>, <span class="at">option =</span> <span class="st">"C"</span>, <span class="at">direction =</span> <span class="sc">-</span><span class="dv">1</span>)</span></code><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Coordinate system already present.
+ℹ Adding new coordinate system, which will replace the existing one.</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>rate_map <span class="ot">&lt;-</span> map_base <span class="sc">+</span> <span class="fu">geom_sf</span>(<span class="fu">aes</span>(<span class="at">fill =</span> rate), <span class="at">colour =</span> <span class="st">"white"</span>, <span class="at">linewidth =</span> <span class="fl">0.18</span>) <span class="sc">+</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_viridis_c</span>(<span class="at">name =</span> <span class="st">"Per 1,000"</span>, <span class="at">option =</span> <span class="st">"C"</span>, <span class="at">direction =</span> <span class="sc">-</span><span class="dv">1</span>)</span></code><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Coordinate system already present.
+ℹ Adding new coordinate system, which will replace the existing one.</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(count_map)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(rate_map)</span></code><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="fig-count-rate" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-count-rate-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-count-rate" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-count-rate-1" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-subfloat-fig figure">
+<div aria-describedby="fig-count-rate-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="spatial_analysis_files/figure-html/fig-count-rate-1.png" class="img-fluid figure-img" data-ref-parent="fig-count-rate" width="877">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-count-rate-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(a) 事件数（例）
+</figcaption>
+</figure>
+</div>
+</div>
+<div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-count-rate" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-count-rate-2" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-subfloat-fig figure">
+<div aria-describedby="fig-count-rate-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="spatial_analysis_files/figure-html/fig-count-rate-2.png" class="img-fluid figure-img" data-ref-parent="fig-count-rate" width="877">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-count-rate-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(b) 每千名活产婴儿的猝死数
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-count-rate-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+图&nbsp;1: 同一时期、同一组县界下的数量与比率。左右图各有图例。
+</figcaption>
+</figure>
+</div>
+<p><a href="#fig-count-rate" class="quarto-xref">图&nbsp;1</a> 左图显示各县记录了多少事件，右图显示换算到同一活产规模之后的差异。右图有些深色县彼此相邻。要判断这种排列是否比随机排列更集中，得先约定哪些县算邻居。</p>
+</section>
+</section>
+<section id="空间关系权重矩阵与空间滞后" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> 空间关系、权重矩阵与空间滞后</h1>
+<section id="邻接距离与有向联系" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="邻接距离与有向联系"><span class="header-section-number">2.1</span> 邻接、距离与有向联系</h2>
+<p><strong>邻域</strong>是根据一条明确规则与目标地区发生联系的一组位置。用面边界是否接触来定义邻域，称为<strong>邻接</strong>。用给定半径、行车时间或最近的若干个地点来定义邻域，适合刻画距离约束。水沿河道流动，污染物从上游进入下游，此时起点和终点的次序会改变联系的意义，属于<strong>有向关系</strong>。在图上距离同样近的两家企业，可能分属不同的小流域。</p>
+<p>本例考察共享地理环境的相邻县，先用县界定义邻域。</p>
+<p>以下表的 E 为例。<strong>车式邻接（Rook）</strong>要求共享一段边界，E 有 B、D、F、H 四个邻居。<strong>皇后邻接（Queen）</strong>把共享边界或角点都视为邻接，E 有八个邻居。北卡案例采用皇后邻接，邻居限于这100个县。</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;">西</th>
+<th style="text-align: center;">中</th>
+<th style="text-align: center;">东</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">北</td>
+<td style="text-align: center;">A</td>
+<td style="text-align: center;">B</td>
+<td style="text-align: center;">C</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">中</td>
+<td style="text-align: center;">D</td>
+<td style="text-align: center;"><strong>E</strong></td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">南</td>
+<td style="text-align: center;">G</td>
+<td style="text-align: center;">H</td>
+<td style="text-align: center;">I</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="空间权重矩阵与行标准化" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="空间权重矩阵与行标准化"><span class="header-section-number">2.2</span> 空间权重矩阵与行标准化</h2>
+<p><strong>空间权重</strong> <span class="math inline">\(w_{ij}\)</span> 表示地区 <span class="math inline">\(j\)</span> 在描述地区 <span class="math inline">\(i\)</span> 的周边环境时占多大比重。最简单的二元权重把邻居记为1，其余记为0。<strong>空间权重矩阵</strong> <span class="math inline">\(W\)</span> 的一行代表一个县，一列代表一个潜在邻县。对有 <span class="math inline">\(k_i\)</span> 个邻居的县 <span class="math inline">\(i\)</span>，我们给每个邻居 <span class="math inline">\(1/k_i\)</span> 的权重，自己和其余县的权重为零。这叫<strong>行标准化</strong>。在这种设定下，<span class="math inline">\(Wy\)</span> 的第 <span class="math inline">\(i\)</span> 个值就是县 <span class="math inline">\(i\)</span> 的邻县指标的算术平均值，也叫<strong>空间滞后</strong>。</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># nb[[i]] 保存第 i 个县的邻县行号。列表比完整的 100 × 100 矩阵更紧凑。</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>nb <span class="ot">&lt;-</span> spdep<span class="sc">::</span><span class="fu">poly2nb</span>(nc, <span class="at">queen =</span> <span class="cn">TRUE</span>, <span class="at">row.names =</span> nc<span class="sc">$</span>FIPS)</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>n_neighbours <span class="ot">&lt;-</span> spdep<span class="sc">::</span><span class="fu">card</span>(nb)</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">identical</span>(<span class="fu">attr</span>(nb, <span class="st">"region.id"</span>), nc<span class="sc">$</span>FIPS), <span class="fu">all</span>(n_neighbours <span class="sc">&gt;</span> <span class="dv">0</span>))</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>w <span class="ot">&lt;-</span> spdep<span class="sc">::</span><span class="fu">nb2listw</span>(nb, <span class="at">style =</span> <span class="st">"W"</span>, <span class="at">zero.policy =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>nc<span class="sc">$</span>lag_rate <span class="ot">&lt;-</span> spdep<span class="sc">::</span><span class="fu">lag.listw</span>(w, nc<span class="sc">$</span>rate)</span></code><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>代码先核对县的顺序，再检查孤立县。中途如果筛选县或重排数据，就要同步重建权重。在沿海岛屿等确有孤立单元的研究中，应先说明研究上合理的连通规则，再决定这些单元怎样进入分析。</p>
+</section>
+<section id="空间滞后的计算与解释" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="空间滞后的计算与解释"><span class="header-section-number">2.3</span> 空间滞后的计算与解释</h2>
+<p>给定各县指标 <span class="math inline">\(y\)</span>，空间滞后可写为 <span class="math inline">\((Wy)_i=\sum_j w_{ij}y_j\)</span>。这里“滞后”指向<strong>其他位置</strong>，各县数据来自同一时期。二元权重给出邻县指标之和，行标准化后得到加权平均。下面直接展开 Ashe 县在矩阵中的一行。</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>ashe <span class="ot">&lt;-</span> <span class="fu">match</span>(<span class="st">"Ashe"</span>, nc<span class="sc">$</span>NAME)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>near_ashe <span class="ot">&lt;-</span> nb[[ashe]]</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>neighbour_table <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">county =</span> <span class="fu">as.character</span>(nc<span class="sc">$</span>NAME[near_ashe]),</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">rate =</span> nc<span class="sc">$</span>rate[near_ashe],</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">weight =</span> w<span class="sc">$</span>weights[[ashe]]</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(neighbour_table, <span class="at">digits =</span> <span class="dv">3</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>             <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Ashe 的州内邻县"</span>, <span class="st">"每千活产猝死数"</span>, <span class="st">"权重"</span>))</span></code><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Ashe 的州内邻县</th>
+<th style="text-align: right;">每千活产猝死数</th>
+<th style="text-align: right;">权重</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Alleghany</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.333</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Wilkes</td>
+<td style="text-align: right;">1.271</td>
+<td style="text-align: right;">0.333</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Watauga</td>
+<td style="text-align: right;">0.756</td>
+<td style="text-align: right;">0.333</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>查看邻县示意图代码</summary>
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 只取目标县及其邻县，县名标签放在各自的多边形内。</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>area_ashe <span class="ot">&lt;-</span> nc[<span class="fu">c</span>(ashe, near_ashe), ]</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>area_ashe<span class="sc">$</span>focus <span class="ot">&lt;-</span> area_ashe<span class="sc">$</span>NAME <span class="sc">==</span> <span class="st">"Ashe"</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>county_labels <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_sf</span>(</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">NAME =</span> area_ashe<span class="sc">$</span>NAME, <span class="at">focus =</span> area_ashe<span class="sc">$</span>focus,</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">geometry =</span> sf<span class="sc">::</span><span class="fu">st_point_on_surface</span>(sf<span class="sc">::</span><span class="fu">st_geometry</span>(area_ashe))</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(area_ashe) <span class="sc">+</span></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="fu">aes</span>(<span class="at">fill =</span> focus), <span class="at">colour =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_sf_text</span>(<span class="at">data =</span> county_labels, <span class="fu">aes</span>(<span class="at">label =</span> NAME, <span class="at">colour =</span> focus), <span class="at">size =</span> <span class="fl">3.6</span>) <span class="sc">+</span></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"TRUE"</span> <span class="ot">=</span> <span class="st">"#22566F"</span>, <span class="st">"FALSE"</span> <span class="ot">=</span> <span class="st">"#C6DFE7"</span>), <span class="at">guide =</span> <span class="st">"none"</span>) <span class="sc">+</span></span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"TRUE"</span> <span class="ot">=</span> <span class="st">"white"</span>, <span class="st">"FALSE"</span> <span class="ot">=</span> <span class="st">"#173642"</span>), <span class="at">guide =</span> <span class="st">"none"</span>) <span class="sc">+</span></span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_sf</span>(<span class="at">datum =</span> <span class="cn">NA</span>) <span class="sc">+</span> <span class="fu">theme_void</span>()</span></code><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-ashe-neighbours" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ashe-neighbours-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="spatial_analysis_files/figure-html/fig-ashe-neighbours-1.png" class="img-fluid figure-img" width="877">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ashe-neighbours-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+图&nbsp;2: Ashe 县（深色）与三个州内邻县（浅色）。只有浅色三县的观测比率进入 Ashe 的邻县均值。
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><a href="#fig-ashe-neighbours" class="quarto-xref">图&nbsp;2</a> 标出了 Ashe 与上表所列的三个邻县。每个邻县的权重均为三分之一。研究范围止于北卡州界，所以这里的邻县均值只描述州内环境。</p>
+<p>Alleghany、Wilkes 和 Watauga 三县的比率约为0、1.27和0.76。用未舍入的值等权平均，Ashe 的邻县均值约为 <strong>0.68 例/千活产</strong>。Ashe 本县的观测比率为 <strong>0.92</strong>。两者都以每千活产为单位。邻县平均值按县等权计算，且本县在自己这一行的权重为零。</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>manual_lag <span class="ot">&lt;-</span> <span class="fu">sum</span>(neighbour_table<span class="sc">$</span>rate <span class="sc">*</span> neighbour_table<span class="sc">$</span>weight)</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">isTRUE</span>(<span class="fu">all.equal</span>(manual_lag, <span class="fu">unname</span>(nc<span class="sc">$</span>lag_rate[ashe]))))</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(手算 <span class="ot">=</span> manual_lag, 函数结果 <span class="ot">=</span> <span class="fu">unname</span>(nc<span class="sc">$</span>lag_rate[ashe])), <span class="dv">3</span>)</span></code><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    手算 函数结果 
+   0.676    0.676 </code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="全局空间自相关与全局莫兰指数" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> 全局空间自相关与全局莫兰指数</h1>
+<section id="空间依赖与空间自相关" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="空间依赖与空间自相关"><span class="header-section-number">3.1</span> 空间依赖与空间自相关</h2>
+<p><strong>空间依赖</strong>指一个地区的观测结果与其他地区存在统计上的联系。邻近地区可能共享地形和服务条件，也可能通过通勤、转诊等活动相互影响。<strong>空间自相关</strong>关注同一个指标在相邻或相互联系的地区如何排列。高值挨着高值、低值挨着低值，是正空间自相关。高低值相间，则是负空间自相关。<strong>空间异质性</strong>关注不同地方的水平或作用关系是否有差别。例如，地形对通勤时间的影响可能在山区更强。山区相邻街道同时出现长通勤，还可能表现为正空间自相关。</p>
+</section>
+<section id="全局莫兰指数的计算与含义" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="全局莫兰指数的计算与含义"><span class="header-section-number">3.2</span> 全局莫兰指数的计算与含义</h2>
+<p><strong>全局莫兰指数（global Moran’s <span class="math inline">\(I\)</span>）</strong>衡量同一个变量在空间上相互关联的地区中是否呈现相似取值。计算需要每个地区的指标值，以及规定地区如何相互联系的权重矩阵 <span class="math inline">\(W\)</span>。即使指标值完全相同，改变各数值在地图上的位置，或改变谁与谁相邻，指数也可能随之改变。</p>
+<p>先用地区 <span class="math inline">\(i\)</span> 的指标值 <span class="math inline">\(y_i\)</span> 减去所有地区的平均值 <span class="math inline">\(\bar y\)</span>，得到离均差 <span class="math inline">\(z_i=y_i-\bar y\)</span>。正值表示高于均值，负值表示低于均值。再求空间滞后 <span class="math inline">\((Wz)_i=\sum_j w_{ij}z_j\)</span>。行标准化后，它是邻区离均差的加权平均。本地与邻区同高或同低时，两个离均差相乘为正。高低值交错时，乘积为负。全局指数把这些乘积合在一起，再用离均差平方和统一尺度。</p>
+<p><span class="math display">\[
+I=\frac{n}{S_0}\frac{\sum_i\sum_j w_{ij}z_i z_j}{\sum_i z_i^2},
+\qquad S_0=\sum_i\sum_j w_{ij}
+\]</span></p>
+<p>其中 <span class="math inline">\(n\)</span> 为地区数，<span class="math inline">\(S_0\)</span> 为权重总和。本例没有孤立地区，行标准化后每行权重和为1，故 <span class="math inline">\(S_0=n\)</span>，指数可简写为 <span class="math inline">\(I=\sum_i z_i(Wz)_i/\sum_i z_i^2\)</span>。指数没有量纲，其理论取值范围随权重矩阵而变。</p>
+<section id="四个街道的并排演示" class="level3" data-number="3.2.1">
+<h3 data-number="3.2.1" class="anchored" data-anchor-id="四个街道的并排演示"><span class="header-section-number">3.2.1</span> 四个街道的并排演示</h3>
+<p>A、B、C、D 四个街道沿一条路依次排列，只把紧邻的街道视为邻居。两端各有一个邻居，中间各有两个。把同一组每万人积水投诉件数 2、2、8、8 排成两张图。均值都是5，第一张图相同数值相邻，第二张图高低交错。</p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 6%">
+<col style="width: 12%">
+<col style="width: 14%">
+<col style="width: 20%">
+<col style="width: 17%">
+<col style="width: 12%">
+<col style="width: 17%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">街道</th>
+<th style="text-align: right;">聚集排列</th>
+<th style="text-align: right;">本地离均差</th>
+<th style="text-align: right;">邻区平均离均差</th>
+<th style="text-align: right;">聚集排列乘积</th>
+<th style="text-align: right;">交错排列</th>
+<th style="text-align: right;">交错排列乘积</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">A</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">-3</td>
+<td style="text-align: right;">-3</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">-9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">B</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">-3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">-9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">-9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">-9</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>聚集排列中，A 的离均差是 −3，唯一邻居 B 也是 −3，相乘得到9。D 与邻居 C 都高于均值，乘积也是9。B 和 C 各有一高一低两个邻居，邻区平均离均差为0。四项之和为18，离均差平方和是36，因此 <span class="math inline">\(I=18/36=0.50\)</span>。高低交错时，每项都是 −9，得到 <span class="math inline">\(I=-36/36=-1\)</span>。这两个结果展示了排列如何影响指数。要判断一种排列在随机基准下有多罕见，还需要置换检验。</p>
+</section>
+</section>
+<section id="随机置换检验与莫兰散点图" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="随机置换检验与莫兰散点图"><span class="header-section-number">3.3</span> 随机置换检验与莫兰散点图</h2>
+<p>置换时保持地图、权重矩阵和全体观测值固定，只重新分配各县的观测值。每次重排计算一个 <span class="math inline">\(I\)</span>，999次重排得到参考分布。北卡案例事先关注正向聚集，所以比较分布上尾。在没有自邻接的随机分配设定下，理论期望为 <span class="math inline">\(-1/(n-1)\)</span>。100个县的期望约为 −0.010。全局指数接近这一基准时，也可能存在彼此抵消的局部格局。</p>
+<p>如果999次随机排列中，有19次得到的统计量大于或等于观测值，按把观测值也计入的常见算法，单侧 <span class="math inline">\(p\)</span> 值为 <span class="math inline">\((19+1)/(999+1)=0.020\)</span>。这个数字衡量观测结果在随机分配基准下有多罕见。分母大小带来的波动以及相似格局背后的原因，仍需另作分析。</p>
+<p>北卡案例中的 <span class="math inline">\(\bar y\)</span> 是100个县比率的等权平均，用于判断哪个县高于或低于县级均值。若要报告全州每千活产猝死数，则先分别汇总事件数和活产数，再以总数相除、乘以1,000。</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>mean_rate <span class="ot">&lt;-</span> <span class="fu">mean</span>(nc<span class="sc">$</span>rate)</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>z <span class="ot">&lt;-</span> nc<span class="sc">$</span>rate <span class="sc">-</span> mean_rate</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>lag_z <span class="ot">&lt;-</span> spdep<span class="sc">::</span><span class="fu">lag.listw</span>(w, z)</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="co"># 保持地图和 W 固定，将100个县级比率重新分配给县。预设备择方向为正相关。</span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">20261130</span>)</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>global <span class="ot">&lt;-</span> spdep<span class="sc">::</span><span class="fu">moran.mc</span>(nc<span class="sc">$</span>rate, <span class="at">listw =</span> w, <span class="at">nsim =</span> <span class="dv">999</span>, <span class="at">alternative =</span> <span class="st">"greater"</span>)</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>i_obs <span class="ot">&lt;-</span> <span class="fu">unname</span>(global<span class="sc">$</span>statistic)</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>p_global <span class="ot">&lt;-</span> global<span class="sc">$</span>p.value</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a><span class="co"># 行权重和均为1，此时全局 I 可用这条公式复核。</span></span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>i_check <span class="ot">&lt;-</span> <span class="fu">sum</span>(z <span class="sc">*</span> lag_z) <span class="sc">/</span> <span class="fu">sum</span>(z<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">isTRUE</span>(<span class="fu">all.equal</span>(i_obs, i_check, <span class="at">tolerance =</span> <span class="fl">1e-8</span>)))</span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">data.frame</span>(<span class="at">I =</span> i_obs, <span class="at">null_mean =</span> <span class="sc">-</span><span class="dv">1</span> <span class="sc">/</span> (<span class="fu">nrow</span>(nc) <span class="sc">-</span> <span class="dv">1</span>), <span class="at">p =</span> p_global),</span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a>             <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"观测 I"</span>, <span class="st">"随机分配下的理论期望"</span>, <span class="st">"单侧置换 p 值"</span>),</span>
+<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a>             <span class="at">digits =</span> <span class="dv">3</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: right;">观测 I</th>
+<th style="text-align: right;">随机分配下的理论期望</th>
+<th style="text-align: right;">单侧置换 p 值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0.231</td>
+<td style="text-align: right;">-0.01</td>
+<td style="text-align: right;">0.001</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<details class="code-fold">
+<summary>查看散点图与置换分布图代码</summary>
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 横轴是每个县的比率减去各县均值，纵轴是其邻县的平均偏差。</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="fu">data.frame</span>(z, lag_z), <span class="fu">aes</span>(z, lag_z)) <span class="sc">+</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">colour =</span> <span class="st">"grey65"</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">0</span>, <span class="at">colour =</span> <span class="st">"grey65"</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">colour =</span> <span class="st">"#365C75"</span>, <span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_abline</span>(<span class="at">intercept =</span> <span class="dv">0</span>, <span class="at">slope =</span> i_obs, <span class="at">colour =</span> <span class="st">"#A33E21"</span>, <span class="at">linewidth =</span> <span class="fl">0.9</span>) <span class="sc">+</span></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"County deviation"</span>, <span class="at">y =</span> <span class="st">"Mean neighbour deviation"</span>) <span class="sc">+</span></span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">12</span>)</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a><span class="co"># moran.mc() 的 res 最后一项是观测值，前面才是置换值。</span></span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>null_i <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">I =</span> <span class="fu">head</span>(global<span class="sc">$</span>res, <span class="sc">-</span><span class="dv">1</span>L))</span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(null_i, <span class="fu">aes</span>(I)) <span class="sc">+</span></span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">32</span>, <span class="at">fill =</span> <span class="st">"#63899B"</span>, <span class="at">colour =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> i_obs, <span class="at">colour =</span> <span class="st">"#A33E21"</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Moran's I"</span>, <span class="at">y =</span> <span class="st">"Permutations"</span>) <span class="sc">+</span> <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">12</span>)</span></code><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div id="fig-permutations" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-permutations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-permutations" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-permutations-1" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-subfloat-fig figure">
+<div aria-describedby="fig-permutations-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="spatial_analysis_files/figure-html/fig-permutations-1.png" class="img-fluid figure-img" data-ref-parent="fig-permutations" width="877">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-permutations-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(a) 本县偏差与邻县平均偏差（例 / 千活产）
+</figcaption>
+</figure>
+</div>
+</div>
+<div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-permutations" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-permutations-2" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-subfloat-fig figure">
+<div aria-describedby="fig-permutations-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="spatial_analysis_files/figure-html/fig-permutations-2.png" class="img-fluid figure-img" data-ref-parent="fig-permutations" width="877">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-permutations-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(b) 将观测 I 与置换分布比较
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-permutations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+图&nbsp;3: 左图每个点是一个县，直线经过原点，斜率为观测 I。右图的柱子表示保持县界固定、随机重排县级比率999次的结果，竖线标出观测 I。
+</figcaption>
+</figure>
+</div>
+<p><a href="#fig-permutations" class="quarto-xref">图&nbsp;3</a> 左图是<strong>莫兰散点图</strong>。横坐标是本县离均差，纵坐标是其邻县的平均离均差。右上和左下的县对全局指数贡献为正，右下和左上则贡献为负。图中直线强制经过原点，在本例的权重设定下，直线斜率就等于观测到的莫兰指数。</p>
+<p>再读右图。本次 <span class="math inline">\(I\)</span> 为 <strong>0.231</strong>，单侧置换 <span class="math inline">\(p\)</span> 值为 <strong>0.001</strong>。随机分配下的理论期望约为 −0.010。在给定邻接规则下，观测到的正相关位于置换分布的上尾，支持相近县级比率在全州尺度上聚集。 想知道哪些县贡献了这种格局，还需要逐县比较。县级比率还受分母大小影响，附录给出了考虑活产数差异的敏感性检查。</p>
+</section>
+</section>
+<section id="局部空间自相关聚集与空间异常值" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> 局部空间自相关、聚集与空间异常值</h1>
+<section id="局部莫兰指数与条件置换" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="局部莫兰指数与条件置换"><span class="header-section-number">4.1</span> 局部莫兰指数与条件置换</h2>
+<p>全局莫兰指数把整张地图汇成一个数。<strong>局部莫兰指数（local Moran’s <span class="math inline">\(I\)</span>）</strong>则给每个县一个统计量，用来定位同类值相邻的地区，以及与周边差异较大的地区。它是局部空间自相关指标（LISA）中的一种。</p>
+<p>局部计算沿用本地离均差与邻区平均离均差。将本县的乘积除以所有县离均差的平均平方 <span class="math inline">\(m_2=\sum_i z_i^2/n\)</span>，得到 <span class="math inline">\(I_i=z_i(Wz)_i/m_2\)</span>。仍以四街道的聚集排列为例。A 的乘积是9，而 <span class="math inline">\(m_2=36/4=9\)</span>，所以 A 的局部指数为1，对应低—低象限。B 的邻区平均离均差恰为0，局部指数也为0。在本例的权重和方差设定下，四个局部指数的平均值恰好等于全局指数。</p>
+<p><strong>象限由两个离均差的方向决定，统计显著性由局部条件置换检验判断。</strong> 检验一个县时，固定本县的观测值，再从其他县的值中抽取与邻居数量相等的一组值，重新构造邻域。双侧置换 <span class="math inline">\(p\)</span> 值评估观测到的局部指数，相对于这个条件参考分布有多极端。本例用未校正的0.05作为探索性标记阈值。高—高和低—低对应局部聚集，高—低和低—高对应空间异常值。两类标记都取决于检验是否达到阈值。</p>
+</section>
+<section id="象限分类与局部聚集图" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="象限分类与局部聚集图"><span class="header-section-number">4.2</span> 象限分类与局部聚集图</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">地图代码</th>
+<th style="text-align: left;">本县相对均值</th>
+<th style="text-align: left;">邻县平均相对均值</th>
+<th style="text-align: left;">达到局部检验阈值时怎样读</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">HH</td>
+<td style="text-align: left;">高</td>
+<td style="text-align: left;">高</td>
+<td style="text-align: left;">本县及其邻县的平均水平都偏高，构成局部高值聚集</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">LL</td>
+<td style="text-align: left;">低</td>
+<td style="text-align: left;">低</td>
+<td style="text-align: left;">本县及其邻县的平均水平都偏低，构成局部低值聚集</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">HL</td>
+<td style="text-align: left;">高</td>
+<td style="text-align: left;">低</td>
+<td style="text-align: left;">本县较周边突出，适合核查局部差异</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">LH</td>
+<td style="text-align: left;">低</td>
+<td style="text-align: left;">高</td>
+<td style="text-align: left;">本县在高值邻域中偏低，适合寻找比较对象</td>
+</tr>
+</tbody>
+</table>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 固定随机种子。按列名取基于置换排名的双侧 p 值。</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>local <span class="ot">&lt;-</span> spdep<span class="sc">::</span><span class="fu">localmoran_perm</span>(nc<span class="sc">$</span>rate, <span class="at">listw =</span> w, <span class="at">nsim =</span> <span class="dv">999</span>,</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>                                <span class="at">alternative =</span> <span class="st">"two.sided"</span>, <span class="at">iseed =</span> <span class="dv">20261130</span>,</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>                                <span class="at">no_repeat_in_row =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="co"># make.names() 统一空格与括号的写法。Sim 标记置换列，z 与 folded 列可据此区分。</span></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>p_column <span class="ot">&lt;-</span> <span class="fu">grep</span>(<span class="st">"^Pr</span><span class="sc">\\</span><span class="st">.z.*</span><span class="sc">\\</span><span class="st">.Sim$"</span>, <span class="fu">make.names</span>(<span class="fu">colnames</span>(local)))</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">length</span>(p_column) <span class="sc">==</span> <span class="dv">1</span>L)</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>nc<span class="sc">$</span>local_i <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(local[, <span class="st">"Ii"</span>])</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>nc<span class="sc">$</span>p_local <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(local[, p_column])</span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a><span class="co"># 复核局部指数公式及它与全局指数的关系。</span></span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">isTRUE</span>(<span class="fu">all.equal</span>(nc<span class="sc">$</span>local_i, z <span class="sc">*</span> lag_z <span class="sc">/</span> <span class="fu">mean</span>(z<span class="sc">^</span><span class="dv">2</span>))),</span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>          <span class="fu">isTRUE</span>(<span class="fu">all.equal</span>(<span class="fu">mean</span>(nc<span class="sc">$</span>local_i), i_obs)))</span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a><span class="co"># z 和 lag_z 都以同一个县级比率均值为基准。等于均值的点单列为 AX。</span></span>
+<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a>quadrant <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(z <span class="sc">&gt;</span> <span class="dv">0</span>, <span class="st">"H"</span>, <span class="st">"L"</span>)</span>
+<span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a>quadrant <span class="ot">&lt;-</span> <span class="fu">paste0</span>(quadrant, <span class="fu">ifelse</span>(lag_z <span class="sc">&gt;</span> <span class="dv">0</span>, <span class="st">"H"</span>, <span class="st">"L"</span>))</span>
+<span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1"></a>quadrant[z <span class="sc">==</span> <span class="dv">0</span> <span class="sc">|</span> lag_z <span class="sc">==</span> <span class="dv">0</span>] <span class="ot">&lt;-</span> <span class="st">"AX"</span></span>
+<span id="cb19-18"><a href="#cb19-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-19"><a href="#cb19-19" aria-hidden="true" tabindex="-1"></a><span class="co"># NS 表示已检验、未达阈值；ND 表示缺少可用的检验结果。</span></span>
+<span id="cb19-20"><a href="#cb19-20" aria-hidden="true" tabindex="-1"></a>group <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(nc<span class="sc">$</span>p_local <span class="sc">&lt;</span> <span class="fl">0.05</span>, quadrant, <span class="st">"NS"</span>)</span>
+<span id="cb19-21"><a href="#cb19-21" aria-hidden="true" tabindex="-1"></a>group[<span class="sc">!</span><span class="fu">is.finite</span>(nc<span class="sc">$</span>p_local)] <span class="ot">&lt;-</span> <span class="st">"ND"</span></span>
+<span id="cb19-22"><a href="#cb19-22" aria-hidden="true" tabindex="-1"></a>group_zh <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">HH =</span> <span class="st">"高—高"</span>, <span class="at">LL =</span> <span class="st">"低—低"</span>, <span class="at">HL =</span> <span class="st">"高—低"</span>, <span class="at">LH =</span> <span class="st">"低—高"</span>,</span>
+<span id="cb19-23"><a href="#cb19-23" aria-hidden="true" tabindex="-1"></a>              <span class="at">NS =</span> <span class="st">"未显著"</span>, <span class="at">AX =</span> <span class="st">"恰在均值上"</span>, <span class="at">ND =</span> <span class="st">"无有效检验结果"</span>)</span>
+<span id="cb19-24"><a href="#cb19-24" aria-hidden="true" tabindex="-1"></a>nc<span class="sc">$</span>lisa <span class="ot">&lt;-</span> <span class="fu">factor</span>(group, <span class="at">levels =</span> <span class="fu">names</span>(group_zh))</span></code><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<details class="code-fold">
+<summary>查看两幅地图的绘制代码</summary>
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>lisa_colours <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">HH =</span> <span class="st">"#A62639"</span>, <span class="at">LL =</span> <span class="st">"#225C91"</span>, <span class="at">HL =</span> <span class="st">"#EF9B72"</span>, <span class="at">LH =</span> <span class="st">"#78B9D3"</span>,</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>                  <span class="at">NS =</span> <span class="st">"#E0E2E4"</span>, <span class="at">AX =</span> <span class="st">"#927B9C"</span>, <span class="at">ND =</span> <span class="st">"#4B5055"</span>)</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>lisa_map <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(nc) <span class="sc">+</span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="fu">aes</span>(<span class="at">fill =</span> lisa), <span class="at">colour =</span> <span class="st">"white"</span>, <span class="at">linewidth =</span> <span class="fl">0.18</span>) <span class="sc">+</span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> lisa_colours, <span class="at">name =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_sf</span>(<span class="at">datum =</span> <span class="cn">NA</span>) <span class="sc">+</span> <span class="fu">theme_void</span>() <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(rate_map)</span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(lisa_map)</span></code><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div id="fig-rate-lisa" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-rate-lisa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-rate-lisa" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-rate-lisa-1" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-subfloat-fig figure">
+<div aria-describedby="fig-rate-lisa-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="spatial_analysis_files/figure-html/fig-rate-lisa-1.png" class="img-fluid figure-img" data-ref-parent="fig-rate-lisa" width="877">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-rate-lisa-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(a) 观测比率（例 / 千活产）
+</figcaption>
+</figure>
+</div>
+</div>
+<div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-rate-lisa" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-rate-lisa-2" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-subfloat-fig figure">
+<div aria-describedby="fig-rate-lisa-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="spatial_analysis_files/figure-html/fig-rate-lisa-2.png" class="img-fluid figure-img" data-ref-parent="fig-rate-lisa" width="877">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-rate-lisa-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(b) 局部空间自相关（探索性阈值 0.05）
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rate-lisa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+图&nbsp;4: 左图显示每个县的观测比率，右图显示它与邻县的局部关系。右图灰色 NS 为未显著。分类图例仅显示本次出现的类别。
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="县级局部指标与地图判读" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="县级局部指标与地图判读"><span class="header-section-number">4.3</span> 县级局部指标与地图判读</h2>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>warren <span class="ot">&lt;-</span> <span class="fu">match</span>(<span class="st">"Warren"</span>, nc<span class="sc">$</span>NAME)</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>readout <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">county =</span> <span class="fu">as.character</span>(nc<span class="sc">$</span>NAME[two]),</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>                      <span class="at">rate =</span> nc<span class="sc">$</span>rate[two], <span class="at">neighbours =</span> nc<span class="sc">$</span>lag_rate[two],</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>                      <span class="at">I_local =</span> nc<span class="sc">$</span>local_i[two], <span class="at">p =</span> nc<span class="sc">$</span>p_local[two],</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>                      <span class="at">type =</span> <span class="fu">unname</span>(group_zh[<span class="fu">as.character</span>(nc<span class="sc">$</span>lisa[two])]))</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(readout, <span class="at">digits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">0</span>), <span class="at">row.names =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>             <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"县"</span>, <span class="st">"本县比率"</span>, <span class="st">"邻县均值"</span>, <span class="st">"局部 I"</span>, <span class="st">"双侧置换 p 值"</span>, <span class="st">"地图类别"</span>))</span></code><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">县</th>
+<th style="text-align: right;">本县比率</th>
+<th style="text-align: right;">邻县均值</th>
+<th style="text-align: right;">局部 I</th>
+<th style="text-align: right;">双侧置换 p 值</th>
+<th style="text-align: left;">地图类别</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Surry</td>
+<td style="text-align: right;">1.57</td>
+<td style="text-align: right;">0.70</td>
+<td style="text-align: right;">0.261</td>
+<td style="text-align: right;">0.010</td>
+<td style="text-align: left;">低—低</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Warren</td>
+<td style="text-align: right;">4.13</td>
+<td style="text-align: right;">3.32</td>
+<td style="text-align: right;">1.081</td>
+<td style="text-align: right;">0.102</td>
+<td style="text-align: left;">未显著</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Warren 本县的猝死比率为 <strong>4.13</strong>，邻县平均为 <strong>3.32</strong>，各县比率的等权平均为 <strong>2.05</strong>，单位都是例/千活产。本县和邻县分别减去等权平均，两个离均差为 <strong>+2.09</strong> 和 <strong>+1.27</strong>，对应“高—高”象限。该县双侧置换 <span class="math inline">\(p\)</span> 值为 <strong>0.102</strong>。按0.05的阈值，<a href="#fig-rate-lisa" class="quarto-xref">图&nbsp;4</a> 将它标为 <strong>未显著</strong>。灰色 NS 表示局部检验未达阈值，即使本县比率较高，也可能被标为灰色。</p>
+<p>这张图把100次局部检验同时放在地图上，偶然出现的小 <span class="math inline">\(p\)</span> 值也会被标出。正式报告应说明阈值并检查多重比较，附录 A 给出可运行的对照。若要据图选点调查，可先核对事件登记、活产分母、跨县就医和转诊记录，再判断哪些地方值得深入访谈。</p>
+</section>
+</section>
+<section id="空间回归与跨区域机制" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> 空间回归与跨区域机制</h1>
+<section id="空间依赖的模型设定" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="空间依赖的模型设定"><span class="header-section-number">5.1</span> 空间依赖的模型设定</h2>
+<p>相邻县级比率相近，可以有几种解释。相邻县也许共享服务条件，当地居民也可能跨县使用同一家医院。这两种机制需要的资料不同。前者可以从服务覆盖、人口结构或登记制度入手，后者需要居住地—就医地或转诊记录。明确机制后，才有依据选择解释变量和权重。</p>
+<p><strong>空间回归</strong>在解释地区结果时，把事先定义的地区联系纳入回归方程。<span class="math inline">\(y\)</span> 表示结果，例如各街道服务使用比率，<span class="math inline">\(X\)</span> 表示已观测条件，例如设施容量、人口结构。<span class="math inline">\(Wy\)</span> 描述邻区的结果，<span class="math inline">\(WX\)</span> 描述邻区的已观测条件。<strong>空间溢出</strong>指一个地区发生的变化影响其他地区，例如新开一家日间照料中心也改变了邻街道老人的可达性。模型中的邻区项可以表达这种假设。</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>候选模型</th>
+<th>它怎样描述空间联系</th>
+<th>建模前要问的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>空间滞后模型（SAR）</td>
+<td>在解释本地结果时纳入邻区结果 <span class="math inline">\(Wy\)</span></td>
+<td>哪一种跨区互动会使各地结果相互依赖？该机制对应哪一种 <span class="math inline">\(W\)</span>？</td>
+</tr>
+<tr class="even">
+<td>空间误差模型（SEM）</td>
+<td>允许回归误差与邻区误差相关</td>
+<td>相邻县是否共享未观测的背景条件或记录方式？可以补充哪些变量？</td>
+</tr>
+<tr class="odd">
+<td>空间杜宾模型（SDM）</td>
+<td>同时纳入邻区结果 <span class="math inline">\(Wy\)</span> 和邻区解释变量 <span class="math inline">\(WX\)</span></td>
+<td>邻县的服务配置能否影响本县服务使用？有何资料支持这条路径？</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="残差诊断与政策解释" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="残差诊断与政策解释"><span class="header-section-number">5.2</span> 残差诊断与政策解释</h2>
+<p><strong>残差</strong>是实际值与模型预测值之差。若相邻地区的残差持续同向，模型可能遗漏了共同背景，也可能遗漏地区间的联系。从普通最小二乘回归（OLS）开始时，先看<strong>控制已知因素后残差还有多少空间结构</strong>。原始比率的全局莫兰指数 和回归残差的检验回答不同的问题。即使观察到空间关联，判断一项政策是否造成跨县变化，仍需政策实施时间、合适的对照和识别设计。</p>
+</section>
+<section id="县域格局的研究表述" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="县域格局的研究表述"><span class="header-section-number">5.3</span> 县域格局的研究表述</h2>
+<p>将全局统计量和 Warren 的邻域数据合起来，可以写出一段面向调查团队的简报。</p>
+<blockquote class="blockquote">
+<p>1974—1978年，北卡100县每千活产猝死数在州内皇后邻接下的全局莫兰指数为 0.231（单侧置换 <span class="math inline">\(p\)</span> 值为 0.001），Warren 县的观测比率为 4.13，其邻县平均为 3.32。若要解释两者的差异，应先核对 Warren 及邻县的活产分母与事件登记口径，再查是否存在跨县就医。</p>
+</blockquote>
+</section>
+</section>
+<section id="公共管理研究中的空间分析示例" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> 公共管理研究中的空间分析示例</h1>
+<p>同一张地图上，“相邻”可以指居民能在规定时间内到达同一家诊所，可以指企业在同一监测断面上游，也可以指街道共享边界。以下三个示例分别演示怎样把这些关系写进数据。示例中的数值均为模拟。引用的实证论文及其发现另在各节末说明。</p>
+<section id="基层医疗可达性与服务资源配置" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="基层医疗可达性与服务资源配置"><span class="header-section-number">6.1</span> 基层医疗可达性与服务资源配置</h2>
+<p>某市拟增配基层医生。按行政区统计，可能只看到哪几个社区没有诊所。判断居民能获得多少服务，还要考虑他们能在多长时间内到达诊所，以及其他哪些社区也使用该诊所。下例设三个社区、两家诊所。人口为2,000、3,000和5,000人，两家诊所有3名和4名医生，表中出行时间来自模拟路网。</p>
+<div class="cell">
+<details class="code-fold">
+<summary>代码</summary>
+<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>population <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="dv">2000</span>, <span class="at">B =</span> <span class="dv">3000</span>, <span class="at">C =</span> <span class="dv">5000</span>)</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>doctors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">X =</span> <span class="dv">3</span>, <span class="at">Y =</span> <span class="dv">4</span>)</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>travel <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="at">A =</span> <span class="fu">c</span>(<span class="at">X =</span> <span class="dv">8</span>, <span class="at">Y =</span> <span class="dv">22</span>),</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>                <span class="at">B =</span> <span class="fu">c</span>(<span class="at">X =</span> <span class="dv">14</span>, <span class="at">Y =</span> <span class="dv">12</span>),</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>                <span class="at">C =</span> <span class="fu">c</span>(<span class="at">X =</span> <span class="dv">19</span>, <span class="at">Y =</span> <span class="dv">9</span>))</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">data.frame</span>(社区 <span class="ot">=</span> <span class="fu">names</span>(population), 人口 <span class="ot">=</span> <span class="fu">unname</span>(population),</span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>                        至诊所X分钟 <span class="ot">=</span> travel[, <span class="st">"X"</span>], 至诊所Y分钟 <span class="ot">=</span> travel[, <span class="st">"Y"</span>]),</span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>             <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">社区</th>
+<th style="text-align: right;">人口</th>
+<th style="text-align: right;">至诊所X分钟</th>
+<th style="text-align: right;">至诊所Y分钟</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">A</td>
+<td style="text-align: right;">2000</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">22</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">B</td>
+<td style="text-align: right;">3000</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C</td>
+<td style="text-align: right;">5000</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">9</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><strong>两步移动搜索法（2SFCA）</strong>先从诊所出发，在给定出行时间内找出可到达该诊所的社区，将医生数除以这些社区的人口总数，得到每千人的医生数。第二步从居民社区出发，把该社区可达诊所的供需比加起来。在15分钟门槛下，诊所 X 服务 A 和 B，供需比为 <span class="math inline">\(3/5000\times1000=0.60\)</span>。诊所 Y 服务 B 和 C，供需比为 <span class="math inline">\(4/8000\times1000=0.50\)</span>。B 可以到达两家诊所，因此得到 <span class="math inline">\(0.60+0.50=1.10\)</span>。</p>
+<div class="cell">
+<details class="code-fold">
+<summary>代码</summary>
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>access_score <span class="ot">&lt;-</span> <span class="cf">function</span>(minutes) {</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  reachable <span class="ot">&lt;-</span> travel <span class="sc">&lt;=</span> minutes</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>  <span class="co"># 第一步沿列求每家诊所覆盖的人口，第二步沿行加总社区可达诊所的供需比。</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>  clinic_ratio <span class="ot">&lt;-</span> <span class="dv">1000</span> <span class="sc">*</span> doctors <span class="sc">/</span> <span class="fu">colSums</span>(reachable <span class="sc">*</span> population)</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop</span>((<span class="dv">1</span> <span class="sc">*</span> reachable) <span class="sc">%*%</span> clinic_ratio)</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>access_15 <span class="ot">&lt;-</span> <span class="fu">access_score</span>(<span class="dv">15</span>)</span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>access_20 <span class="ot">&lt;-</span> <span class="fu">access_score</span>(<span class="dv">20</span>)</span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">isTRUE</span>(<span class="fu">all.equal</span>(<span class="fu">unname</span>(access_15), <span class="fu">c</span>(<span class="fl">0.6</span>, <span class="fl">1.1</span>, <span class="fl">0.5</span>))),</span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a>          <span class="fu">isTRUE</span>(<span class="fu">all.equal</span>(<span class="fu">unname</span>(access_20), <span class="fu">c</span>(<span class="fl">0.3</span>, <span class="fl">0.8</span>, <span class="fl">0.8</span>))))</span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">data.frame</span>(社区 <span class="ot">=</span> <span class="fu">names</span>(population), 门槛15分钟 <span class="ot">=</span> access_15,</span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a>                        门槛20分钟 <span class="ot">=</span> access_20), <span class="at">digits =</span> <span class="dv">2</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">社区</th>
+<th style="text-align: right;">门槛15分钟</th>
+<th style="text-align: right;">门槛20分钟</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">A</td>
+<td style="text-align: right;">0.6</td>
+<td style="text-align: right;">0.3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">B</td>
+<td style="text-align: right;">1.1</td>
+<td style="text-align: right;">0.8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.8</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>15分钟内，C 的可达性得分最低。门槛放宽到20分钟后，C 也能到 X，X 的供需比降到0.30，结果最低的是 A。这种变化提醒管理者先核实居民的出行方式、道路和公共交通条件，再决定往哪家诊所增配医生。得分衡量潜在服务机会，每个社区居民实际去了哪里，需要结合就诊记录验证。</p>
+<p><strong>论文中的做法。</strong> Luo 和 Wang（2003）以芝加哥地区10个县的基层医疗为对象，比较不同出行时间门槛和距离衰减参数下的可达性结果，为识别医疗人员短缺地区提供依据。<a href="https://doi.org/10.1068/b29120">论文原文</a></p>
+</section>
+<section id="监测断面与流域监管差异" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="监测断面与流域监管差异"><span class="header-section-number">6.2</span> 监测断面与流域监管差异</h2>
+<p>某流域以水质监测断面作为考核依据。监测读数主要反映上游进入断面的污染。研究监管差异时，应先把企业排污口定位到河网，再沿河确定它位于断面的上游还是下游。下例约定监测断面为0，沿河距离在上游记为负、下游记为正。排放量为同一时期的化学需氧量（COD），单位为吨。</p>
+<div class="cell">
+<details class="code-fold">
+<summary>代码</summary>
+<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>firms <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(企业 <span class="ot">=</span> LETTERS[<span class="dv">1</span><span class="sc">:</span><span class="dv">8</span>],</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>                    有向距离公里 <span class="ot">=</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">3</span>, <span class="sc">-</span><span class="dv">2</span>, <span class="sc">-</span><span class="dv">1</span>, <span class="sc">-</span><span class="fl">0.5</span>, <span class="fl">0.5</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>),</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>                    COD排放吨 <span class="ot">=</span> <span class="fu">c</span>(<span class="dv">46</span>, <span class="dv">38</span>, <span class="dv">18</span>, <span class="dv">22</span>, <span class="dv">32</span>, <span class="dv">36</span>, <span class="dv">46</span>, <span class="dv">50</span>))</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>firms<span class="sc">$</span>位置 <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="fu">ifelse</span>(firms<span class="sc">$</span>有向距离公里 <span class="sc">&lt;</span> <span class="dv">0</span>, <span class="st">"上游"</span>, <span class="st">"下游"</span>),</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>                    <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"上游"</span>, <span class="st">"下游"</span>))</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>firms<span class="sc">$</span>纳入比较 <span class="ot">&lt;-</span> <span class="fu">abs</span>(firms<span class="sc">$</span>有向距离公里) <span class="sc">&lt;=</span> <span class="dv">1</span></span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(firms, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">企业</th>
+<th style="text-align: right;">有向距离公里</th>
+<th style="text-align: right;">COD排放吨</th>
+<th style="text-align: left;">位置</th>
+<th style="text-align: left;">纳入比较</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">A</td>
+<td style="text-align: right;">-3.0</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: left;">上游</td>
+<td style="text-align: left;">FALSE</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">B</td>
+<td style="text-align: right;">-2.0</td>
+<td style="text-align: right;">38</td>
+<td style="text-align: left;">上游</td>
+<td style="text-align: left;">FALSE</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C</td>
+<td style="text-align: right;">-1.0</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: left;">上游</td>
+<td style="text-align: left;">TRUE</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">-0.5</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: left;">上游</td>
+<td style="text-align: left;">TRUE</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">E</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: left;">下游</td>
+<td style="text-align: left;">TRUE</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">F</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: left;">下游</td>
+<td style="text-align: left;">TRUE</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">G</td>
+<td style="text-align: right;">2.0</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: left;">下游</td>
+<td style="text-align: left;">FALSE</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">H</td>
+<td style="text-align: right;">3.0</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: left;">下游</td>
+<td style="text-align: left;">FALSE</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>先看断面两侧各1公里内的企业。示例中的上游均值为 <span class="math inline">\((18+22)/2=20\)</span> 吨，下游均值为 <span class="math inline">\((32+36)/2=34\)</span> 吨。再将窗口扩大到两侧各2公里，检查纳入更多企业后差异有多大。</p>
+<div class="cell">
+<details class="code-fold">
+<summary>代码</summary>
+<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>compare_sides <span class="ot">&lt;-</span> <span class="cf">function</span>(km) {</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>  nearby <span class="ot">&lt;-</span> firms[<span class="fu">abs</span>(firms<span class="sc">$</span>有向距离公里) <span class="sc">&lt;=</span> km, ]</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>  means <span class="ot">&lt;-</span> <span class="fu">tapply</span>(nearby<span class="sc">$</span>COD排放吨, nearby<span class="sc">$</span>位置, mean)</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(断面两侧各公里 <span class="ot">=</span> km, 企业数 <span class="ot">=</span> <span class="fu">nrow</span>(nearby),</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>             上游均值吨 <span class="ot">=</span> <span class="fu">unname</span>(means[<span class="st">"上游"</span>]), 下游均值吨 <span class="ot">=</span> <span class="fu">unname</span>(means[<span class="st">"下游"</span>]),</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>             上下游均值之差吨 <span class="ot">=</span> <span class="fu">unname</span>(means[<span class="st">"上游"</span>] <span class="sc">-</span> means[<span class="st">"下游"</span>]))</span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>river_table <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="fu">compare_sides</span>(<span class="dv">1</span>), <span class="fu">compare_sides</span>(<span class="dv">2</span>))</span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">isTRUE</span>(<span class="fu">all.equal</span>(river_table<span class="sc">$</span>上下游均值之差吨, <span class="fu">c</span>(<span class="sc">-</span><span class="dv">14</span>, <span class="sc">-</span><span class="dv">12</span>))))</span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(river_table, <span class="at">digits =</span> <span class="dv">2</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: right;">断面两侧各公里</th>
+<th style="text-align: right;">企业数</th>
+<th style="text-align: right;">上游均值吨</th>
+<th style="text-align: right;">下游均值吨</th>
+<th style="text-align: right;">上下游均值之差吨</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">-14</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">-12</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>上游比下游少排放的描述性差异，从1公里窗口的14吨变为2公里窗口的12吨。后续研究要检查两侧企业的行业、规模、进入时间，以及断面选址和支流汇入情况。若企业规模或行业构成也正好在断面附近突变，均值差就可能混入这些因素。</p>
+<p><strong>论文中的做法。</strong> He、Wang 和 Zhang（2020）用企业的地理编码、排放与生产数据，采用空间断点设计研究中国水质考核下的监管差异。论文估计，紧邻断面上游的污染企业相较于紧邻下游的同类企业，化学需氧量排放低逾57%。课堂示例只演示沿河定位、选择比较窗口与汇总差异。论文的政策效应估计依赖其断点设计和可比性检验。<a href="https://doi.org/10.1093/qje/qjaa024">论文原文</a></p>
+</section>
+<section id="城市积水投诉与巡查布点" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="城市积水投诉与巡查布点"><span class="header-section-number">6.3</span> 城市积水投诉与巡查布点</h2>
+<p>以厦门的城市治理问题为背景，模拟一场暴雨后六个街道的热线工单与现场核查信息。甲街道8万人收到40件投诉，乙街道2万人收到20件。调度热线人员时关心工单规模。识别相对于常住人口报告较多的地区时，可按人口统一换算。安排现场巡查还需要对照已核实的积水点。模拟中的工单已经按工单编号去重，多个工单仍可能指向同一地点。</p>
+<div class="cell">
+<details class="code-fold">
+<summary>代码</summary>
+<div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>flood <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>  街道 <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"甲"</span>, <span class="st">"乙"</span>, <span class="st">"丙"</span>, <span class="st">"丁"</span>, <span class="st">"戊"</span>, <span class="st">"己"</span>),</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">ID =</span> <span class="fu">c</span>(<span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>, <span class="st">"D"</span>, <span class="st">"E"</span>, <span class="st">"F"</span>),</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">x =</span> <span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="dv">2</span>), <span class="at">y =</span> <span class="fu">rep</span>(<span class="dv">2</span><span class="sc">:</span><span class="dv">1</span>, <span class="at">each =</span> <span class="dv">3</span>),</span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>  常住人口 <span class="ot">=</span> <span class="fu">c</span>(<span class="dv">80000</span>, <span class="dv">20000</span>, <span class="dv">30000</span>, <span class="dv">60000</span>, <span class="dv">20000</span>, <span class="dv">40000</span>),</span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>  投诉工单数 <span class="ot">=</span> <span class="fu">c</span>(<span class="dv">40</span>, <span class="dv">20</span>, <span class="dv">24</span>, <span class="dv">12</span>, <span class="dv">6</span>, <span class="dv">12</span>),</span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>  小时峰值降雨毫米 <span class="ot">=</span> <span class="fu">c</span>(<span class="dv">52</span>, <span class="dv">62</span>, <span class="dv">68</span>, <span class="dv">49</span>, <span class="dv">66</span>, <span class="dv">48</span>),</span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>  已核实积水点 <span class="ot">=</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">1</span>, <span class="dv">4</span>, <span class="dv">1</span>)</span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a>flood<span class="sc">$</span>每万人投诉件数 <span class="ot">&lt;-</span> <span class="dv">10000</span> <span class="sc">*</span> flood<span class="sc">$</span>投诉工单数 <span class="sc">/</span> flood<span class="sc">$</span>常住人口</span>
+<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(flood<span class="sc">$</span>街道[<span class="fu">which.max</span>(flood<span class="sc">$</span>投诉工单数)] <span class="sc">==</span> <span class="st">"甲"</span>,</span>
+<span id="cb26-12"><a href="#cb26-12" aria-hidden="true" tabindex="-1"></a>          flood<span class="sc">$</span>街道[<span class="fu">which.max</span>(flood<span class="sc">$</span>每万人投诉件数)] <span class="sc">==</span> <span class="st">"乙"</span>,</span>
+<span id="cb26-13"><a href="#cb26-13" aria-hidden="true" tabindex="-1"></a>          flood<span class="sc">$</span>街道[<span class="fu">which.max</span>(flood<span class="sc">$</span>已核实积水点)] <span class="sc">==</span> <span class="st">"丙"</span>)</span>
+<span id="cb26-14"><a href="#cb26-14" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(flood[, <span class="fu">c</span>(<span class="st">"街道"</span>, <span class="st">"ID"</span>, <span class="st">"常住人口"</span>, <span class="st">"投诉工单数"</span>, <span class="st">"每万人投诉件数"</span>,</span>
+<span id="cb26-15"><a href="#cb26-15" aria-hidden="true" tabindex="-1"></a>                      <span class="st">"小时峰值降雨毫米"</span>, <span class="st">"已核实积水点"</span>)], <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 6%">
+<col style="width: 4%">
+<col style="width: 12%">
+<col style="width: 15%">
+<col style="width: 20%">
+<col style="width: 23%">
+<col style="width: 17%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">街道</th>
+<th style="text-align: left;">ID</th>
+<th style="text-align: right;">常住人口</th>
+<th style="text-align: right;">投诉工单数</th>
+<th style="text-align: right;">每万人投诉件数</th>
+<th style="text-align: right;">小时峰值降雨毫米</th>
+<th style="text-align: right;">已核实积水点</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">甲</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: right;">80000</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">乙</td>
+<td style="text-align: left;">B</td>
+<td style="text-align: right;">20000</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">62</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">丙</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: right;">30000</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">68</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">丁</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">60000</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">49</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">戊</td>
+<td style="text-align: left;">E</td>
+<td style="text-align: right;">20000</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">66</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">己</td>
+<td style="text-align: left;">F</td>
+<td style="text-align: right;">40000</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<details class="code-fold">
+<summary>代码</summary>
+<div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>flood_base <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(flood, <span class="fu">aes</span>(x, y)) <span class="sc">+</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_equal</span>() <span class="sc">+</span> <span class="fu">theme_void</span>() <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(flood_base <span class="sc">+</span></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>        <span class="fu">geom_tile</span>(<span class="fu">aes</span>(<span class="at">fill =</span> 每万人投诉件数), <span class="at">colour =</span> <span class="st">"white"</span>, <span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>        <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> ID), <span class="at">size =</span> <span class="dv">5</span>) <span class="sc">+</span></span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>        <span class="fu">scale_fill_gradient</span>(<span class="at">name =</span> <span class="st">"Reports per 10,000"</span>, <span class="at">low =</span> <span class="st">"#EDF6F8"</span>, <span class="at">high =</span> <span class="st">"#28718F"</span>))</span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(flood_base <span class="sc">+</span></span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>        <span class="fu">geom_tile</span>(<span class="fu">aes</span>(<span class="at">fill =</span> 已核实积水点), <span class="at">colour =</span> <span class="st">"white"</span>, <span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a>        <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> ID), <span class="at">size =</span> <span class="dv">5</span>) <span class="sc">+</span></span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a>        <span class="fu">scale_fill_gradient</span>(<span class="at">name =</span> <span class="st">"Verified sites"</span>, <span class="at">low =</span> <span class="st">"#FFF3E8"</span>, <span class="at">high =</span> <span class="st">"#BC6430"</span>))</span></code><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div id="fig-flood-check" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-flood-check-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-flood-check" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-flood-check-1" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-subfloat-fig figure">
+<div aria-describedby="fig-flood-check-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="spatial_analysis_files/figure-html/fig-flood-check-1.png" class="img-fluid figure-img" data-ref-parent="fig-flood-check" width="877">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-flood-check-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(a) 每万人投诉件数
+</figcaption>
+</figure>
+</div>
+</div>
+<div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-flood-check" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-flood-check-2" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-subfloat-fig figure">
+<div aria-describedby="fig-flood-check-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="spatial_analysis_files/figure-html/fig-flood-check-2.png" class="img-fluid figure-img" data-ref-parent="fig-flood-check" width="877">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-flood-check-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(b) 已核实积水点数
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-flood-check-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+图&nbsp;5: 六个模拟街道的位置与指标。两幅图分别展示每万人投诉件数与已核实积水点数。
+</figcaption>
+</figure>
+</div>
+<p><a href="#fig-flood-check" class="quarto-xref">图&nbsp;5</a> 左图中，乙（B）与相邻的丙（C）每万人分别有10件和8件投诉，可先核对它们是否在同一片易涝区。右图中，戊（E）每万人只有3件投诉，却已有4个核实点，且小时峰值降雨接近全组最高。若按投诉排序，戊可能被排在后面。应结合主动巡查、道路影响和医院学校等重点设施位置考虑补查。已核实点数也受既有巡查覆盖影响，宜同时检查哪些地方尚未巡查。图中相邻高值是待查线索，样本只有六个街道，示例没有据此宣称存在统计显著的聚集。</p>
+</section>
+</section>
+<section id="附录-a-权重设定分母调整与多重比较" class="level1 unnumbered">
+<h1 class="unnumbered">附录 A　权重设定、分母调整与多重比较</h1>
+<section id="邻接规则与小分母的敏感性分析" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="邻接规则与小分母的敏感性分析"><span class="header-section-number">6.4</span> 邻接规则与小分母的敏感性分析</h2>
+<p>下面依次改变两个条件。第一项把皇后邻接改为车式邻接，指标仍为相同的县级比率。第二项保留皇后邻接，采用经验贝叶斯指数（EBI）检验，把事件数与暴露规模一同交给函数，考虑小分母地区粗比率波动较大的特点。读第一、二行可看邻接规则的影响，读第一、三行则关注两种处理分母的方法给出的证据方向。</p>
+<div class="cell">
+<details class="code-fold">
+<summary>查看两项敏感性检查</summary>
+<div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>rook <span class="ot">&lt;-</span> spdep<span class="sc">::</span><span class="fu">poly2nb</span>(nc, <span class="at">queen =</span> <span class="cn">FALSE</span>, <span class="at">row.names =</span> nc<span class="sc">$</span>FIPS)</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">all</span>(spdep<span class="sc">::</span><span class="fu">card</span>(rook) <span class="sc">&gt;</span> <span class="dv">0</span>))</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>w_rook <span class="ot">&lt;-</span> spdep<span class="sc">::</span><span class="fu">nb2listw</span>(rook, <span class="at">style =</span> <span class="st">"W"</span>)</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">20261130</span>)</span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>g_rook <span class="ot">&lt;-</span> spdep<span class="sc">::</span><span class="fu">moran.mc</span>(nc<span class="sc">$</span>rate, w_rook, <span class="at">nsim =</span> <span class="dv">999</span>, <span class="at">alternative =</span> <span class="st">"greater"</span>)</span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">20261130</span>)</span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a>g_ebi <span class="ot">&lt;-</span> spdep<span class="sc">::</span><span class="fu">EBImoran.mc</span>(<span class="at">n =</span> nc<span class="sc">$</span>SID74, <span class="at">x =</span> nc<span class="sc">$</span>BIR74, <span class="at">listw =</span> w,</span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a>                            <span class="at">nsim =</span> <span class="dv">999</span>, <span class="at">alternative =</span> <span class="st">"greater"</span>)</span></code><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stderr">
+<pre><code>The default for subtract_mean_in_numerator set TRUE from February 2016</code></pre>
+</div>
+<details class="code-fold">
+<summary>查看两项敏感性检查</summary>
+<div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>checks <span class="ot">&lt;-</span> <span class="fu">list</span>(global, g_rook, g_ebi)</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">data.frame</span>(</span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>  方法 <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"皇后邻接，粗比率"</span>, <span class="st">"车式邻接，粗比率"</span>, <span class="st">"皇后邻接，分母调整 EBI"</span>),</span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>  统计量 <span class="ot">=</span> <span class="fu">vapply</span>(checks, <span class="cf">function</span>(x) <span class="fu">unname</span>(x<span class="sc">$</span>statistic), <span class="fu">numeric</span>(<span class="dv">1</span>)),</span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>  置换p值 <span class="ot">=</span> <span class="fu">vapply</span>(checks, <span class="cf">function</span>(x) x<span class="sc">$</span>p.value, <span class="fu">numeric</span>(<span class="dv">1</span>))</span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a>), <span class="at">digits =</span> <span class="dv">3</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">方法</th>
+<th style="text-align: right;">统计量</th>
+<th style="text-align: right;">置换p值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">皇后邻接，粗比率</td>
+<td style="text-align: right;">0.231</td>
+<td style="text-align: right;">0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">车式邻接，粗比率</td>
+<td style="text-align: right;">0.248</td>
+<td style="text-align: right;">0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">皇后邻接，分母调整 EBI</td>
+<td style="text-align: right;">0.249</td>
+<td style="text-align: right;">0.001</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>行政区接壤适合描述地理邻近。若研究跨县服务可及性，驾车时间、转诊联系等权重会改变“邻县”的实质含义。EBI 与粗比率 I 的计算口径也有差别，比较时应写明改变了哪项设定。</p>
+</section>
+<section id="次局部检验的多重比较" class="level2" data-number="6.5">
+<h2 data-number="6.5" class="anchored" data-anchor-id="次局部检验的多重比较"><span class="header-section-number">6.5</span> 100次局部检验的多重比较</h2>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Benjamini–Hochberg（BH）校正用于审视同时筛查多个县带来的偶然发现。</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>ok <span class="ot">&lt;-</span> <span class="fu">is.finite</span>(nc<span class="sc">$</span>p_local)</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>p_bh <span class="ot">&lt;-</span> <span class="fu">p.adjust</span>(nc<span class="sc">$</span>p_local[ok], <span class="at">method =</span> <span class="st">"BH"</span>)</span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">data.frame</span>(口径 <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"原始双侧 p &lt; 0.05"</span>, <span class="st">"BH 调整后 p &lt; 0.05"</span>),</span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>                        标记县数 <span class="ot">=</span> <span class="fu">c</span>(<span class="fu">sum</span>(nc<span class="sc">$</span>p_local[ok] <span class="sc">&lt;</span> <span class="fl">0.05</span>), <span class="fu">sum</span>(p_bh <span class="sc">&lt;</span> <span class="fl">0.05</span>))),</span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a>             <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">口径</th>
+<th style="text-align: right;">标记县数</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">原始双侧 p &lt; 0.05</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">BH 调整后 p &lt; 0.05</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>表中两行分别给出校正前后达到阈值的县数，差距反映个别标记对多重比较处理的敏感程度。即使校正后保留很少或零个县，原始比率、分母、空间分布和调查线索仍可以据实报告。若用于正式筛查，还应结合空间依赖、检验次数和置换精度选择方案。</p>
+</section>
+</section>
+<section id="附录-b-属性连接与空间连接" class="level1 unnumbered">
+<h1 class="unnumbered">附录 B　属性连接与空间连接</h1>
+<p><strong>有县代码的数据</strong>可以按 <code>FIPS</code> 做属性连接。<strong>只有坐标的记录</strong>可以用点与面的空间关系定位。下面生成两个明确标为模拟的服务点，展示位置落在县界内时怎样获得所属县代码。<code>st_point_on_surface()</code> 在选定的两个县各取一个县内点，因此知道它们应当匹配到哪里。</p>
+<div class="cell">
+<details class="code-fold">
+<summary>查看空间连接和结果核对</summary>
+<div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>sites <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_sf</span>(<span class="at">site =</span> <span class="fu">c</span>(<span class="st">"演示点1"</span>, <span class="st">"演示点2"</span>),</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>                   <span class="at">geometry =</span> sf<span class="sc">::</span><span class="fu">st_point_on_surface</span>(sf<span class="sc">::</span><span class="fu">st_geometry</span>(nc[two, ])))</span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>matched <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_join</span>(sites, nc[, <span class="fu">c</span>(<span class="st">"FIPS"</span>, <span class="st">"NAME"</span>)], <span class="at">join =</span> sf<span class="sc">::</span>st_within)</span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">nrow</span>(matched) <span class="sc">==</span> <span class="fu">nrow</span>(sites), <span class="fu">identical</span>(matched<span class="sc">$</span>FIPS, nc<span class="sc">$</span>FIPS[two]))</span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(sf<span class="sc">::</span><span class="fu">st_drop_geometry</span>(matched), <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"模拟点"</span>, <span class="st">"县代码"</span>, <span class="st">"所属县"</span>),</span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a>             <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">模拟点</th>
+<th style="text-align: left;">县代码</th>
+<th style="text-align: left;">所属县</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">演示点1</td>
+<td style="text-align: left;">37171</td>
+<td style="text-align: left;">Surry</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">演示点2</td>
+<td style="text-align: left;">37185</td>
+<td style="text-align: left;">Warren</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>真实点位要先核实坐标来源，将点和县界转换到相同 CRS，再检查未匹配和重复匹配的记录。恰落在边界上的点需单独核查。若改用降雨或高程栅格，可按县裁剪、掩膜和汇总，记录像元分辨率与面积加权口径。更完整的 <code>terra</code>、<code>stars</code>、交互地图、空间大数据读取及开放数据获取操作见原讲义 <code>spatialdata.qmd</code>。</p>
+</section>
+<section id="附录-c-空间回归估计与效应分解" class="level1 unnumbered">
+<h1 class="unnumbered">附录 C　空间回归估计与效应分解</h1>
+<p>前期县级比率较高的地方，后一期县级比率是否也较高？沿用这100个县，<code>SID79</code> 和 <code>BIR79</code> 提供了1979年7月1日至1984年6月30日的后一期观测。两个观察窗口长度不同，这里比较各自用同期活产数作分母的比率。以下代码供手动运行，模型估计另需 <code>spatialreg</code>。</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 首次使用可在控制台运行 install.packages("spatialreg")。</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>reg <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_drop_geometry</span>(nc)</span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(reg) <span class="ot">&lt;-</span> reg<span class="sc">$</span>FIPS                     <span class="co"># 与之前 W 的地区标识一致</span></span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">all</span>(<span class="fu">is.finite</span>(reg<span class="sc">$</span>SID79)), <span class="fu">all</span>(reg<span class="sc">$</span>BIR79 <span class="sc">&gt;</span> <span class="dv">0</span>))</span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>reg<span class="sc">$</span>rate79 <span class="ot">&lt;-</span> <span class="dv">1000</span> <span class="sc">*</span> reg<span class="sc">$</span>SID79 <span class="sc">/</span> reg<span class="sc">$</span>BIR79</span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a>fit_ols <span class="ot">&lt;-</span> <span class="fu">lm</span>(rate79 <span class="sc">~</span> rate, <span class="at">data =</span> reg)</span>
+<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a>spdep<span class="sc">::</span><span class="fu">lm.morantest</span>(fit_ols, w)                <span class="co"># 基准模型残差的空间相关</span></span>
+<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a>spdep<span class="sc">::</span><span class="fu">lm.RStests</span>(fit_ols, w, <span class="at">test =</span> <span class="st">"all"</span>)   <span class="co"># 误差型和滞后型的得分诊断</span></span>
+<span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-10"><a href="#cb33-10" aria-hidden="true" tabindex="-1"></a>fit_sar <span class="ot">&lt;-</span> spatialreg<span class="sc">::</span><span class="fu">lagsarlm</span>(rate79 <span class="sc">~</span> rate, <span class="at">data =</span> reg, <span class="at">listw =</span> w)</span>
+<span id="cb33-11"><a href="#cb33-11" aria-hidden="true" tabindex="-1"></a>fit_sem <span class="ot">&lt;-</span> spatialreg<span class="sc">::</span><span class="fu">errorsarlm</span>(rate79 <span class="sc">~</span> rate, <span class="at">data =</span> reg, <span class="at">listw =</span> w)</span>
+<span id="cb33-12"><a href="#cb33-12" aria-hidden="true" tabindex="-1"></a>fit_sdm <span class="ot">&lt;-</span> spatialreg<span class="sc">::</span><span class="fu">lagsarlm</span>(rate79 <span class="sc">~</span> rate, <span class="at">data =</span> reg, <span class="at">listw =</span> w, <span class="at">Durbin =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb33-13"><a href="#cb33-13" aria-hidden="true" tabindex="-1"></a><span class="fu">AIC</span>(fit_sar, fit_sem, fit_sdm)                <span class="co"># 同样本、同一因变量下比较拟合</span></span>
+<span id="cb33-14"><a href="#cb33-14" aria-hidden="true" tabindex="-1"></a>spatialreg<span class="sc">::</span><span class="fu">LR.Sarlm</span>(fit_sdm, fit_sar)        <span class="co"># 检验 SDM 新增的邻区解释变量项</span></span>
+<span id="cb33-15"><a href="#cb33-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-16"><a href="#cb33-16" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">20261130</span>)</span>
+<span id="cb33-17"><a href="#cb33-17" aria-hidden="true" tabindex="-1"></a>eff <span class="ot">&lt;-</span> spatialreg<span class="sc">::</span><span class="fu">impacts</span>(fit_sdm, <span class="at">listw =</span> w, <span class="at">R =</span> <span class="dv">499</span>)</span>
+<span id="cb33-18"><a href="#cb33-18" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(eff, <span class="at">zstats =</span> <span class="cn">TRUE</span>, <span class="at">short =</span> <span class="cn">TRUE</span>)</span></code><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>SAR 含 <span class="math inline">\(\rho Wy\)</span>，SEM 用 <span class="math inline">\(u=\lambda Wu+\varepsilon\)</span> 表示误差结构。SDM 同时含 <span class="math inline">\(\rho Wy\)</span>、<span class="math inline">\(X\beta\)</span> 与 <span class="math inline">\(WX\theta\)</span>。含结果反馈的模型应结合效应分解读数。直接效应概括本地解释变量变化与本地拟合结果的平均响应，间接效应概括经空间结构到其他地区的响应，总效应为两者之和。检查区间宽度和是否跨零，连同模型的观察性假设一并报告。</p>
+<p>这里的前期比率只概括历史格局。要做公共卫生资源配置研究，还需补充可用资源、服务人群与政策资料。面对稀少事件，可进一步考虑以事件数为因变量、以活产数的对数为暴露偏置项的计数模型。多期数据与空间面板的进阶内容见原讲义 <code>spatialmodels.qmd</code>。</p>
+</section>
+<section id="数据与方法出处" class="level1 unnumbered">
+<h1 class="unnumbered">数据与方法出处</h1>
+<ul>
+<li>北卡100县的数据、观察窗口及县界来源见 Roger Bivand 的 <a href="https://r-spatial.github.io/spdep/articles/sids.html">North Carolina SIDS 数据说明</a>。</li>
+<li>县界、县代码和 Ashe 邻县的独立核对示例见 <a href="https://r-spatial.github.io/sf/articles/sf4.html"><code>sf</code> 空间对象操作示例</a>。</li>
+<li>邻接、置换检验及分母调整分别见 <a href="https://r-spatial.github.io/spdep/reference/poly2nb.html"><code>poly2nb()</code></a>、<a href="https://r-spatial.github.io/spdep/reference/moran.mc.html"><code>moran.mc()</code></a>、<a href="https://r-spatial.github.io/spdep/reference/localmoran.html"><code>localmoran_perm()</code></a> 和 <a href="https://r-spatial.github.io/spdep/reference/EBImoran.mc.html"><code>EBImoran.mc()</code></a>。</li>
+<li>Anselin, L. (1995). Local indicators of spatial association—LISA. <em>Geographical Analysis</em>, 27(2), 93–115. <a href="https://doi.org/10.1111/j.1538-4632.1995.tb00338.x">期刊原文</a>。</li>
+<li>空间回归规格及直接、间接效应计算见 <a href="https://r-spatial.github.io/spatialreg/reference/ML_models.html"><code>spatialreg</code> 模型说明</a>与<a href="https://r-spatial.github.io/spatialreg/reference/impacts.html">效应分解说明</a>。</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "已复制");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "已复制");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

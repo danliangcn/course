@@ -2062,7 +2062,7 @@
     "href": "bigdata/index.html#课程学习模块",
     "title": "公共管理大数据分析",
     "section": "课程学习模块",
-    "text": "课程学习模块\n\n一、基础：从公共问题到数据\n这一部分建立课程的基本数据分析工作流，重点不是单纯学习软件操作，而是形成可重复、可解释的公共管理数据分析习惯。\n\n课程介绍\nR语言基础\n数据收集与预处理\n数据描述与可视化\n\n\n\n二、预测：从统计模型到机器学习\n这一部分介绍机器学习的基本思想，并通过回归、树模型和集成学习理解预测、模型评价、过拟合与变量重要性等核心问题。\n\n机器学习基础\n有监督学习：回归模型\n有监督学习：决策树与装袋\n有监督学习：随机森林与梯度提升\n\n\n学习重点： 不只是“如何运行模型”，更要回答：\n为什么使用这个模型？模型表现如何？分析结果能够支持怎样的公共管理解释？\n\n\n\n三、公共管理计算方法\n这一部分逐步引入更具有公共管理研究特色的方法。部分专题将在本学期教学过程中持续补充和更新。\n\n文本分析与自然语言处理\n政策文件、政府工作报告、公众投诉、网络舆情和访谈材料都可以转化为可分析的文本数据。\n\n文本分析（一）：从政策文本到可验证的数据证据\n文本分析（二）：从主题发现到自动分类与LLM辅助审计\n\n\n\n空间数据分析\n公共服务供给、环境污染、人口流动和区域发展等公共管理问题往往具有明显的空间特征。\n\n空间数据分析基础\n空间数据分析模型\n\n\n\n网络分析\n政府部门协同、政策共同发文、组织合作和政策扩散等问题都可以从“关系结构”的角度进行分析。\n计划内容： 网络数据、中心性、凝聚子群、网络可视化，以及公共管理中的协同治理网络分析。\n\n课程页面建设中，将随教学进度更新。\n\n\n\n因果推断与政策评估\n预测能够回答“什么可能发生”，而公共政策研究还需要进一步回答“政策是否真正产生了影响”。\n计划内容： 反事实思维、选择偏差、DID、RDD、匹配方法与合成控制等。\n\n课程页面建设中，将随教学进度更新。"
+    "text": "课程学习模块\n\n一、基础：从公共问题到数据\n这一部分建立课程的基本数据分析工作流，重点不是单纯学习软件操作，而是形成可重复、可解释的公共管理数据分析习惯。\n\n课程介绍\nR语言基础\n数据收集与预处理\n数据描述与可视化\n\n\n\n二、预测：从统计模型到机器学习\n这一部分介绍机器学习的基本思想，并通过回归、树模型和集成学习理解预测、模型评价、过拟合与变量重要性等核心问题。\n\n机器学习基础\n有监督学习：回归模型\n有监督学习：决策树与装袋\n有监督学习：随机森林与梯度提升\n\n\n学习重点： 不只是“如何运行模型”，更要回答：\n为什么使用这个模型？模型表现如何？分析结果能够支持怎样的公共管理解释？\n\n\n\n三、公共管理计算方法\n这一部分逐步引入更具有公共管理研究特色的方法。部分专题将在本学期教学过程中持续补充和更新。\n\n文本分析与自然语言处理\n政策文件、政府工作报告、公众投诉、网络舆情和访谈材料都可以转化为可分析的文本数据。\n\n文本分析（一）：从政策文本到可验证的数据证据\n文本分析（二）：从主题发现到自动分类与LLM辅助审计\n\n\n\n空间数据分析\n公共服务供给、环境污染、人口流动和区域发展等公共管理问题往往具有明显的空间特征。\n\n空间数据分析\n\n\n\n网络分析\n政府部门协同、政策共同发文、组织合作和政策扩散等问题都可以从“关系结构”的角度进行分析。\n计划内容： 网络数据、中心性、凝聚子群、网络可视化，以及公共管理中的协同治理网络分析。\n\n课程页面建设中，将随教学进度更新。\n\n\n\n因果推断与政策评估\n预测能够回答“什么可能发生”，而公共政策研究还需要进一步回答“政策是否真正产生了影响”。\n计划内容： 反事实思维、选择偏差、DID、RDD、匹配方法与合成控制等。\n\n课程页面建设中，将随教学进度更新。"
   },
   {
     "objectID": "bigdata/index.html#课程项目",
@@ -4058,5 +4058,152 @@
     "title": "文本分析（二）：从主题发现到自动分类与LLM辅助审计",
     "section": "8.2 一个完整的研究例子",
     "text": "8.2 一个完整的研究例子\n假设研究问题是：\n\n“环保督察是否改变了地方政府对环境投诉的响应？”\n\n文本分析可以承担：\n\n用人工编码样本训练分类器，识别环境投诉；\n将投诉按城市—月份汇总，构造环境投诉数量或占比；\n从答复文本中识别“现场检查”“责令整改”等回应方式；\n抽样核查自动标签和回应方式；\n再把文本变量与督察时间、地区和办理结果连接。\n\n如果要判断督察的因果影响，还需要对照组、平行趋势和适当的DID设计。文本分类只是测量环节，不自动提供因果识别。"
+  },
+  {
+    "objectID": "bigdata/spatial/spatial_analysis.html",
+    "href": "bigdata/spatial/spatial_analysis.html",
+    "title": "公共管理研究中的空间数据分析",
+    "section": "",
+    "text": "一张地图能标出医院的位置。要判断居民就医是否方便，还得知道他们住在哪里、路上要花多长时间，以及同一家医院要服务多少人。空间分析把位置、距离、边界和流向纳入研究。用在公共管理中，它可以帮助判断服务缺口在哪里、风险是否连片，以及政策执行差异是否与地理条件有关。\n本章用北卡罗来纳州100个县的婴儿猝死与活产记录贯穿四个环节。先确定每个县用什么指标比较，再把邻县关系写成权重，据此判断全州和局部的聚集，最后讨论空间回归可以表达哪些机制。"
+  },
+  {
+    "objectID": "bigdata/spatial/spatial_analysis.html#空间对象属性与坐标参考系",
+    "href": "bigdata/spatial/spatial_analysis.html#空间对象属性与坐标参考系",
+    "title": "公共管理研究中的空间数据分析",
+    "section": "1.1 空间对象、属性与坐标参考系",
+    "text": "1.1 空间对象、属性与坐标参考系\n一条空间记录有两部分。几何说明对象在哪里、占据什么范围，属性说明该对象具有什么特征。北卡数据中，一行对应一个县，县界存放在 geometry 列，县代码、活产数和婴儿猝死数是同一行的属性。\n\n\n\n\n\n\n\n\n数据表示\n位置如何记录\n公共管理研究中可以测量什么\n\n\n\n\n矢量点\n一组坐标标记一个位置\n把养老服务站标成点，测量居民到最近站点的路程\n\n\n矢量线\n依次连接坐标，保留路径\n用道路或河道表达通行路线、上下游联系\n\n\n矢量面\n用封闭边界表示一个区域\n按社区、街道或县汇总财政投入、人口与服务量\n\n\n栅格\n将空间划成规则像元，每格记录一个值\n将降雨栅格与街道边界叠加，估算街道平均降雨量\n\n\n\n坐标参考系（CRS）规定坐标数值如何对应地球上的位置。经纬度用角度表示位置，投影坐标系把地球表面的一部分映射到平面，可以使用米等长度单位。经度相差一度对应的地面距离随纬度而变。若要量算服务半径，需要使用合适的投影或专门的地表距离算法。下面用适用于北卡的投影表达县界。\n\n# system.file() 查找已安装的包所带的文件。st_read() 同时读入县界和属性。\nnc_path &lt;- system.file(\"shape/nc.shp\", package = \"sf\", mustWork = TRUE)\nnc &lt;- sf::st_read(nc_path, quiet = TRUE)\nsf::st_crs(nc)$input                    # 查看原坐标参考系（CRS）\n\n[1] \"NAD27\"\n\nnc &lt;- sf::st_transform(nc, 32119)        # 北卡州平面投影，坐标单位为米\nnc$FIPS &lt;- as.character(nc$FIPS)         # 作为县代码保存，后面核对行序\n\nstopifnot(nrow(nc) == 100L, !anyDuplicated(nc$FIPS),\n          all(is.finite(nc$SID74)), all(nc$SID74 &gt;= 0),\n          all(is.finite(nc$BIR74)), all(nc$BIR74 &gt; 0))\n\nst_crs() 读取坐标的含义，st_transform() 重新计算坐标。后面用平面县界判断接触关系。FIPS 是匹配外部统计表的键，例如按县合并医院数时，它可用于检查县级数据是否匹配。\n\n\n\n字段\n观测内容\n用途\n\n\n\n\nNAME、FIPS\n县名、县代码\n查找地区、连接属性表\n\n\nBIR74\n1974年7月1日至1978年6月30日的活产数\n同期分母\n\n\nSID74\n同一观察期内记录的婴儿猝死数\n事件数、比率的分子\n\n\ngeometry\n县域多边形\n绘图、确定邻县"
+  },
+  {
+    "objectID": "bigdata/spatial/spatial_analysis.html#空间尺度与区域汇总",
+    "href": "bigdata/spatial/spatial_analysis.html#空间尺度与区域汇总",
+    "title": "公共管理研究中的空间数据分析",
+    "section": "1.2 空间尺度与区域汇总",
+    "text": "1.2 空间尺度与区域汇总\n分析单位是一条观测所指的对象，本例是县。空间尺度涉及研究覆盖多大范围，以及以多细的单位观察。本例范围为北卡全州，结果精确到县。若改用街区，同一县内部的差异才可能显现。\n同一批带地址的投诉，按社区汇总时可能集中在两三个相邻小区，合到街道后，高值会与周围低值平均。即使单位大小相近，改变边界也可能把同一片高值区拆到不同组。这称为可变空间单元问题（MAUP）。从区域统计推断个人还涉及生态谬误。例如，县级就医便利度与县级健康指标相关，仍需个体就医和健康记录，才能判断实际使用服务的人群获得了何种结果。"
+  },
+  {
+    "objectID": "bigdata/spatial/spatial_analysis.html#事件数暴露分母与分级设色图",
+    "href": "bigdata/spatial/spatial_analysis.html#事件数暴露分母与分级设色图",
+    "title": "公共管理研究中的空间数据分析",
+    "section": "1.3 事件数、暴露分母与分级设色图",
+    "text": "1.3 事件数、暴露分母与分级设色图\n事件数指一个地区在给定时期记录的病例数。为比较活产规模不同的县，将每个县的猝死数除以同期活产数，再乘以1,000，得到每千活产猝死数。下文把这一指标简称为猝死比率。它是按原始分母直接换算的粗比率，未对人口构成等因素作调整。分级设色图用颜色深浅显示各区域指标的高低，本例分别用事件数和猝死比率为同一组县着色。\n\n# 暂时去掉几何列，按给定顺序取出两个县，保留全州地图对象 nc。\nattributes_nc &lt;- sf::st_drop_geometry(nc)\ntwo &lt;- match(c(\"Surry\", \"Warren\"), attributes_nc$NAME)\nknitr::kable(attributes_nc[two, c(\"NAME\", \"SID74\", \"BIR74\")],\n             col.names = c(\"县\", \"猝死数\", \"活产数\"), row.names = FALSE)\n\n\n\n\n县\n猝死数\n活产数\n\n\n\n\nSurry\n5\n3188\n\n\nWarren\n4\n968\n\n\n\n\n\n两县原表中，Surry 记录5例，Warren 记录4例。将各自的事件数除以同期活产数，再乘以1,000，得到下面的结果。\n\n# 单位是“例 / 每1,000名活产婴儿”。全程保留精度，只在显示时四舍五入。\nnc$rate &lt;- 1000 * nc$SID74 / nc$BIR74\nknitr::kable(sf::st_drop_geometry(nc[two, c(\"NAME\", \"SID74\", \"BIR74\", \"rate\")]),\n             col.names = c(\"县\", \"猝死数\", \"活产数\", \"每千活产猝死数\"),\n             digits = 2, row.names = FALSE)\n\n\n\n\n县\n猝死数\n活产数\n每千活产猝死数\n\n\n\n\nSurry\n5\n3188\n1.57\n\n\nWarren\n4\n968\n4.13\n\n\n\n\n\nSurry 每千活产的观测比率为 \\(5/3188\\times1000\\approx1.57\\)，Warren 为 \\(4/968\\times1000\\approx4.13\\)。两县排序发生了变化。Warren 的活产数不足 Surry 的三分之一。在分母固定时，Warren 多记录1例，换算后每千活产约多1.03例。这解释了为何读比率图时还要同时查看分母。\nmap_base &lt;- ggplot(nc) + coord_sf(datum = NA) + theme_void() +\n  theme(legend.position = \"bottom\")\n\n# 只改变填色变量和单位，便于追踪两幅地图为什么不同。\ncount_map &lt;- map_base + geom_sf(aes(fill = SID74), colour = \"white\", linewidth = 0.18) +\n  scale_fill_viridis_c(name = \"Cases\", option = \"C\", direction = -1)\n\nCoordinate system already present.\nℹ Adding new coordinate system, which will replace the existing one.\n\nrate_map &lt;- map_base + geom_sf(aes(fill = rate), colour = \"white\", linewidth = 0.18) +\n  scale_fill_viridis_c(name = \"Per 1,000\", option = \"C\", direction = -1)\n\nCoordinate system already present.\nℹ Adding new coordinate system, which will replace the existing one.\n\nprint(count_map)\nprint(rate_map)\n\n\n\n\n\n\n\n\n\n\n\n(a) 事件数（例）\n\n\n\n\n\n\n\n\n\n\n\n(b) 每千名活产婴儿的猝死数\n\n\n\n\n\n\n\n图 1: 同一时期、同一组县界下的数量与比率。左右图各有图例。\n\n\n\n图 1 左图显示各县记录了多少事件，右图显示换算到同一活产规模之后的差异。右图有些深色县彼此相邻。要判断这种排列是否比随机排列更集中，得先约定哪些县算邻居。"
+  },
+  {
+    "objectID": "bigdata/spatial/spatial_analysis.html#邻接距离与有向联系",
+    "href": "bigdata/spatial/spatial_analysis.html#邻接距离与有向联系",
+    "title": "公共管理研究中的空间数据分析",
+    "section": "2.1 邻接、距离与有向联系",
+    "text": "2.1 邻接、距离与有向联系\n邻域是根据一条明确规则与目标地区发生联系的一组位置。用面边界是否接触来定义邻域，称为邻接。用给定半径、行车时间或最近的若干个地点来定义邻域，适合刻画距离约束。水沿河道流动，污染物从上游进入下游，此时起点和终点的次序会改变联系的意义，属于有向关系。在图上距离同样近的两家企业，可能分属不同的小流域。\n本例考察共享地理环境的相邻县，先用县界定义邻域。\n以下表的 E 为例。车式邻接（Rook）要求共享一段边界，E 有 B、D、F、H 四个邻居。皇后邻接（Queen）把共享边界或角点都视为邻接，E 有八个邻居。北卡案例采用皇后邻接，邻居限于这100个县。\n\n\n\n\n西\n中\n东\n\n\n\n\n北\nA\nB\nC\n\n\n中\nD\nE\nF\n\n\n南\nG\nH\nI"
+  },
+  {
+    "objectID": "bigdata/spatial/spatial_analysis.html#空间权重矩阵与行标准化",
+    "href": "bigdata/spatial/spatial_analysis.html#空间权重矩阵与行标准化",
+    "title": "公共管理研究中的空间数据分析",
+    "section": "2.2 空间权重矩阵与行标准化",
+    "text": "2.2 空间权重矩阵与行标准化\n空间权重 \\(w_{ij}\\) 表示地区 \\(j\\) 在描述地区 \\(i\\) 的周边环境时占多大比重。最简单的二元权重把邻居记为1，其余记为0。空间权重矩阵 \\(W\\) 的一行代表一个县，一列代表一个潜在邻县。对有 \\(k_i\\) 个邻居的县 \\(i\\)，我们给每个邻居 \\(1/k_i\\) 的权重，自己和其余县的权重为零。这叫行标准化。在这种设定下，\\(Wy\\) 的第 \\(i\\) 个值就是县 \\(i\\) 的邻县指标的算术平均值，也叫空间滞后。\n\n# nb[[i]] 保存第 i 个县的邻县行号。列表比完整的 100 × 100 矩阵更紧凑。\nnb &lt;- spdep::poly2nb(nc, queen = TRUE, row.names = nc$FIPS)\nn_neighbours &lt;- spdep::card(nb)\nstopifnot(identical(attr(nb, \"region.id\"), nc$FIPS), all(n_neighbours &gt; 0))\n\nw &lt;- spdep::nb2listw(nb, style = \"W\", zero.policy = FALSE)\nnc$lag_rate &lt;- spdep::lag.listw(w, nc$rate)\n\n代码先核对县的顺序，再检查孤立县。中途如果筛选县或重排数据，就要同步重建权重。在沿海岛屿等确有孤立单元的研究中，应先说明研究上合理的连通规则，再决定这些单元怎样进入分析。"
+  },
+  {
+    "objectID": "bigdata/spatial/spatial_analysis.html#空间滞后的计算与解释",
+    "href": "bigdata/spatial/spatial_analysis.html#空间滞后的计算与解释",
+    "title": "公共管理研究中的空间数据分析",
+    "section": "2.3 空间滞后的计算与解释",
+    "text": "2.3 空间滞后的计算与解释\n给定各县指标 \\(y\\)，空间滞后可写为 \\((Wy)_i=\\sum_j w_{ij}y_j\\)。这里“滞后”指向其他位置，各县数据来自同一时期。二元权重给出邻县指标之和，行标准化后得到加权平均。下面直接展开 Ashe 县在矩阵中的一行。\n\nashe &lt;- match(\"Ashe\", nc$NAME)\nnear_ashe &lt;- nb[[ashe]]\nneighbour_table &lt;- data.frame(\n  county = as.character(nc$NAME[near_ashe]),\n  rate = nc$rate[near_ashe],\n  weight = w$weights[[ashe]]\n)\nknitr::kable(neighbour_table, digits = 3, row.names = FALSE,\n             col.names = c(\"Ashe 的州内邻县\", \"每千活产猝死数\", \"权重\"))\n\n\n\n\nAshe 的州内邻县\n每千活产猝死数\n权重\n\n\n\n\nAlleghany\n0.000\n0.333\n\n\nWilkes\n1.271\n0.333\n\n\nWatauga\n0.756\n0.333\n\n\n\n\n\n\n\n查看邻县示意图代码\n# 只取目标县及其邻县，县名标签放在各自的多边形内。\narea_ashe &lt;- nc[c(ashe, near_ashe), ]\narea_ashe$focus &lt;- area_ashe$NAME == \"Ashe\"\ncounty_labels &lt;- sf::st_sf(\n  NAME = area_ashe$NAME, focus = area_ashe$focus,\n  geometry = sf::st_point_on_surface(sf::st_geometry(area_ashe))\n)\nggplot(area_ashe) +\n  geom_sf(aes(fill = focus), colour = \"white\") +\n  geom_sf_text(data = county_labels, aes(label = NAME, colour = focus), size = 3.6) +\n  scale_fill_manual(values = c(\"TRUE\" = \"#22566F\", \"FALSE\" = \"#C6DFE7\"), guide = \"none\") +\n  scale_colour_manual(values = c(\"TRUE\" = \"white\", \"FALSE\" = \"#173642\"), guide = \"none\") +\n  coord_sf(datum = NA) + theme_void()\n\n\n\n\n\n\n\n\n图 2: Ashe 县（深色）与三个州内邻县（浅色）。只有浅色三县的观测比率进入 Ashe 的邻县均值。\n\n\n\n\n\n图 2 标出了 Ashe 与上表所列的三个邻县。每个邻县的权重均为三分之一。研究范围止于北卡州界，所以这里的邻县均值只描述州内环境。\nAlleghany、Wilkes 和 Watauga 三县的比率约为0、1.27和0.76。用未舍入的值等权平均，Ashe 的邻县均值约为 0.68 例/千活产。Ashe 本县的观测比率为 0.92。两者都以每千活产为单位。邻县平均值按县等权计算，且本县在自己这一行的权重为零。\n\nmanual_lag &lt;- sum(neighbour_table$rate * neighbour_table$weight)\nstopifnot(isTRUE(all.equal(manual_lag, unname(nc$lag_rate[ashe]))))\nround(c(手算 = manual_lag, 函数结果 = unname(nc$lag_rate[ashe])), 3)\n\n    手算 函数结果 \n   0.676    0.676"
+  },
+  {
+    "objectID": "bigdata/spatial/spatial_analysis.html#空间依赖与空间自相关",
+    "href": "bigdata/spatial/spatial_analysis.html#空间依赖与空间自相关",
+    "title": "公共管理研究中的空间数据分析",
+    "section": "3.1 空间依赖与空间自相关",
+    "text": "3.1 空间依赖与空间自相关\n空间依赖指一个地区的观测结果与其他地区存在统计上的联系。邻近地区可能共享地形和服务条件，也可能通过通勤、转诊等活动相互影响。空间自相关关注同一个指标在相邻或相互联系的地区如何排列。高值挨着高值、低值挨着低值，是正空间自相关。高低值相间，则是负空间自相关。空间异质性关注不同地方的水平或作用关系是否有差别。例如，地形对通勤时间的影响可能在山区更强。山区相邻街道同时出现长通勤，还可能表现为正空间自相关。"
+  },
+  {
+    "objectID": "bigdata/spatial/spatial_analysis.html#全局莫兰指数的计算与含义",
+    "href": "bigdata/spatial/spatial_analysis.html#全局莫兰指数的计算与含义",
+    "title": "公共管理研究中的空间数据分析",
+    "section": "3.2 全局莫兰指数的计算与含义",
+    "text": "3.2 全局莫兰指数的计算与含义\n全局莫兰指数（global Moran’s \\(I\\)）衡量同一个变量在空间上相互关联的地区中是否呈现相似取值。计算需要每个地区的指标值，以及规定地区如何相互联系的权重矩阵 \\(W\\)。即使指标值完全相同，改变各数值在地图上的位置，或改变谁与谁相邻，指数也可能随之改变。\n先用地区 \\(i\\) 的指标值 \\(y_i\\) 减去所有地区的平均值 \\(\\bar y\\)，得到离均差 \\(z_i=y_i-\\bar y\\)。正值表示高于均值，负值表示低于均值。再求空间滞后 \\((Wz)_i=\\sum_j w_{ij}z_j\\)。行标准化后，它是邻区离均差的加权平均。本地与邻区同高或同低时，两个离均差相乘为正。高低值交错时，乘积为负。全局指数把这些乘积合在一起，再用离均差平方和统一尺度。\n\\[\nI=\\frac{n}{S_0}\\frac{\\sum_i\\sum_j w_{ij}z_i z_j}{\\sum_i z_i^2},\n\\qquad S_0=\\sum_i\\sum_j w_{ij}\n\\]\n其中 \\(n\\) 为地区数，\\(S_0\\) 为权重总和。本例没有孤立地区，行标准化后每行权重和为1，故 \\(S_0=n\\)，指数可简写为 \\(I=\\sum_i z_i(Wz)_i/\\sum_i z_i^2\\)。指数没有量纲，其理论取值范围随权重矩阵而变。\n\n3.2.1 四个街道的并排演示\nA、B、C、D 四个街道沿一条路依次排列，只把紧邻的街道视为邻居。两端各有一个邻居，中间各有两个。把同一组每万人积水投诉件数 2、2、8、8 排成两张图。均值都是5，第一张图相同数值相邻，第二张图高低交错。\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n街道\n聚集排列\n本地离均差\n邻区平均离均差\n聚集排列乘积\n交错排列\n交错排列乘积\n\n\n\n\nA\n2\n-3\n-3\n9\n2\n-9\n\n\nB\n2\n-3\n0\n0\n8\n-9\n\n\nC\n8\n3\n0\n0\n2\n-9\n\n\nD\n8\n3\n3\n9\n8\n-9\n\n\n\n\n\n聚集排列中，A 的离均差是 −3，唯一邻居 B 也是 −3，相乘得到9。D 与邻居 C 都高于均值，乘积也是9。B 和 C 各有一高一低两个邻居，邻区平均离均差为0。四项之和为18，离均差平方和是36，因此 \\(I=18/36=0.50\\)。高低交错时，每项都是 −9，得到 \\(I=-36/36=-1\\)。这两个结果展示了排列如何影响指数。要判断一种排列在随机基准下有多罕见，还需要置换检验。"
+  },
+  {
+    "objectID": "bigdata/spatial/spatial_analysis.html#随机置换检验与莫兰散点图",
+    "href": "bigdata/spatial/spatial_analysis.html#随机置换检验与莫兰散点图",
+    "title": "公共管理研究中的空间数据分析",
+    "section": "3.3 随机置换检验与莫兰散点图",
+    "text": "3.3 随机置换检验与莫兰散点图\n置换时保持地图、权重矩阵和全体观测值固定，只重新分配各县的观测值。每次重排计算一个 \\(I\\)，999次重排得到参考分布。北卡案例事先关注正向聚集，所以比较分布上尾。在没有自邻接的随机分配设定下，理论期望为 \\(-1/(n-1)\\)。100个县的期望约为 −0.010。全局指数接近这一基准时，也可能存在彼此抵消的局部格局。\n如果999次随机排列中，有19次得到的统计量大于或等于观测值，按把观测值也计入的常见算法，单侧 \\(p\\) 值为 \\((19+1)/(999+1)=0.020\\)。这个数字衡量观测结果在随机分配基准下有多罕见。分母大小带来的波动以及相似格局背后的原因，仍需另作分析。\n北卡案例中的 \\(\\bar y\\) 是100个县比率的等权平均，用于判断哪个县高于或低于县级均值。若要报告全州每千活产猝死数，则先分别汇总事件数和活产数，再以总数相除、乘以1,000。\n\nmean_rate &lt;- mean(nc$rate)\nz &lt;- nc$rate - mean_rate\nlag_z &lt;- spdep::lag.listw(w, z)\n\n# 保持地图和 W 固定，将100个县级比率重新分配给县。预设备择方向为正相关。\nset.seed(20261130)\nglobal &lt;- spdep::moran.mc(nc$rate, listw = w, nsim = 999, alternative = \"greater\")\ni_obs &lt;- unname(global$statistic)\np_global &lt;- global$p.value\n\n# 行权重和均为1，此时全局 I 可用这条公式复核。\ni_check &lt;- sum(z * lag_z) / sum(z^2)\nstopifnot(isTRUE(all.equal(i_obs, i_check, tolerance = 1e-8)))\nknitr::kable(data.frame(I = i_obs, null_mean = -1 / (nrow(nc) - 1), p = p_global),\n             col.names = c(\"观测 I\", \"随机分配下的理论期望\", \"单侧置换 p 值\"),\n             digits = 3, row.names = FALSE)\n\n\n\n\n观测 I\n随机分配下的理论期望\n单侧置换 p 值\n\n\n\n\n0.231\n-0.01\n0.001\n\n\n\n\n\n\n查看散点图与置换分布图代码\n# 横轴是每个县的比率减去各县均值，纵轴是其邻县的平均偏差。\nggplot(data.frame(z, lag_z), aes(z, lag_z)) +\n  geom_hline(yintercept = 0, colour = \"grey65\", linetype = \"dashed\") +\n  geom_vline(xintercept = 0, colour = \"grey65\", linetype = \"dashed\") +\n  geom_point(colour = \"#365C75\", alpha = 0.7) +\n  geom_abline(intercept = 0, slope = i_obs, colour = \"#A33E21\", linewidth = 0.9) +\n  labs(x = \"County deviation\", y = \"Mean neighbour deviation\") +\n  theme_minimal(base_size = 12)\n\n# moran.mc() 的 res 最后一项是观测值，前面才是置换值。\nnull_i &lt;- data.frame(I = head(global$res, -1L))\nggplot(null_i, aes(I)) +\n  geom_histogram(bins = 32, fill = \"#63899B\", colour = \"white\") +\n  geom_vline(xintercept = i_obs, colour = \"#A33E21\", linewidth = 1) +\n  labs(x = \"Moran's I\", y = \"Permutations\") + theme_minimal(base_size = 12)\n\n\n\n\n\n\n\n\n\n\n\n\n(a) 本县偏差与邻县平均偏差（例 / 千活产）\n\n\n\n\n\n\n\n\n\n\n\n(b) 将观测 I 与置换分布比较\n\n\n\n\n\n\n\n图 3: 左图每个点是一个县，直线经过原点，斜率为观测 I。右图的柱子表示保持县界固定、随机重排县级比率999次的结果，竖线标出观测 I。\n\n\n\n图 3 左图是莫兰散点图。横坐标是本县离均差，纵坐标是其邻县的平均离均差。右上和左下的县对全局指数贡献为正，右下和左上则贡献为负。图中直线强制经过原点，在本例的权重设定下，直线斜率就等于观测到的莫兰指数。\n再读右图。本次 \\(I\\) 为 0.231，单侧置换 \\(p\\) 值为 0.001。随机分配下的理论期望约为 −0.010。在给定邻接规则下，观测到的正相关位于置换分布的上尾，支持相近县级比率在全州尺度上聚集。 想知道哪些县贡献了这种格局，还需要逐县比较。县级比率还受分母大小影响，附录给出了考虑活产数差异的敏感性检查。"
+  },
+  {
+    "objectID": "bigdata/spatial/spatial_analysis.html#局部莫兰指数与条件置换",
+    "href": "bigdata/spatial/spatial_analysis.html#局部莫兰指数与条件置换",
+    "title": "公共管理研究中的空间数据分析",
+    "section": "4.1 局部莫兰指数与条件置换",
+    "text": "4.1 局部莫兰指数与条件置换\n全局莫兰指数把整张地图汇成一个数。局部莫兰指数（local Moran’s \\(I\\)）则给每个县一个统计量，用来定位同类值相邻的地区，以及与周边差异较大的地区。它是局部空间自相关指标（LISA）中的一种。\n局部计算沿用本地离均差与邻区平均离均差。将本县的乘积除以所有县离均差的平均平方 \\(m_2=\\sum_i z_i^2/n\\)，得到 \\(I_i=z_i(Wz)_i/m_2\\)。仍以四街道的聚集排列为例。A 的乘积是9，而 \\(m_2=36/4=9\\)，所以 A 的局部指数为1，对应低—低象限。B 的邻区平均离均差恰为0，局部指数也为0。在本例的权重和方差设定下，四个局部指数的平均值恰好等于全局指数。\n象限由两个离均差的方向决定，统计显著性由局部条件置换检验判断。 检验一个县时，固定本县的观测值，再从其他县的值中抽取与邻居数量相等的一组值，重新构造邻域。双侧置换 \\(p\\) 值评估观测到的局部指数，相对于这个条件参考分布有多极端。本例用未校正的0.05作为探索性标记阈值。高—高和低—低对应局部聚集，高—低和低—高对应空间异常值。两类标记都取决于检验是否达到阈值。"
+  },
+  {
+    "objectID": "bigdata/spatial/spatial_analysis.html#象限分类与局部聚集图",
+    "href": "bigdata/spatial/spatial_analysis.html#象限分类与局部聚集图",
+    "title": "公共管理研究中的空间数据分析",
+    "section": "4.2 象限分类与局部聚集图",
+    "text": "4.2 象限分类与局部聚集图\n\n\n\n\n\n\n\n\n\n地图代码\n本县相对均值\n邻县平均相对均值\n达到局部检验阈值时怎样读\n\n\n\n\nHH\n高\n高\n本县及其邻县的平均水平都偏高，构成局部高值聚集\n\n\nLL\n低\n低\n本县及其邻县的平均水平都偏低，构成局部低值聚集\n\n\nHL\n高\n低\n本县较周边突出，适合核查局部差异\n\n\nLH\n低\n高\n本县在高值邻域中偏低，适合寻找比较对象\n\n\n\n\n# 固定随机种子。按列名取基于置换排名的双侧 p 值。\nlocal &lt;- spdep::localmoran_perm(nc$rate, listw = w, nsim = 999,\n                                alternative = \"two.sided\", iseed = 20261130,\n                                no_repeat_in_row = TRUE)\n# make.names() 统一空格与括号的写法。Sim 标记置换列，z 与 folded 列可据此区分。\np_column &lt;- grep(\"^Pr\\\\.z.*\\\\.Sim$\", make.names(colnames(local)))\nstopifnot(length(p_column) == 1L)\nnc$local_i &lt;- as.numeric(local[, \"Ii\"])\nnc$p_local &lt;- as.numeric(local[, p_column])\n# 复核局部指数公式及它与全局指数的关系。\nstopifnot(isTRUE(all.equal(nc$local_i, z * lag_z / mean(z^2))),\n          isTRUE(all.equal(mean(nc$local_i), i_obs)))\n\n# z 和 lag_z 都以同一个县级比率均值为基准。等于均值的点单列为 AX。\nquadrant &lt;- ifelse(z &gt; 0, \"H\", \"L\")\nquadrant &lt;- paste0(quadrant, ifelse(lag_z &gt; 0, \"H\", \"L\"))\nquadrant[z == 0 | lag_z == 0] &lt;- \"AX\"\n\n# NS 表示已检验、未达阈值；ND 表示缺少可用的检验结果。\ngroup &lt;- ifelse(nc$p_local &lt; 0.05, quadrant, \"NS\")\ngroup[!is.finite(nc$p_local)] &lt;- \"ND\"\ngroup_zh &lt;- c(HH = \"高—高\", LL = \"低—低\", HL = \"高—低\", LH = \"低—高\",\n              NS = \"未显著\", AX = \"恰在均值上\", ND = \"无有效检验结果\")\nnc$lisa &lt;- factor(group, levels = names(group_zh))\n\n\n查看两幅地图的绘制代码\nlisa_colours &lt;- c(HH = \"#A62639\", LL = \"#225C91\", HL = \"#EF9B72\", LH = \"#78B9D3\",\n                  NS = \"#E0E2E4\", AX = \"#927B9C\", ND = \"#4B5055\")\nlisa_map &lt;- ggplot(nc) +\n  geom_sf(aes(fill = lisa), colour = \"white\", linewidth = 0.18) +\n  scale_fill_manual(values = lisa_colours, name = NULL) +\n  coord_sf(datum = NA) + theme_void() + theme(legend.position = \"bottom\")\nprint(rate_map)\nprint(lisa_map)\n\n\n\n\n\n\n\n\n\n\n\n\n(a) 观测比率（例 / 千活产）\n\n\n\n\n\n\n\n\n\n\n\n(b) 局部空间自相关（探索性阈值 0.05）\n\n\n\n\n\n\n\n图 4: 左图显示每个县的观测比率，右图显示它与邻县的局部关系。右图灰色 NS 为未显著。分类图例仅显示本次出现的类别。"
+  },
+  {
+    "objectID": "bigdata/spatial/spatial_analysis.html#县级局部指标与地图判读",
+    "href": "bigdata/spatial/spatial_analysis.html#县级局部指标与地图判读",
+    "title": "公共管理研究中的空间数据分析",
+    "section": "4.3 县级局部指标与地图判读",
+    "text": "4.3 县级局部指标与地图判读\n\nwarren &lt;- match(\"Warren\", nc$NAME)\nreadout &lt;- data.frame(county = as.character(nc$NAME[two]),\n                      rate = nc$rate[two], neighbours = nc$lag_rate[two],\n                      I_local = nc$local_i[two], p = nc$p_local[two],\n                      type = unname(group_zh[as.character(nc$lisa[two])]))\nknitr::kable(readout, digits = c(0, 2, 2, 3, 3, 0), row.names = FALSE,\n             col.names = c(\"县\", \"本县比率\", \"邻县均值\", \"局部 I\", \"双侧置换 p 值\", \"地图类别\"))\n\n\n\n\n县\n本县比率\n邻县均值\n局部 I\n双侧置换 p 值\n地图类别\n\n\n\n\nSurry\n1.57\n0.70\n0.261\n0.010\n低—低\n\n\nWarren\n4.13\n3.32\n1.081\n0.102\n未显著\n\n\n\n\n\nWarren 本县的猝死比率为 4.13，邻县平均为 3.32，各县比率的等权平均为 2.05，单位都是例/千活产。本县和邻县分别减去等权平均，两个离均差为 +2.09 和 +1.27，对应“高—高”象限。该县双侧置换 \\(p\\) 值为 0.102。按0.05的阈值，图 4 将它标为 未显著。灰色 NS 表示局部检验未达阈值，即使本县比率较高，也可能被标为灰色。\n这张图把100次局部检验同时放在地图上，偶然出现的小 \\(p\\) 值也会被标出。正式报告应说明阈值并检查多重比较，附录 A 给出可运行的对照。若要据图选点调查，可先核对事件登记、活产分母、跨县就医和转诊记录，再判断哪些地方值得深入访谈。"
+  },
+  {
+    "objectID": "bigdata/spatial/spatial_analysis.html#空间依赖的模型设定",
+    "href": "bigdata/spatial/spatial_analysis.html#空间依赖的模型设定",
+    "title": "公共管理研究中的空间数据分析",
+    "section": "5.1 空间依赖的模型设定",
+    "text": "5.1 空间依赖的模型设定\n相邻县级比率相近，可以有几种解释。相邻县也许共享服务条件，当地居民也可能跨县使用同一家医院。这两种机制需要的资料不同。前者可以从服务覆盖、人口结构或登记制度入手，后者需要居住地—就医地或转诊记录。明确机制后，才有依据选择解释变量和权重。\n空间回归在解释地区结果时，把事先定义的地区联系纳入回归方程。\\(y\\) 表示结果，例如各街道服务使用比率，\\(X\\) 表示已观测条件，例如设施容量、人口结构。\\(Wy\\) 描述邻区的结果，\\(WX\\) 描述邻区的已观测条件。空间溢出指一个地区发生的变化影响其他地区，例如新开一家日间照料中心也改变了邻街道老人的可达性。模型中的邻区项可以表达这种假设。\n\n\n\n\n\n\n\n\n候选模型\n它怎样描述空间联系\n建模前要问的问题\n\n\n\n\n空间滞后模型（SAR）\n在解释本地结果时纳入邻区结果 \\(Wy\\)\n哪一种跨区互动会使各地结果相互依赖？该机制对应哪一种 \\(W\\)？\n\n\n空间误差模型（SEM）\n允许回归误差与邻区误差相关\n相邻县是否共享未观测的背景条件或记录方式？可以补充哪些变量？\n\n\n空间杜宾模型（SDM）\n同时纳入邻区结果 \\(Wy\\) 和邻区解释变量 \\(WX\\)\n邻县的服务配置能否影响本县服务使用？有何资料支持这条路径？"
+  },
+  {
+    "objectID": "bigdata/spatial/spatial_analysis.html#残差诊断与政策解释",
+    "href": "bigdata/spatial/spatial_analysis.html#残差诊断与政策解释",
+    "title": "公共管理研究中的空间数据分析",
+    "section": "5.2 残差诊断与政策解释",
+    "text": "5.2 残差诊断与政策解释\n残差是实际值与模型预测值之差。若相邻地区的残差持续同向，模型可能遗漏了共同背景，也可能遗漏地区间的联系。从普通最小二乘回归（OLS）开始时，先看控制已知因素后残差还有多少空间结构。原始比率的全局莫兰指数 和回归残差的检验回答不同的问题。即使观察到空间关联，判断一项政策是否造成跨县变化，仍需政策实施时间、合适的对照和识别设计。"
+  },
+  {
+    "objectID": "bigdata/spatial/spatial_analysis.html#县域格局的研究表述",
+    "href": "bigdata/spatial/spatial_analysis.html#县域格局的研究表述",
+    "title": "公共管理研究中的空间数据分析",
+    "section": "5.3 县域格局的研究表述",
+    "text": "5.3 县域格局的研究表述\n将全局统计量和 Warren 的邻域数据合起来，可以写出一段面向调查团队的简报。\n\n1974—1978年，北卡100县每千活产猝死数在州内皇后邻接下的全局莫兰指数为 0.231（单侧置换 \\(p\\) 值为 0.001），Warren 县的观测比率为 4.13，其邻县平均为 3.32。若要解释两者的差异，应先核对 Warren 及邻县的活产分母与事件登记口径，再查是否存在跨县就医。"
+  },
+  {
+    "objectID": "bigdata/spatial/spatial_analysis.html#基层医疗可达性与服务资源配置",
+    "href": "bigdata/spatial/spatial_analysis.html#基层医疗可达性与服务资源配置",
+    "title": "公共管理研究中的空间数据分析",
+    "section": "6.1 基层医疗可达性与服务资源配置",
+    "text": "6.1 基层医疗可达性与服务资源配置\n某市拟增配基层医生。按行政区统计，可能只看到哪几个社区没有诊所。判断居民能获得多少服务，还要考虑他们能在多长时间内到达诊所，以及其他哪些社区也使用该诊所。下例设三个社区、两家诊所。人口为2,000、3,000和5,000人，两家诊所有3名和4名医生，表中出行时间来自模拟路网。\n\n\n代码\npopulation &lt;- c(A = 2000, B = 3000, C = 5000)\ndoctors &lt;- c(X = 3, Y = 4)\ntravel &lt;- rbind(A = c(X = 8, Y = 22),\n                B = c(X = 14, Y = 12),\n                C = c(X = 19, Y = 9))\nknitr::kable(data.frame(社区 = names(population), 人口 = unname(population),\n                        至诊所X分钟 = travel[, \"X\"], 至诊所Y分钟 = travel[, \"Y\"]),\n             row.names = FALSE)\n\n\n\n\n\n社区\n人口\n至诊所X分钟\n至诊所Y分钟\n\n\n\n\nA\n2000\n8\n22\n\n\nB\n3000\n14\n12\n\n\nC\n5000\n19\n9\n\n\n\n\n\n两步移动搜索法（2SFCA）先从诊所出发，在给定出行时间内找出可到达该诊所的社区，将医生数除以这些社区的人口总数，得到每千人的医生数。第二步从居民社区出发，把该社区可达诊所的供需比加起来。在15分钟门槛下，诊所 X 服务 A 和 B，供需比为 \\(3/5000\\times1000=0.60\\)。诊所 Y 服务 B 和 C，供需比为 \\(4/8000\\times1000=0.50\\)。B 可以到达两家诊所，因此得到 \\(0.60+0.50=1.10\\)。\n\n\n代码\naccess_score &lt;- function(minutes) {\n  reachable &lt;- travel &lt;= minutes\n  # 第一步沿列求每家诊所覆盖的人口，第二步沿行加总社区可达诊所的供需比。\n  clinic_ratio &lt;- 1000 * doctors / colSums(reachable * population)\n  drop((1 * reachable) %*% clinic_ratio)\n}\naccess_15 &lt;- access_score(15)\naccess_20 &lt;- access_score(20)\nstopifnot(isTRUE(all.equal(unname(access_15), c(0.6, 1.1, 0.5))),\n          isTRUE(all.equal(unname(access_20), c(0.3, 0.8, 0.8))))\nknitr::kable(data.frame(社区 = names(population), 门槛15分钟 = access_15,\n                        门槛20分钟 = access_20), digits = 2, row.names = FALSE)\n\n\n\n\n\n社区\n门槛15分钟\n门槛20分钟\n\n\n\n\nA\n0.6\n0.3\n\n\nB\n1.1\n0.8\n\n\nC\n0.5\n0.8\n\n\n\n\n\n15分钟内，C 的可达性得分最低。门槛放宽到20分钟后，C 也能到 X，X 的供需比降到0.30，结果最低的是 A。这种变化提醒管理者先核实居民的出行方式、道路和公共交通条件，再决定往哪家诊所增配医生。得分衡量潜在服务机会，每个社区居民实际去了哪里，需要结合就诊记录验证。\n论文中的做法。 Luo 和 Wang（2003）以芝加哥地区10个县的基层医疗为对象，比较不同出行时间门槛和距离衰减参数下的可达性结果，为识别医疗人员短缺地区提供依据。论文原文"
+  },
+  {
+    "objectID": "bigdata/spatial/spatial_analysis.html#监测断面与流域监管差异",
+    "href": "bigdata/spatial/spatial_analysis.html#监测断面与流域监管差异",
+    "title": "公共管理研究中的空间数据分析",
+    "section": "6.2 监测断面与流域监管差异",
+    "text": "6.2 监测断面与流域监管差异\n某流域以水质监测断面作为考核依据。监测读数主要反映上游进入断面的污染。研究监管差异时，应先把企业排污口定位到河网，再沿河确定它位于断面的上游还是下游。下例约定监测断面为0，沿河距离在上游记为负、下游记为正。排放量为同一时期的化学需氧量（COD），单位为吨。\n\n\n代码\nfirms &lt;- data.frame(企业 = LETTERS[1:8],\n                    有向距离公里 = c(-3, -2, -1, -0.5, 0.5, 1, 2, 3),\n                    COD排放吨 = c(46, 38, 18, 22, 32, 36, 46, 50))\nfirms$位置 &lt;- factor(ifelse(firms$有向距离公里 &lt; 0, \"上游\", \"下游\"),\n                    levels = c(\"上游\", \"下游\"))\nfirms$纳入比较 &lt;- abs(firms$有向距离公里) &lt;= 1\nknitr::kable(firms, row.names = FALSE)\n\n\n\n\n\n企业\n有向距离公里\nCOD排放吨\n位置\n纳入比较\n\n\n\n\nA\n-3.0\n46\n上游\nFALSE\n\n\nB\n-2.0\n38\n上游\nFALSE\n\n\nC\n-1.0\n18\n上游\nTRUE\n\n\nD\n-0.5\n22\n上游\nTRUE\n\n\nE\n0.5\n32\n下游\nTRUE\n\n\nF\n1.0\n36\n下游\nTRUE\n\n\nG\n2.0\n46\n下游\nFALSE\n\n\nH\n3.0\n50\n下游\nFALSE\n\n\n\n\n\n先看断面两侧各1公里内的企业。示例中的上游均值为 \\((18+22)/2=20\\) 吨，下游均值为 \\((32+36)/2=34\\) 吨。再将窗口扩大到两侧各2公里，检查纳入更多企业后差异有多大。\n\n\n代码\ncompare_sides &lt;- function(km) {\n  nearby &lt;- firms[abs(firms$有向距离公里) &lt;= km, ]\n  means &lt;- tapply(nearby$COD排放吨, nearby$位置, mean)\n  data.frame(断面两侧各公里 = km, 企业数 = nrow(nearby),\n             上游均值吨 = unname(means[\"上游\"]), 下游均值吨 = unname(means[\"下游\"]),\n             上下游均值之差吨 = unname(means[\"上游\"] - means[\"下游\"]))\n}\nriver_table &lt;- rbind(compare_sides(1), compare_sides(2))\nstopifnot(isTRUE(all.equal(river_table$上下游均值之差吨, c(-14, -12))))\nknitr::kable(river_table, digits = 2, row.names = FALSE)\n\n\n\n\n\n断面两侧各公里\n企业数\n上游均值吨\n下游均值吨\n上下游均值之差吨\n\n\n\n\n1\n4\n20\n34\n-14\n\n\n2\n6\n26\n38\n-12\n\n\n\n\n\n上游比下游少排放的描述性差异，从1公里窗口的14吨变为2公里窗口的12吨。后续研究要检查两侧企业的行业、规模、进入时间，以及断面选址和支流汇入情况。若企业规模或行业构成也正好在断面附近突变，均值差就可能混入这些因素。\n论文中的做法。 He、Wang 和 Zhang（2020）用企业的地理编码、排放与生产数据，采用空间断点设计研究中国水质考核下的监管差异。论文估计，紧邻断面上游的污染企业相较于紧邻下游的同类企业，化学需氧量排放低逾57%。课堂示例只演示沿河定位、选择比较窗口与汇总差异。论文的政策效应估计依赖其断点设计和可比性检验。论文原文"
+  },
+  {
+    "objectID": "bigdata/spatial/spatial_analysis.html#城市积水投诉与巡查布点",
+    "href": "bigdata/spatial/spatial_analysis.html#城市积水投诉与巡查布点",
+    "title": "公共管理研究中的空间数据分析",
+    "section": "6.3 城市积水投诉与巡查布点",
+    "text": "6.3 城市积水投诉与巡查布点\n以厦门的城市治理问题为背景，模拟一场暴雨后六个街道的热线工单与现场核查信息。甲街道8万人收到40件投诉，乙街道2万人收到20件。调度热线人员时关心工单规模。识别相对于常住人口报告较多的地区时，可按人口统一换算。安排现场巡查还需要对照已核实的积水点。模拟中的工单已经按工单编号去重，多个工单仍可能指向同一地点。\n\n\n代码\nflood &lt;- data.frame(\n  街道 = c(\"甲\", \"乙\", \"丙\", \"丁\", \"戊\", \"己\"),\n  ID = c(\"A\", \"B\", \"C\", \"D\", \"E\", \"F\"),\n  x = rep(1:3, 2), y = rep(2:1, each = 3),\n  常住人口 = c(80000, 20000, 30000, 60000, 20000, 40000),\n  投诉工单数 = c(40, 20, 24, 12, 6, 12),\n  小时峰值降雨毫米 = c(52, 62, 68, 49, 66, 48),\n  已核实积水点 = c(2, 4, 5, 1, 4, 1)\n)\nflood$每万人投诉件数 &lt;- 10000 * flood$投诉工单数 / flood$常住人口\nstopifnot(flood$街道[which.max(flood$投诉工单数)] == \"甲\",\n          flood$街道[which.max(flood$每万人投诉件数)] == \"乙\",\n          flood$街道[which.max(flood$已核实积水点)] == \"丙\")\nknitr::kable(flood[, c(\"街道\", \"ID\", \"常住人口\", \"投诉工单数\", \"每万人投诉件数\",\n                      \"小时峰值降雨毫米\", \"已核实积水点\")], row.names = FALSE)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n街道\nID\n常住人口\n投诉工单数\n每万人投诉件数\n小时峰值降雨毫米\n已核实积水点\n\n\n\n\n甲\nA\n80000\n40\n5\n52\n2\n\n\n乙\nB\n20000\n20\n10\n62\n4\n\n\n丙\nC\n30000\n24\n8\n68\n5\n\n\n丁\nD\n60000\n12\n2\n49\n1\n\n\n戊\nE\n20000\n6\n3\n66\n4\n\n\n己\nF\n40000\n12\n3\n48\n1\n\n\n\n\n\n\n代码\nflood_base &lt;- ggplot(flood, aes(x, y)) +\n  coord_equal() + theme_void() + theme(legend.position = \"bottom\")\nprint(flood_base +\n        geom_tile(aes(fill = 每万人投诉件数), colour = \"white\", alpha = 0.7) +\n        geom_text(aes(label = ID), size = 5) +\n        scale_fill_gradient(name = \"Reports per 10,000\", low = \"#EDF6F8\", high = \"#28718F\"))\nprint(flood_base +\n        geom_tile(aes(fill = 已核实积水点), colour = \"white\", alpha = 0.7) +\n        geom_text(aes(label = ID), size = 5) +\n        scale_fill_gradient(name = \"Verified sites\", low = \"#FFF3E8\", high = \"#BC6430\"))\n\n\n\n\n\n\n\n\n\n\n\n\n(a) 每万人投诉件数\n\n\n\n\n\n\n\n\n\n\n\n(b) 已核实积水点数\n\n\n\n\n\n\n\n图 5: 六个模拟街道的位置与指标。两幅图分别展示每万人投诉件数与已核实积水点数。\n\n\n\n图 5 左图中，乙（B）与相邻的丙（C）每万人分别有10件和8件投诉，可先核对它们是否在同一片易涝区。右图中，戊（E）每万人只有3件投诉，却已有4个核实点，且小时峰值降雨接近全组最高。若按投诉排序，戊可能被排在后面。应结合主动巡查、道路影响和医院学校等重点设施位置考虑补查。已核实点数也受既有巡查覆盖影响，宜同时检查哪些地方尚未巡查。图中相邻高值是待查线索，样本只有六个街道，示例没有据此宣称存在统计显著的聚集。"
+  },
+  {
+    "objectID": "bigdata/spatial/spatial_analysis.html#邻接规则与小分母的敏感性分析",
+    "href": "bigdata/spatial/spatial_analysis.html#邻接规则与小分母的敏感性分析",
+    "title": "公共管理研究中的空间数据分析",
+    "section": "6.4 邻接规则与小分母的敏感性分析",
+    "text": "6.4 邻接规则与小分母的敏感性分析\n下面依次改变两个条件。第一项把皇后邻接改为车式邻接，指标仍为相同的县级比率。第二项保留皇后邻接，采用经验贝叶斯指数（EBI）检验，把事件数与暴露规模一同交给函数，考虑小分母地区粗比率波动较大的特点。读第一、二行可看邻接规则的影响，读第一、三行则关注两种处理分母的方法给出的证据方向。\n\n\n查看两项敏感性检查\nrook &lt;- spdep::poly2nb(nc, queen = FALSE, row.names = nc$FIPS)\nstopifnot(all(spdep::card(rook) &gt; 0))\nw_rook &lt;- spdep::nb2listw(rook, style = \"W\")\nset.seed(20261130)\ng_rook &lt;- spdep::moran.mc(nc$rate, w_rook, nsim = 999, alternative = \"greater\")\nset.seed(20261130)\ng_ebi &lt;- spdep::EBImoran.mc(n = nc$SID74, x = nc$BIR74, listw = w,\n                            nsim = 999, alternative = \"greater\")\n\n\nThe default for subtract_mean_in_numerator set TRUE from February 2016\n\n\n查看两项敏感性检查\nchecks &lt;- list(global, g_rook, g_ebi)\nknitr::kable(data.frame(\n  方法 = c(\"皇后邻接，粗比率\", \"车式邻接，粗比率\", \"皇后邻接，分母调整 EBI\"),\n  统计量 = vapply(checks, function(x) unname(x$statistic), numeric(1)),\n  置换p值 = vapply(checks, function(x) x$p.value, numeric(1))\n), digits = 3, row.names = FALSE)\n\n\n\n\n\n方法\n统计量\n置换p值\n\n\n\n\n皇后邻接，粗比率\n0.231\n0.001\n\n\n车式邻接，粗比率\n0.248\n0.001\n\n\n皇后邻接，分母调整 EBI\n0.249\n0.001\n\n\n\n\n\n行政区接壤适合描述地理邻近。若研究跨县服务可及性，驾车时间、转诊联系等权重会改变“邻县”的实质含义。EBI 与粗比率 I 的计算口径也有差别，比较时应写明改变了哪项设定。"
+  },
+  {
+    "objectID": "bigdata/spatial/spatial_analysis.html#次局部检验的多重比较",
+    "href": "bigdata/spatial/spatial_analysis.html#次局部检验的多重比较",
+    "title": "公共管理研究中的空间数据分析",
+    "section": "6.5 100次局部检验的多重比较",
+    "text": "6.5 100次局部检验的多重比较\n\n# Benjamini–Hochberg（BH）校正用于审视同时筛查多个县带来的偶然发现。\nok &lt;- is.finite(nc$p_local)\np_bh &lt;- p.adjust(nc$p_local[ok], method = \"BH\")\nknitr::kable(data.frame(口径 = c(\"原始双侧 p &lt; 0.05\", \"BH 调整后 p &lt; 0.05\"),\n                        标记县数 = c(sum(nc$p_local[ok] &lt; 0.05), sum(p_bh &lt; 0.05))),\n             row.names = FALSE)\n\n\n\n\n口径\n标记县数\n\n\n\n\n原始双侧 p &lt; 0.05\n11\n\n\nBH 调整后 p &lt; 0.05\n1\n\n\n\n\n\n表中两行分别给出校正前后达到阈值的县数，差距反映个别标记对多重比较处理的敏感程度。即使校正后保留很少或零个县，原始比率、分母、空间分布和调查线索仍可以据实报告。若用于正式筛查，还应结合空间依赖、检验次数和置换精度选择方案。"
   }
 ]
